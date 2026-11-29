@@ -1,0 +1,18 @@
+profile: paper-review
+title: "A Phenomenology of Neural Geometry in VLA Models"
+description: "Jacobs, Swann, Papillon, Kowal, Fel et al. (Goodfire AI, 2026) - arXiv:2610.20840"
+
+audience:
+  assumes: practitioner
+duration_min: 30
+qa_min: 5
+delivery: in-person
+
+language:
+  slides: en
+  notes: ko
+  korean_allowance: 0
+
+sources:
+  - https://arxiv.org/abs/2610.20840
+  - https://github.com/goodfire-ai/vla-geometry

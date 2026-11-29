@@ -1,0 +1,1066 @@
+---
+title: "A Phenomenology of Neural Geometry in Vision-Language-Action Models"
+subtitle: "Jacobs, Swann, Papillon, Kowal, Fel et al. (Goodfire AI, 2026) &nbsp;&middot;&nbsp; arXiv:2610.20840"
+author: "Yunsung Lee"
+institute: "WoRV / MaumAI &nbsp;&middot;&nbsp; PR-12"
+title-slide-attributes:
+  data-background-gradient: "linear-gradient(165deg, #FAF8F3 0%, #F1ECE0 100%)"
+format:
+  revealjs:
+    theme: [default, ../clean-academic.scss, vla-geometry.scss]
+    transition: fade
+    transition-speed: fast
+    include-after-body:
+      text: |
+        <script src="vla-geometry-explorer.js"></script>
+resources:
+  - vla-geometry-explorer.js
+bibliography: ../../Bibliography_base.bib
+---
+
+## Roadmap
+
+```{=html}
+<div class="vg-syllabus">
+  <div>
+    <div class="vg-syl-row">
+      <div class="syl-idx">a.</div>
+      <div>
+        <div class="syl-head">Intro</div>
+        <div class="syl-sub">Paper overview &middot; Who is Goodfire AI</div>
+      </div>
+    </div>
+    <div class="vg-syl-row">
+      <div class="syl-idx">b.</div>
+      <div>
+        <div class="syl-head">Background</div>
+        <div class="syl-sub">What is MI &rarr; 4 stages &rarr; VLM &amp; VLA lineage</div>
+      </div>
+    </div>
+    <div class="vg-syl-row core">
+      <div class="syl-idx">c.</div>
+      <div>
+        <div class="syl-head">Paper Core</div>
+        <div class="syl-sub">i. Realization vs. Geometry &middot; ii. 7 Control Concepts</div>
+      </div>
+    </div>
+  </div>
+  <div>
+    <div class="vg-syl-row">
+      <div class="syl-idx">d.</div>
+      <div>
+        <div class="syl-head">Experiments</div>
+        <div class="syl-sub">i. Setup &amp; Hook Explorer &middot; ii. Real-robot transfer</div>
+      </div>
+    </div>
+    <div class="vg-syl-row">
+      <div class="syl-idx">e.</div>
+      <div>
+        <div class="syl-head">Outro</div>
+        <div class="syl-sub">Summary &middot; Limitations &amp; Future</div>
+      </div>
+    </div>
+    <div style="padding:18px 8px 0;">
+      <span class="vg-sticky">Main focus: Part c.<span class="st-sub">realized geometry + 7 control concepts</span></span>
+    </div>
+  </div>
+</div>
+```
+
+
+## What Shape Does the World Take Inside a VLA?
+
+```{=html}
+<div style="text-align:center;">
+  <div class="fig-spot wide has-bottom-tag">
+    <img src="../../Figures/papers/VLAGeometry/headline.png" alt="Figure 1: Four control geometries in MolmoBot">
+    <div class="spot-box blue fragment" data-fragment-index="1" style="left:25.5%;top:-2%;width:24%;height:102%;">
+      <span class="spot-tag bottom">open arc, not a circle!</span>
+    </div>
+    <div class="spot-box tilt-r fragment" data-fragment-index="1" style="left:74.5%;top:-2%;width:25.5%;height:102%;">
+      <span class="spot-tag bottom">two orthogonal rulers!</span>
+    </div>
+  </div>
+</div>
+```
+
+- Probes test [readability]{.hi}, not the [shape]{.hl-yellow} a concept traces
+- VLA geometry is [curved, multi-D, and constraint-shaped]{.hi}
+
+
+## Who Is Behind This Paper? Goodfire AI
+
+```{=html}
+<div class="vg-mag-spread">
+  <div>
+    <div class="vg-big-stat">$1.25B</div>
+    <div class="vg-stat-lbl">Series B Valuation (Feb 2026) &middot; SF Public Benefit Corp</div>
+    <div class="vg-fact-list">
+      <div class="vg-fact">
+        <div class="fk">Founders</div>
+        <div class="fv">Eric Ho (CEO), Daniel Balsam (CTO), <strong>Tom McGrath</strong> (CSO, ex-DeepMind, co-author)</div>
+      </div>
+      <div class="vg-fact">
+        <div class="fk">Funding</div>
+        <div class="fv">Seed $7M &rarr; A $50M (Anthropic's 1st direct startup bet) &rarr; B $150M</div>
+      </div>
+      <div class="vg-fact">
+        <div class="fk">Products</div>
+        <div class="fv"><strong>Ember</strong> (model internals) &amp; <strong>Silico</strong> (research agent) for Mayo Clinic, Arc, Microsoft, Rakuten</div>
+      </div>
+    </div>
+  </div>
+  <div style="padding-top:16px;">
+    <div class="vg-clipping fragment" data-fragment-index="1">
+      <div class="clip-date">Summer 2026 &middot; Industry Report</div>
+      <div class="vg-big-stat gold md">$5B+</div>
+      <div class="clip-hed">OpenAI buyout talk declined</div>
+      <p class="clip-body">Explored at 4x Series B over frontier security; Goodfire chose independence as a neutral B2B lab and signed on as a paid safety assessor instead.</p>
+    </div>
+  </div>
+</div>
+```
+
+::: {.footnote}
+Sources: Public reports (The Information, Nov 2026; Dealroom; Goodfire). Tom McGrath is a co-author of this paper.
+:::
+
+
+## {.divider}
+
+::: {.divider-number}
+01
+:::
+
+::: {.divider-title}
+Background
+:::
+
+::: {.divider-sub}
+What is MI &nbsp;&rarr;&nbsp; 4 Stages of MI &nbsp;&rarr;&nbsp; MI in VLMs &amp; VLAs
+:::
+
+
+## What Is Mechanistic Interpretability?
+
+```{=html}
+<div class="vg-open-split w5842">
+  <div class="vg-open-stack mi-pair">
+    <div class="vg-stack-slot">
+      <img src="../../Figures/papers/VLAGeometry/ref_bereska2024_fig1.png" alt="Interpretability paradigms from Bereska and Gavves 2024">
+      <div class="vg-fig-cap"><strong>Paradigms:</strong> Black-box XAI vs. Mechanistic (Bereska &amp; Gavves, 2024)</div>
+    </div>
+    <div class="vg-stack-slot fragment" data-fragment-index="1">
+      <img src="../../Figures/papers/VLAGeometry/ref_bereska2024_fig7.png" alt="Observation vs Intervention methods from Bereska and Gavves 2024">
+      <div class="vg-fig-cap"><strong>Forward Hooks:</strong> Observation (Read) vs. Intervention (Write)</div>
+    </div>
+  </div>
+  <div class="vg-open-col v-rule-left">
+    <img src="../../Figures/papers/VLAGeometry/ref_ferrando2024_fig2.png" alt="Transformer residual stream from Ferrando et al. 2024" style="max-height:285px;">
+    <div class="vg-fig-cap"><strong>Residual Stream</strong> (Ferrando et al., 2024)</div>
+  </div>
+</div>
+```
+
+:::: {.vg-list-pair}
+- [Weights]{.hi} stay frozen; MI inspects [activations]{.hl-yellow} in the residual stream
+
+::: {.fragment .vg-frag-list data-fragment-index="1"}
+- Forward hooks [read]{.hi-green} states and [write]{.hi-red} causal edits at inference
+:::
+::::
+
+::: {.footnote}
+Sources: Bereska &amp; Gavves (TMLR 2024, Figs. 1 &amp; 7); Ferrando et al. (2024, Fig. 2).
+:::
+
+
+## Four Stages of Mechanistic Interpretability
+
+```{=html}
+<div class="vg-timeline">
+  <div class="vg-tl-stop">
+    <div class="tl-dot">1</div>
+    <div class="tl-title">Linear Probing</div>
+    <div class="tl-thumb"><img src="../../Figures/papers/VLAGeometry/ref_ferrando2024_fig8.png" alt="Linear probing diagram"></div>
+    <p class="tl-desc">Read-only check for linear readability.</p>
+    <div class="tl-cite">Ferrando et al. (2024)</div>
+  </div>
+  <div class="vg-tl-stop">
+    <div class="tl-dot">2</div>
+    <div class="tl-title">LRH &amp; SAEs</div>
+    <div class="tl-thumb"><img src="../../Figures/papers/VLAGeometry/ref_sharkey2025_fig3.png" alt="LRH superposition and sparse dictionary learning"></div>
+    <p class="tl-desc">Unpack superposition into 1-D atoms.</p>
+    <div class="tl-cite">Sharkey et al. (2025)</div>
+  </div>
+  <div class="vg-tl-stop">
+    <div class="tl-dot">3</div>
+    <div class="tl-title">Patch &amp; Steer</div>
+    <div class="tl-thumb"><img src="../../Figures/papers/VLAGeometry/ref_ferrando2024_fig6.png" alt="Activation patching diagram"></div>
+    <p class="tl-desc">Write edits to test causal control.</p>
+    <div class="tl-cite">Ferrando et al. (2024)</div>
+  </div>
+  <div class="vg-tl-stop final">
+    <div class="vg-tl-ring fragment" data-fragment-index="1"><span class="spot-tag">we are here!</span></div>
+    <div class="tl-dot">4</div>
+    <div class="tl-title">Neural Geometry</div>
+    <div class="tl-thumb"><img src="../../Figures/papers/VLAGeometry/ref_engels2025_fig1.png" alt="Circular neural geometry from Engels et al. 2025"></div>
+    <p class="tl-desc">Map curved manifolds and steer along them.</p>
+    <div class="tl-cite">Engels et al. (2025)</div>
+  </div>
+</div>
+```
+
+::: {.fragment .vg-frag-list data-fragment-index="1"}
+- MI evolved from [1-D tests]{.hi} to [curved manifold geometry]{.hl-yellow}
+:::
+
+::: {.footnote}
+Thumbnails cloned from Ferrando et al. (2024, Figs. 6 &amp; 8), Sharkey et al. (2025, Fig. 3), and Engels et al. (ICLR 2025, Fig. 1).
+:::
+
+
+## Stage 1: Linear Probing (Read-Only)
+
+```{=html}
+<div class="vg-open-split w4456">
+  <div class="vg-open-col">
+    <img src="../../Figures/papers/VLAGeometry/ref_ferrando2024_fig8.png" alt="Binary linear probe on frozen Transformer activations">
+    <div class="vg-fig-cap"><strong>Mechanism:</strong> Linear probe on frozen states (Ferrando et al., 2024)</div>
+  </div>
+  <div class="vg-open-col v-rule-left">
+    <div style="align-self:flex-end;margin-bottom:6px;">
+      <span class="vg-sticky tilt-r">PR-12 throwback: Hyeongmin Lee's talk!</span>
+    </div>
+    <img src="../../Figures/papers/VLAGeometry/ref_zhu2024_fig3.png" alt="Linear separability of self and other beliefs in Mistral-7B">
+    <div class="vg-fig-cap"><strong>Self vs. Other Beliefs</strong> in Mistral-7B (Zhu et al., ICML 2024)</div>
+  </div>
+</div>
+```
+
+:::: {.vg-list-pair}
+- Fast test for [information presence]{.hi} on held-out inputs
+
+::: {.fragment .vg-frag-list data-fragment-index="1"}
+- High accuracy is [correlational]{.hl-coral}: model may ignore the direction
+:::
+::::
+
+::: {.footnote}
+Sources: Ferrando et al. (2024, Fig. 8); Zhu et al. (ICML 2024, Fig. 3; PR-12 by Hyeongmin Lee).
+:::
+
+
+## Stage 2: Linear Representation Hypothesis and SAEs
+
+```{=html}
+<div class="vg-open-split w6040">
+  <div class="vg-open-col">
+    <img src="../../Figures/papers/VLAGeometry/ref_sharkey2025_fig3.png" alt="LRH, Superposition, and Sparse Dictionary Learning from Sharkey et al. 2025">
+    <div class="vg-fig-cap"><strong>Core Paradigm:</strong> LRH, Superposition &amp; SAEs (Sharkey et al., 2025)</div>
+  </div>
+  <div class="vg-open-col v-rule-left fragment" data-fragment-index="1">
+    <img src="../../Figures/papers/VLAGeometry/ref_joshi2025_fig1.png" alt="Sparse Shift Autoencoders from Joshi et al. 2025">
+    <div class="vg-fig-cap"><strong>PR-12 (Heejeong Nam):</strong> Sparse Shift Autoencoders (SSAEs, Joshi et al., 2025)</div>
+  </div>
+</div>
+```
+
+:::: {.vg-list-pair}
+- [LRH]{.hi} casts each concept as [one 1-D direction]{.hl-yellow} via superposition
+
+::: {.fragment .vg-frag-list data-fragment-index="1"}
+- SAEs fix 1-D atoms upfront, fragmenting [curved manifolds]{.hl-coral}
+:::
+::::
+
+::: {.footnote}
+Sources: Sharkey et al. (2025, Fig. 3); Joshi et al. (ICML 2025, Fig. 1; PR-12 by Heejeong Nam).
+:::
+
+
+## Stage 3: Activation Patching and Steering (Write)
+
+```{=html}
+<div class="vg-open-split w3664">
+  <div class="vg-open-stack compact">
+    <div class="vg-stack-slot">
+      <img src="../../Figures/papers/VLAGeometry/ref_ferrando2024_fig6.png" alt="Activation patching from Ferrando et al. 2024">
+      <div class="vg-fig-cap"><strong>Patching:</strong> Swap states (Ferrando et al., 2024)</div>
+    </div>
+    <div class="vg-stack-slot">
+      <img src="../../Figures/papers/VLAGeometry/ref_li2023_iti_fig3.png" alt="Inference-Time Intervention from Li et al. 2023">
+      <div class="vg-fig-cap"><strong>Steering (ITI):</strong> Fixed shift (Li '23; Zhu '24)</div>
+    </div>
+  </div>
+  <div class="vg-open-col v-rule-left fragment" data-fragment-index="1">
+    <div class="fig-spot has-top-tag has-bottom-tag" style="margin:0.42em 0 0.36em;">
+      <img src="../../Figures/papers/VLAGeometry/ref_wurgaft2026_fig1.png" alt="Manifold steering vs linear steering from Wurgaft et al. 2026" style="max-height:262px;">
+      <div class="spot-box" style="left:0.5%;top:23%;width:34%;height:12%;">
+        <span class="spot-tag sm">1. cuts empty air!</span>
+      </div>
+      <div class="spot-box tilt-r" style="left:84%;top:0%;width:16%;height:29.5%;">
+        <span class="spot-tag sm">2. OOD!</span>
+      </div>
+      <div class="spot-box teal fragment" data-fragment-index="2" style="left:2%;top:37%;width:30.5%;height:25.5%;">
+        <span class="spot-tag sm bottom left-shift">3. rides curved surface</span>
+      </div>
+      <div class="spot-box teal tilt-r fragment" data-fragment-index="2" style="left:84%;top:31%;width:16%;height:63%;">
+        <span class="spot-tag sm bottom">4. natural</span>
+      </div>
+    </div>
+    <div class="vg-fig-cap"><strong>Curve Trap:</strong> Linear (gray) vs. Manifold &amp; Pullback (Wurgaft et al., 2026)</div>
+  </div>
+</div>
+```
+
+:::: {.vg-list-pair}
+- Causal test: inject $\bm{h} + \alpha\bm{v}$ to check output shift
+
+::: {.fragment .vg-frag-list data-fragment-index="1"}
+- Fixed vectors cut [off-manifold]{.hl-coral}; curves need [on-manifold]{.hi-green} edits
+:::
+::::
+
+::: {.footnote}
+Sources: Ferrando et al. (2024, Fig. 6); Li et al. (NeurIPS 2023, Fig. 3); Wurgaft et al. (Goodfire, 2026, Fig. 1).
+:::
+
+
+## Stage 4: Neural Geometry
+
+```{=html}
+<div class="vg-open-split w5842">
+  <div class="vg-open-col tall">
+    <img src="../../Figures/papers/VLAGeometry/ref_engels2025_fig1.png" alt="Circular representations of days, months, and years from Engels et al. 2025">
+    <div class="vg-fig-cap"><strong>Cyclic Circles:</strong> Days, Months &amp; Years (Engels et al., ICLR 2025)</div>
+  </div>
+  <div class="vg-open-col v-rule-left tall">
+    <img src="../../Figures/papers/VLAGeometry/ref_bhalla2026_fig2_left.png" alt="Nine real concept manifolds in Llama-3.1-8B from Bhalla et al. 2026">
+    <div class="vg-fig-cap"><strong>Real LLM Manifolds:</strong> Llama-3.1-8B PCA (Bhalla et al., 2026)</div>
+  </div>
+</div>
+```
+
+- Features form [circles, helices, and multi-D manifolds]{.hi}
+- Data symmetry and physical limits [shape neural geometry]{.hl-yellow}
+
+::: {.footnote}
+Sources: Engels et al. (ICLR 2025, Fig. 1); Bhalla et al. (Goodfire, 2026, Fig. 2); Karkada et al. (2026); Geiger et al. (2026).
+:::
+
+
+## Why VLM and VLA Interpretability Is Harder
+
+```{=html}
+<div class="vg-num-grid">
+  <div class="vg-num-item">
+    <div class="ni-num">01</div>
+    <div class="ni-title">Token Heterogeneity</div>
+    <p class="ni-body">Image patches, camera headers, instruction tokens, and final token carry distinct signals.</p>
+  </div>
+  <div class="vg-num-item">
+    <div class="ni-num">02</div>
+    <div class="ni-title">Dual-Stream Architecture</div>
+    <p class="ni-body">Pixels enter VLM; raw joints enter Flow-Matching Action Expert (AE) via one-way cross-attention.</p>
+  </div>
+  <div class="vg-num-item">
+    <div class="ni-num">03</div>
+    <div class="ni-title">Physical Counterfactuals</div>
+    <p class="ni-body">Teleport objects, sweep single joints, or freeze frames cleanly in simulation.</p>
+  </div>
+  <div class="vg-num-item focus-item fragment" data-fragment-index="1">
+    <div class="ni-num">04</div>
+    <div class="ni-title">Closed-Loop Control</div>
+    <p class="ni-body">Editing perceived Belief makes the policy push back to close the error gap.</p>
+  </div>
+</div>
+```
+
+
+## MI Lineage in Vision and VLMs
+
+```{=html}
+<div class="vg-open-split w4258">
+  <div class="vg-open-col short">
+    <img src="../../Figures/papers/VLAGeometry/ref_pach2026_fig2.png" alt="3D HSL Latent Color Subspace in FLUX VAE from Pach et al. 2026">
+    <div class="vg-fig-cap"><strong>Latent Color Subspace:</strong> 3-D HSL bicone (Pach et al., 2026)</div>
+  </div>
+  <div class="vg-open-col v-rule-left short">
+    <img src="../../Figures/papers/VLAGeometry/ref_fel2026_blocksae_fig1.png" alt="Block-Sparse Featurizers capturing rabbit ears and face manifolds from Fel et al. 2026">
+    <div class="vg-fig-cap"><strong>Block-Sparse Featurizers:</strong> Manifolds vs. 1-D SAE (Fel et al., 2026)</div>
+  </div>
+</div>
+<div class="vg-cite-ribbon">
+  <span class="cr-node"><strong>2025</strong> Joseph (CLIP)</span>
+  <span class="cr-arrow">&rarr;</span>
+  <span class="cr-node"><strong>2026</strong> Pach (Color)</span>
+  <span class="cr-arrow">&rarr;</span>
+  <span class="cr-node"><strong>2026</strong> Fel (DINO Hull)</span>
+  <span class="cr-arrow">&rarr;</span>
+  <span class="cr-node"><strong>2026</strong> Fel (Block-Sparse)</span>
+</div>
+```
+
+- VLA visual backbones [already inherit]{.hl-yellow} rich multi-D geometric priors
+
+::: {.footnote}
+Sources: Pach et al. (ICML 2026, Fig. 2); Fel et al. (Goodfire, 2026, Fig. 1); Joseph et al. (2025); Fel et al. (ICLR 2026).
+:::
+
+
+## MI Lineage in VLA Policies
+
+```{=html}
+<div class="vg-vla-split">
+  <div class="vla-col">
+    <div class="vc-head"><span>Line 1</span> Probing &amp; Linear Observers</div>
+    <div class="vc-img">
+      <img src="../../Figures/papers/VLAGeometry/ref_buurmeijer2026_fig1.png" alt="Feature observer and controller on pi0.5 from Buurmeijer et al. 2026">
+    </div>
+    <p class="vc-list"><strong>Buurmeijer et al. (2026)</strong> &middot; Lu et al. (2025) &middot; Bhardwaj et al. (2026)</p>
+  </div>
+  <div class="vla-col">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;">
+      <div class="vc-head"><span>Line 2</span> 1-D SAEs &amp; Steering</div>
+      <span class="vg-hand" style="color:#C81E1E;transform:rotate(1.5deg);">co-first author!</span>
+    </div>
+    <div class="vc-img">
+      <img src="../../Figures/papers/VLAGeometry/ref_swann2026_fig2.png" alt="Sparse Autoencoder pipeline on pi0.5 DROID from Swann et al. 2026">
+    </div>
+    <p class="vc-list"><strong>Swann et al. (2026)</strong> &middot; Khan et al. (2025) &middot; Grant et al. (2026)</p>
+  </div>
+</div>
+```
+
+::: {.keybox .fragment data-fragment-index="1"}
+**The Gap:** Prior VLA-MI tests [readability]{.hi} or fixes [1-D directions]{.hi-red}, leaving control geometry unmapped.
+:::
+
+::: {.footnote}
+Sources: Buurmeijer et al. (2026, Fig. 1); Swann et al. (2026, Fig. 2; co-first author of Jacobs et al., 2026).
+:::
+
+
+## {.divider}
+
+::: {.divider-number}
+02
+:::
+
+::: {.divider-title}
+Paper Core
+:::
+
+::: {.divider-sub}
+Contributions &nbsp;&rarr;&nbsp; Realization vs. Geometry &nbsp;&rarr;&nbsp; 7 Control Concepts
+:::
+
+
+## Three Core Contributions (as Stated by Authors)
+
+```{=html}
+<div class="vg-manifesto">
+  <div class="mf-row">
+    <div class="mf-num">01</div>
+    <div class="mf-label">Realized Geometry Lens</div>
+    <p class="mf-body">Formalize the split between <strong>concept realization</strong> (readability) and <strong>realized geometry</strong> (shape &amp; control).</p>
+  </div>
+  <div class="mf-row">
+    <div class="mf-num">02</div>
+    <div class="mf-label">7-Concept Taxonomy</div>
+    <p class="mf-body">Chart gripper, end-effector &amp; target position, distance, contact, phase, and wrist in MolmoBot via sweeps and causal edits.</p>
+  </div>
+  <div class="mf-row">
+    <div class="mf-num">03</div>
+    <div class="mf-label">Real-World Transfer</div>
+    <p class="mf-body">Reproduce the same geometries in <strong>&pi;<sub>0.5</sub></strong> and <strong>MolmoAct2</strong> on real-robot <strong>DROID</strong> data.</p>
+  </div>
+</div>
+```
+
+
+## Four Key Novelties
+
+```{=html}
+<div class="vg-asym-nov">
+  <div class="vg-nov-list">
+    <div class="nl-item">
+      <div class="nl-k">Novelty 1 &middot; Mechanism</div>
+      <div class="nl-t">Constraints Shape Geometry</div>
+      <p class="nl-b">Joint limits cut circles into arcs; finite precision splits distance into two orthogonal rulers.</p>
+    </div>
+    <div class="nl-item">
+      <div class="nl-k">Novelty 3 &middot; Robustness</div>
+      <div class="nl-t">Contact vs. Task Phase</div>
+      <p class="nl-b">Contact survives off-schedule teleports; motion-inferred Phase breaks immediately under pauses.</p>
+    </div>
+    <div class="nl-item">
+      <div class="nl-k">Novelty 4 &middot; Benchmark</div>
+      <div class="nl-t">Ground Truth for Unsupervised MI</div>
+      <p class="nl-b">Verified geometric targets to validate future block-sparse featurizers.</p>
+    </div>
+  </div>
+  <div class="vg-nov-hero">
+    <div class="vg-hero-ring fragment" data-fragment-index="1"><span class="spot-tag">my favorite twist!</span></div>
+    <div class="nh-k">Novelty 2 &middot; Causality (Paper Box 1)</div>
+    <div class="nh-t">Belief vs. Action Distinction</div>
+    <p class="nh-b">Identical probe accuracy hides opposite causal roles: <span class="hl-coral">Belief edits compensate</span> (pushing backward), while <span class="hl-yellow">Action pullbacks command</span> directly.</p>
+  </div>
+</div>
+```
+
+
+## Concept Realization vs. Realized Geometry
+
+:::: {.vg-math-split}
+::: {.ms-col}
+[Definition 1 &middot; Recoverability]{.ms-k}
+
+[Concept Realization]{.ms-t}
+
+::: {.ms-eq}
+$$
+\inf_{\bm{\gamma} \in \mathcal{V}} \;
+\mathbb{E}\!\left[ d_i\bigl(\bm{\gamma}(\bm{a}),\, \bm{z}_i\bigr) \right] \le \varepsilon
+$$
+:::
+
+- Affine readout $\bm{\gamma}(\bm{a}) = \bm{W}\bm{a} + \bm{b}$
+- Asks: [is it readable?]{.hi}
+:::
+
+::: {.ms-col}
+[Definition 2 &middot; Manifold Structure]{.ms-k}
+
+[Realized Geometry]{.ms-t}
+
+::: {.ms-eq}
+$$
+\bm{\varphi}_i(\bm{v}; \bm{c}) =
+\mathbb{E}\!\left[\bm{a} \mid \bm{z}_i = \bm{v},\, \bm{z}_{-i} = \bm{c}\right]
+$$
+:::
+
+- Manifold $\mathcal{M}_i(\bm{c}) = \bm{\varphi}_i(\mathcal{Z}_i; \bm{c})$
+- Asks: [what shape does it trace?]{.hl-yellow}
+:::
+::::
+
+::: {.footnote}
+Data-generating process: latent concepts z -> observation x = g(z) -> layer activation a = f(x) in R^d.
+:::
+
+
+## Linear Readability Does Not Imply Linear Steerability
+
+:::: {.vg-open-split .w4258}
+::: {.vg-proof-col}
+[Appendix A &middot; Eqs. (4)-(5)]{.pc-k}
+
+[3-D Helix Counterexample]{.pc-t}
+
+::: {.pc-eq}
+$$
+\bm{\varphi}(t) = (t,\; \cos t,\; \sin t)
+$$
+:::
+
+- Probe $\gamma(\bm{a}) = a_1$ gets [$R^2 = 1.0$]{.hl-yellow}
+- Step $\bm{\varphi}(0) + \pi\bm{e}_1 = (\pi, 1, 0)$ lands [off-manifold]{.hl-coral} (opposite $(\pi, -1, 0)$)
+:::
+
+::: {.vg-open-col .tall}
+```{=html}
+<div class="fig-spot has-top-tag" style="margin:0.32em 0 0;">
+  <img src="../../Figures/papers/VLAGeometry/ref_sarfati2026_fig5.png" alt="Linear steering jumps off curved manifold in Llama-3.2 from Sarfati et al. 2026">
+  <div class="spot-circle fragment" data-fragment-index="1" style="left:69%;top:10%;width:24%;height:50%;">
+    <span class="spot-tag">jumps OOD!</span>
+  </div>
+</div>
+<div class="vg-fig-cap"><strong>Real LLM Proof:</strong> Linear (orange) jumps OOD vs. Manifold (yellow) (Sarfati et al., 2026)</div>
+```
+:::
+::::
+
+- Readouts tell how to [measure]{.hi}, not how to [move along curves]{.hl-yellow}
+
+::: {.footnote}
+Sources: Jacobs et al. (2026, App. A, Eqs. 4-5); empirical illustration from Sarfati et al. (Goodfire, 2026, Fig. 5).
+:::
+
+
+## Seven Control Concepts in MolmoBot
+
+![](../../Figures/papers/VLAGeometry/variables.png){width="84%"}
+
+```{=html}
+<div class="vg-legend-line">
+  <span><span class="lg-dot spatial"></span><strong>Spatial (1-3):</strong> VLM</span>
+  <span><span class="lg-dot task"></span><strong>Task (4-5):</strong> VLM &amp; AE</span>
+  <span><span class="lg-dot action"></span><strong>Action (6-7):</strong> AE Read + Write</span>
+</div>
+```
+
+
+## 1. End-Effector Position: Near-Euclidean 3-D Subspace
+
+```{=html}
+<div class="vg-open-split w6436">
+  <div class="vg-open-col">
+    <div class="fig-spot side" style="margin:0;">
+      <img src="../../Figures/papers/VLAGeometry/position.png" alt="Figure 2: EE and target position 3D subspaces">
+      <div class="spot-box blue fragment" data-fragment-index="1" style="left:21%;top:41%;width:78.5%;height:30.5%;">
+        <span class="spot-tag sm" style="top:4px;left:47%;">EE World vs. VLM L20</span>
+      </div>
+    </div>
+  </div>
+  <div class="vg-side-notes">
+    <div class="sn-stat green">R&sup2; = 0.92</div>
+    <div class="sn-sub">VLM Layer 20 &middot; rank-3 necessary (MAE 2.7 to 4.0 cm)</div>
+    <div class="sn-pt"><strong>Zero proprioception:</strong> inferred purely from RGB camera pixels.</div>
+    <div class="sn-pt"><strong>Orthogonal Procrustes:</strong> straight world paths stay straight in held-out houses.</div>
+  </div>
+</div>
+```
+
+::: {.footnote}
+Figure 2: VLM receives zero proprioception; AE L12 also carries a stretched rank-3 copy (R^2 = 0.998).
+:::
+
+
+## 2. Target Position: Grounded in Instruction Tokens
+
+```{=html}
+<div style="text-align:center;">
+  <div class="fig-spot mid">
+    <img src="../../Figures/papers/VLAGeometry/position_layer_profiles_within.png" alt="Layer and token profile of EE vs target position">
+    <div class="spot-circle fragment" data-fragment-index="1" style="left:68.5%;top:19%;width:20.5%;height:38%;">
+      <span class="spot-tag">grounded L12-21!</span>
+    </div>
+  </div>
+</div>
+```
+
+- [VLM L21]{.hi}: rank-3 subspace, [$R^2 = 0.75$]{.hi-green} (0.57 within-house)
+- Encodes [only the instructed target]{.hl-yellow}, not a full workspace map
+
+::: {.footnote}
+Figure 2 &amp; Appendix Fig. S3 / S21: target grounding rises at VLM L12-21 and crosses into AE at L18.
+:::
+
+
+## 3. Distance to Target: Two Orthogonal Rulers
+
+```{=html}
+<div style="text-align:center;">
+  <div class="fig-spot mid has-top-tag has-bottom-tag">
+    <img src="../../Figures/papers/VLAGeometry/distance.png" alt="Figure 3: Two nearly orthogonal distance rulers">
+    <div class="spot-box blue fragment" data-fragment-index="1" style="left:34.5%;top:0%;width:32.5%;height:46%;">
+      <span class="spot-tag sm">erase 32 far directions &rarr; near stays 0.71!</span>
+    </div>
+    <div class="spot-box tilt-r fragment" data-fragment-index="2" style="left:36%;top:47%;width:63%;height:53%;">
+      <span class="spot-tag sm bottom">L-curve bend at 15 cm!</span>
+    </div>
+  </div>
+</div>
+<div class="vg-stat-strip">
+  <div class="ss-cell"><strong>0.81</strong> meter ruler (far)</div>
+  <div class="ss-cell gold"><strong>0.70</strong> cm ruler (near)</div>
+  <div class="ss-cell green"><strong>cos = 0.04</strong> real VLM (vs. 0.95 synthetic 1-D)</div>
+</div>
+```
+
+::: {.footnote}
+Figure 3 (VLM L21, last_tok; replicated in AE L35). Near MAE ~1.3 cm, far MAE ~3.6 cm.
+:::
+
+
+## 4. Contact: Genuine Visual Code, Not a Timing Proxy
+
+```{=html}
+<div class="vg-open-split w3664-txt">
+  <div class="vg-side-notes">
+    <div class="sn-stat green">91.3%</div>
+    <div class="sn-sub">VLM Layer 24 &middot; clean 1-D LDA split (AUC 0.954)</div>
+    <div class="sn-pt"><strong>Early visual origin:</strong> wrist patches detect contact at <strong>Layer 0</strong> and broadcast globally.</div>
+    <div class="sn-pt"><strong>Not a timing proxy:</strong> natural probe holds 85 to 92% under off-schedule teleports.</div>
+  </div>
+  <div class="vg-open-col">
+    <div class="fig-spot side has-bottom-tag" style="margin:0 0 0.55em;">
+      <img src="../../Figures/papers/VLAGeometry/contact.png" alt="Figure 4: Contact PCA and off-schedule intervention">
+      <div class="spot-box blue dashed fragment" data-fragment-index="1" style="left:58.5%;top:1%;width:41%;height:97%;">
+        <span class="spot-tag sm bottom">survives OOD touch &amp; slip!</span>
+      </div>
+    </div>
+  </div>
+</div>
+```
+
+::: {.footnote}
+Figure 4 &amp; Appendix Fig. S9: early touch (86.0% / 85.3%) and induced slip (91.9% / 75.0%) stay far above chance.
+:::
+
+
+## 5. Task Phase: Motion-Inferred and Fragile to Pauses
+
+```{=html}
+<div class="vg-thesis-bar">AE L24 separates 4 phases (0.92 acc.), but without action history, <span class="hl-coral">stillness mimics phase change</span>.</div>
+<div style="text-align:center;">
+  <div class="fig-spot mid has-bottom-tag" style="margin-top:0.15em;">
+    <img src="../../Figures/papers/VLAGeometry/phase.png" alt="Figure 5: Task phase subspace and freezing shift">
+    <div class="spot-box fragment" data-fragment-index="1" style="left:47.5%;top:49%;width:26.5%;height:49%;">
+      <span class="spot-tag sm bottom">reach &rarr; grasp (50% / 86%)</span>
+    </div>
+    <div class="spot-box gold tilt-r fragment" data-fragment-index="2" style="left:74.5%;top:49%;width:25%;height:49%;">
+      <span class="spot-tag sm">gripper +43pp / -68pp!</span>
+    </div>
+  </div>
+</div>
+```
+
+::: {.footnote}
+Figure 5 &amp; Appendix Fig. S11: showing the current frame twice (frozen) triggers spurious gripper commands.
+:::
+
+
+## 6. Wrist Orientation: Open Arc &amp; Belief
+
+```{=html}
+<div style="text-align:center;">
+  <div class="fig-spot wide has-bottom-tag">
+    <img src="../../Figures/papers/VLAGeometry/wrist_orientation.png" alt="Figure 6: Wrist open arc and compensation steering">
+    <div class="spot-box blue fragment" data-fragment-index="1" style="left:17.5%;top:1%;width:24%;height:97%;">
+      <span class="spot-tag sm bottom">open arc (+/-172.8&deg;)</span>
+    </div>
+    <div class="spot-box tilt-r fragment" data-fragment-index="2" style="left:55.5%;top:1%;width:44%;height:97%;">
+      <span class="spot-tag sm bottom">wait: moves the opposite way!</span>
+    </div>
+  </div>
+</div>
+<div class="vg-wrist-bar">
+  <div class="wb-txt">
+    <strong>AE L9:</strong> joint limits &amp; raw scalar cut the circle into an unclosed open arc.<br>
+    Circular autoencoder edit shifts <span class="hl-yellow">Belief</span>: wrist compensates <span class="red-val">-0.33x to -1.3x</span>.
+  </div>
+  <span class="vg-sticky coral tilt-r" style="flex-shrink:0;">PR-12 contrast (Zhu et al.)<span class="st-sub">LLM flips text &middot; VLA fights back!</span></span>
+</div>
+```
+
+::: {.footnote}
+Figure 6 (Box 1): unlike LLM belief edits flipping answers directly (Zhu et al., PR-12), closed-loop VLAs compensate.
+:::
+
+
+## 7. Gripper Control: Action Pullback and Arm Leakage
+
+```{=html}
+<div style="text-align:center;">
+  <div class="fig-spot wide has-bottom-tag">
+    <img src="../../Figures/papers/VLAGeometry/gripper.png" alt="Figure 7: Gripper pullback steering and arm leakage">
+    <div class="spot-box blue fragment" data-fragment-index="1" style="left:17.5%;top:2%;width:57.5%;height:95%;">
+      <span class="spot-tag sm bottom">PC1 = 70% variance, cuts across clusters</span>
+    </div>
+    <div class="spot-box tilt-r fragment" data-fragment-index="2" style="left:75.5%;top:2%;width:24%;height:95%;">
+      <span class="spot-tag sm bottom">rank-1 leaks 200-350%!</span>
+    </div>
+  </div>
+</div>
+<div class="vg-stat-strip">
+  <div class="ss-cell green"><strong>R&sup2; = 0.86</strong> AE L32 action axis</div>
+  <div class="ss-cell red"><strong>k = 16 to 64</strong> PCs to zero arm leak</div>
+  <div class="ss-cell"><span class="vg-hand" style="color:#8A6D3B;">echoes Joshi et al. (PR-12)</span></div>
+</div>
+```
+
+::: {.footnote}
+Figure 7: pullback flips gripper while holding 7 arm joints; echoes disentanglement need in Joshi et al. (PR-12).
+:::
+
+
+## {.divider}
+
+::: {.divider-number}
+03
+:::
+
+::: {.divider-title}
+Experiments
+:::
+
+::: {.divider-sub}
+Setup &amp; Hook Explorer &nbsp;&rarr;&nbsp; Mechanistic Controls &nbsp;&rarr;&nbsp; Real-Robot Transfer
+:::
+
+
+## Experimental Setup: Backbone, Data, and Protocol
+
+```{=html}
+<table class="vg-spec-table">
+  <thead>
+    <tr>
+      <th>Component</th>
+      <th>Specification</th>
+      <th>Key Detail</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>VLM Backbone</td>
+      <td>MolmoBot-DROID &middot; 36L, d = 2560, 2 cameras &times; 2 frames</td>
+      <td>Zero proprioception input</td>
+    </tr>
+    <tr>
+      <td>Action Expert</td>
+      <td>36L, d = 768 &middot; 10-step flow matching &rarr; (16 &times; 8) chunk</td>
+      <td>One-way cross-attention from VLM</td>
+    </tr>
+    <tr>
+      <td>Sim Datasets</td>
+      <td>1,008 pick &middot; 906 object teleports (68k) &middot; 945 crossed &middot; 530 pick-and-place</td>
+      <td>MolmoSpaces (~450 H200 hrs)</td>
+    </tr>
+    <tr>
+      <td>Probing &amp; Hooks</td>
+      <td>5-fold house-held-out CV &middot; flow cached to step 9, hook at step 10</td>
+      <td>Strict leak-free protocol</td>
+    </tr>
+    <tr>
+      <td>Real Transfer</td>
+      <td>DROID across MolmoBot, &pi;<sub>0.5</sub>, and MolmoAct2</td>
+      <td>2,000 real episodes + roll sweep</td>
+    </tr>
+  </tbody>
+</table>
+```
+
+::: {.footnote}
+Codebase: github.com/goodfire-ai/vla-geometry (MIT). One-way cross-attention: AE reads VLM at matching depth; VLM never reads AE.
+:::
+
+
+## Interactive Explorer: MolmoBot Streams &amp; Hooks
+
+```{=html}
+<div id="vg-explorer">
+  <div class="vge-btns">
+    <button class="vge-btn" data-concept="ee" type="button">1. EE Pos</button>
+    <button class="vge-btn active" data-concept="target" type="button">2. Target Pos</button>
+    <button class="vge-btn" data-concept="distance" type="button">3. Distance</button>
+    <button class="vge-btn" data-concept="contact" type="button">4. Contact</button>
+    <button class="vge-btn" data-concept="phase" type="button">5. Phase</button>
+    <button class="vge-btn" data-concept="wrist" type="button">6. Wrist</button>
+    <button class="vge-btn" data-concept="gripper" type="button">7. Gripper</button>
+  </div>
+  <div class="vge-streams">
+    <div class="vge-box" id="vge-vlm-box">
+      <div class="vge-box-head">
+        <span>VLM Backbone (36L, d=2560)</span>
+        <span class="vge-subtag">NO proprioception</span>
+      </div>
+      <div class="vge-toks">
+        <span class="vge-tok" data-vge-tok="hdr_txt">hdr_txt</span>
+        <span class="vge-tok" data-vge-tok="img_exo">img_exo</span>
+        <span class="vge-tok" data-vge-tok="img_wrist">img_wrist</span>
+        <span class="vge-tok" data-vge-tok="txt_all">txt_all</span>
+        <span class="vge-tok" data-vge-tok="txt_instr">txt_instr</span>
+        <span class="vge-tok" data-vge-tok="last_tok">last_tok</span>
+      </div>
+      <div class="vge-rail" id="vge-vlm-rail"></div>
+    </div>
+    <div class="vge-box" id="vge-ae-box">
+      <div class="vge-box-head">
+        <span>Action Expert (36L, d=768)</span>
+        <span class="vge-subtag">10 flow steps</span>
+      </div>
+      <div class="vge-flow-note">One-way Cross-Attention: VLM L &rarr; AE L (raw joints enter AE only)</div>
+      <div class="vge-rail" id="vge-ae-rail"></div>
+    </div>
+  </div>
+  <div class="vge-detail" id="vge-detail"></div>
+</div>
+```
+
+::: {.footnote}
+Grounded in vlageom/sim/encode.py (11 token pools). Explore all 7 concepts interactively in the shared web slide deck!
+:::
+
+
+## Key Controls: Input Encoding &amp; Layer Depth
+
+```{=html}
+<div class="vg-pair">
+  <div class="vg-pair-item">
+    <div class="fig-spot" style="margin:0;">
+      <img src="../../Figures/papers/VLAGeometry/wrist_multiturn_mechanism.png" alt="Multi-turn 360 degree test AE vs VLM">
+    </div>
+    <div class="vg-cap">Multi-turn 360&deg;: AE drifts (28.8) vs. VLM returns (0.00)</div>
+  </div>
+  <div class="vg-pair-item">
+    <div class="fig-spot" style="margin:0;">
+      <img src="../../Figures/papers/VLAGeometry/gripper_vlm_depth_opp_rgfix.png" alt="VLM gripper readability vs zero steerability at late layers">
+      <div class="spot-circle fragment" data-fragment-index="1" style="left:19.5%;top:56%;width:16%;height:32%;">
+        <span class="spot-tag sm bottom">0% flip here!</span>
+      </div>
+    </div>
+    <div class="vg-cap">VLM L28-35: Readability R&sup2; = 0.85 yet Steerability = 0%</div>
+  </div>
+</div>
+<div class="vg-stat-strip">
+  <div class="ss-cell"><strong>28.8 vs. 0.00</strong> raw scalar breaks loop</div>
+  <div class="ss-cell red"><strong>0% flip</strong> at L28+ despite R&sup2; = 0.85</div>
+</div>
+```
+
+::: {.footnote}
+Appendix Figs. S14 &amp; S20: two decisive mechanistic controls backing the paper's main claims.
+:::
+
+
+## Real-Robot Transfer (1/3): Cross-Model Universality
+
+```{=html}
+<div style="text-align:center;">
+  <div class="fig-spot tall has-top-tag">
+    <img src="../../Figures/papers/VLAGeometry/real_manifolds.png" alt="Figure 8: Real-robot transfer across MolmoAct2, pi0.5, and MolmoBot on DROID">
+    <div class="spot-box gold dashed fragment" data-fragment-index="1" style="left:9%;top:0.5%;width:90%;height:19.5%;">
+      <span class="spot-tag">beats shuffled null across all 3 VLAs!</span>
+    </div>
+  </div>
+</div>
+```
+
+::: {.footnote}
+Figure 8 (DROID): Gripper 0.82-0.93, EE Pos 0.71-0.73, Distance 0.60-0.77, Wrist 0.48-0.60 (null: 0.00-0.18).
+:::
+
+
+## Real-Robot Transfer (2/3): Two Rulers &amp; Open Arc
+
+```{=html}
+<div class="vg-pair">
+  <div class="vg-pair-item">
+    <div class="fig-spot has-top-tag" style="margin:0.55em 0 0;">
+      <img src="../../Figures/papers/VLAGeometry/ruler_sbs_paper.png" alt="DROID two orthogonal distance rulers in MolmoAct2 and pi0.5">
+      <div class="spot-box blue dashed fragment" data-fragment-index="1" style="left:2%;top:-4%;width:96%;height:105%;">
+        <span class="spot-tag sm">sharper L-curve on real-trained VLAs!</span>
+      </div>
+    </div>
+    <div class="vg-cap">DROID Distance (26k steps): &pi;<sub>0.5</sub> 0.71/0.62, MolmoAct2 0.65/0.54</div>
+  </div>
+  <div class="vg-pair-item">
+    <div class="fig-spot" style="margin:0;">
+      <img src="../../Figures/papers/VLAGeometry/wrist_sweep_paperstyle_nocam.png" alt="Real robot wrist sweep open arc">
+    </div>
+    <div class="vg-cap">Real Robot Roll Sweep (-79&deg; to +84&deg;): Open Arc in Both</div>
+  </div>
+</div>
+```
+
+- Two rulers are [sharper]{.hi-green} on real-trained VLAs than sim-trained MolmoBot
+- Real hardware roll sweep reproduces the [open arc]{.hi} in VLM &amp; AE
+
+::: {.footnote}
+Appendix Figs. S22 &amp; S23: 1,998 real DROID pick-and-place episodes plus one real-robot wrist sweep.
+:::
+
+
+## Real-Robot Transfer (3/3): Gripper &amp; Task Phase
+
+```{=html}
+<div class="vg-pair">
+  <div class="vg-pair-item">
+    <div class="fig-spot" style="margin:0;">
+      <img src="../../Figures/papers/VLAGeometry/grip_paper_fig_relabel.png" alt="DROID gripper pullback in pi0.5 and MolmoAct2">
+    </div>
+    <div class="vg-cap">Gripper Pullback on Real DROID (379 landmarks)</div>
+  </div>
+  <div class="vg-pair-item">
+    <div class="fig-spot" style="margin:0;">
+      <img src="../../Figures/papers/VLAGeometry/phase_paper_joint_ep7.png" alt="DROID task phase subspace in pi0.5 and MolmoAct2">
+    </div>
+    <div class="vg-cap">Real DROID Phase: 4 ordered regions (&pi;<sub>0.5</sub> L9, MolmoAct2 L22)</div>
+  </div>
+</div>
+<div class="vg-stat-strip">
+  <div class="ss-cell green"><strong>94-96%</strong> rank-1 flip</div>
+  <div class="ss-cell red"><strong>2.4-4.3x</strong> arm leak</div>
+  <div class="ss-cell gold"><strong>59% vs. 31%</strong> 1-D share (&pi;<sub>0.5</sub> / MolmoAct2)</div>
+</div>
+```
+
+::: {.footnote}
+Appendix Figs. S24 &amp; S25: 379 shared gripper landmarks and 2,000 real DROID episodes.
+:::
+
+
+## Summary: Shape Matters as Much as Readability {background-color="#FAF8F3"}
+
+```{=html}
+<div class="vg-outro-lessons">
+  <div class="ol-item">
+    <div class="ol-roman">I.</div>
+    <div>
+      <div class="ol-hed">Beyond 1-D Directions</div>
+      <p class="ol-txt">VLA control concepts live on 3-D subspaces, open arcs, and orthogonal multi-scale L-curves.</p>
+    </div>
+  </div>
+  <div class="ol-item">
+    <div class="ol-roman">II.</div>
+    <div>
+      <div class="ol-hed">Belief vs. Action Control Role</div>
+      <p class="ol-txt">Match both shape and control role: <span class="hl-coral">belief edits compensate</span>, while <span class="hl-yellow">action pullbacks steer directly</span>.</p>
+    </div>
+  </div>
+  <div class="ol-item">
+    <div class="ol-roman">III.</div>
+    <div>
+      <div class="ol-hed">Inputs Shape Internals</div>
+      <p class="ol-txt">Raw joints vs. sin/cos and missing action history directly create arcs and pause failures across VLAs.</p>
+    </div>
+  </div>
+</div>
+```
+
+
+## Limitations, Take-Home, and Future Directions
+
+```{=html}
+<div class="vg-ledger">
+  <div class="ld-col">
+    <div class="ld-h">What Remains Open</div>
+    <p><strong>Supervised taxonomy:</strong> 7 pre-chosen variables only.</p>
+    <p><strong>Simple tasks:</strong> single-arm pick, not bimanual or contact-rich.</p>
+    <p><strong>Short horizon:</strong> decoded chunks or 32-step steering rollouts.</p>
+  </div>
+  <div class="ld-col next">
+    <div class="ld-h">Where This Leads</div>
+    <p><strong>Unsupervised MI:</strong> ground-truth testbed for block-sparse featurizers.</p>
+    <p><strong>Failure diagnosis:</strong> pause &amp; coordination breakdowns in policies.</p>
+    <p><strong>Better VLAs:</strong> geometry-friendly input encodings &amp; action history.</p>
+  </div>
+</div>
+```
+
+::: {.keybox}
+**Take-home:** A concept's [shape]{.hl-yellow} and [control role]{.hi} matter as much as its readability.
+:::
+
+
+## {background-color="#FAF8F3"}
+
+[Thank You]{.statement .vg-serif}
+
+Yunsung Lee &nbsp;&middot;&nbsp; WoRV / MaumAI &nbsp;&middot;&nbsp; PR-12
+
+```{=html}
+<div style="text-align:center;">
+  <div class="vg-links">
+    <div><strong>Paper:</strong> <a href="https://arxiv.org/abs/2610.20840" target="_blank">arxiv.org/abs/2610.20840</a></div>
+    <div><strong>Code:</strong> <a href="https://github.com/goodfire-ai/vla-geometry" target="_blank">github.com/goodfire-ai/vla-geometry</a></div>
+    <div><strong>Slides:</strong> <a href="https://alohays.github.io/paper2pr/slides/papers/VLAGeometry.html" target="_blank">alohays.github.io/paper2pr/slides/papers/VLAGeometry.html</a></div>
+  </div>
+  <div style="margin-top:16px;"><span class="vg-hand" style="color:#8A6D3B;">Questions &amp; discussion welcome!</span></div>
+</div>
+```
+

@@ -1,0 +1,1433 @@
+/*-- scss:rules --*/
+// PR-12 VLAGeometry: Human-crafted editorial & seminar annotation stylesheet
+// Designed to feel like a researcher's hand-curated Keynote / Apple Pencil talk:
+// unboxed paper figures, organic marker-ink callouts, handwritten marginalia,
+// asymmetric layouts, booktabs tables, and varied slide rhythm.
+
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap');
+
+$vg-navy: #012169;
+$vg-blue: #1D4ED8;
+$vg-cobalt: #1E40AF;
+$vg-gold: #B9975B;
+$vg-gold-dk: #8A6D3B;
+$vg-teal: #0F766E;
+$vg-violet: #6D28D9;
+$vg-red: #C81E1E;
+$vg-ink: #111827;
+$vg-muted: #4B5563;
+$vg-faint: #6B7280;
+$vg-rule: #CBD5E1;
+$vg-hair: #E2E8F0;
+$vg-paper: #FAF8F3;
+$vg-postit: #FEF9C3;
+$vg-hl: #FEF08A;
+
+$font-hand: "Caveat", "Marker Felt", "Bradley Hand", cursive;
+$font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+
+// ==============================================================================
+// TITLE SLIDE & GLOBAL TYPOGRAPHIC TOUCHES
+// ==============================================================================
+.reveal #title-slide h1.title {
+  font-family: $font-serif;
+  font-weight: 600;
+  font-size: 1.48em;
+  line-height: 1.14;
+  letter-spacing: -0.015em;
+  max-width: 1080px;
+  margin: 0 auto 0.36em;
+}
+
+.reveal #title-slide .subtitle {
+  margin-bottom: 0.65em;
+  font-weight: 400;
+}
+
+.reveal .vg-hand {
+  font-family: $font-hand;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.reveal .vg-serif {
+  font-family: $font-serif;
+}
+
+// Warm yellow highlighter pen swipe behind key words
+.reveal .hl-yellow {
+  background: linear-gradient(104deg, rgba($vg-hl, 0) 0.9%, rgba($vg-hl, 0.95) 2.4%, rgba($vg-hl, 0.75) 5.8%, rgba($vg-hl, 0.85) 93%, rgba($vg-hl, 0.55) 96%, rgba($vg-hl, 0) 98%);
+  padding: 0 5px;
+  border-radius: 3px;
+  font-weight: 600;
+  color: $vg-ink;
+}
+
+.reveal .hl-coral {
+  background: linear-gradient(104deg, rgba(#FECACA, 0) 0.9%, rgba(#FECACA, 0.88) 3%, rgba(#FECACA, 0.7) 94%, rgba(#FECACA, 0) 98%);
+  padding: 0 5px;
+  border-radius: 3px;
+  font-weight: 600;
+  color: #991B1B;
+}
+
+.reveal .vg-list-pair {
+  display: inline-block;
+  text-align: left;
+  margin: 0 auto;
+
+  ul {
+    margin: 0 0 0.2em 0;
+  }
+}
+
+.reveal .vg-frag-list {
+  margin-top: 0;
+  > ul { margin-top: 0; }
+}
+
+.reveal ul:has(+ .vg-frag-list) {
+  margin-bottom: 0.2em;
+}
+
+// Subtle warm-ivory paper background for editorial contrast beats
+.reveal .slides section.warm-paper {
+  background: $vg-paper !important;
+}
+
+// ==============================================================================
+// ORGANIC MARKER-INK ANNOTATIONS (Replaces sterile uniform SaaS pill boxes)
+// ==============================================================================
+.reveal .fig-spot {
+  position: relative;
+  display: inline-block;
+  overflow: visible;
+  margin: 0.16em auto 0.16em;
+  line-height: 0;
+  max-width: 100%;
+
+  &.has-bottom-tag { margin-bottom: 0.72em; }
+  &.has-top-tag    { margin-top: 0.56em; }
+
+  img {
+    display: block;
+    margin: 0 auto;
+    max-width: 100%;
+    max-height: 410px;
+    width: auto;
+    height: auto;
+  }
+
+  &.tall img { max-height: 485px; }
+  &.mid  img { max-height: 365px; }
+  &.wide img { max-height: 345px; }
+  &.side img { max-height: 430px; }
+}
+
+// Hand-drawn felt-tip marker rectangle (subtle organic corner wobble & tilt)
+.reveal .spot-box {
+  position: absolute;
+  pointer-events: none;
+  box-sizing: border-box;
+  border: 3.5px solid $vg-red;
+  border-radius: 14px 7px 11px 8px / 8px 13px 7px 12px;
+  background: rgba($vg-red, 0.045);
+  transform: rotate(-0.45deg);
+  z-index: 4;
+
+  &.tilt-r { transform: rotate(0.55deg); border-radius: 8px 15px 9px 13px / 11px 7px 14px 8px; }
+  &.dashed { border-style: dashed; border-width: 3px; background: rgba($vg-red, 0.03); }
+}
+
+// Hand-drawn Sharpie lasso circle (imperfect organic loop)
+.reveal .spot-circle {
+  position: absolute;
+  pointer-events: none;
+  box-sizing: border-box;
+  border: 3.8px solid $vg-red;
+  border-radius: 53% 47% 55% 45% / 46% 56% 44% 54%;
+  background: rgba($vg-red, 0.045);
+  transform: rotate(-1.6deg);
+  z-index: 4;
+}
+
+.reveal .spot-box.blue,
+.reveal .spot-circle.blue {
+  border-color: $vg-cobalt;
+  background: rgba($vg-cobalt, 0.045);
+}
+
+.reveal .spot-box.gold,
+.reveal .spot-circle.gold {
+  border-color: $vg-gold-dk;
+  background: rgba($vg-gold, 0.09);
+}
+
+.reveal .spot-box.teal,
+.reveal .spot-circle.teal {
+  border-color: $vg-teal;
+  background: rgba($vg-teal, 0.055);
+}
+
+// Handwritten felt-tip margin annotation (NO solid SaaS pill!)
+.reveal .spot-tag {
+  position: absolute;
+  top: -33px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-1.1deg);
+  white-space: nowrap;
+  padding: 1px 8px 2px;
+  background: rgba(255, 255, 255, 0.94);
+  border-bottom: 2.5px solid rgba($vg-red, 0.55);
+  color: $vg-red;
+  font-family: $font-hand;
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: 0.005em;
+
+  &.bottom {
+    top: auto;
+    bottom: -34px;
+    transform: translateX(-50%) rotate(0.9deg);
+  }
+
+  &.sm {
+    font-size: 21px;
+    top: -28px;
+    &.bottom { top: auto; bottom: -29px; }
+  }
+
+  &.left-shift { left: 32%; }
+  &.right-shift { left: 68%; }
+}
+
+.reveal .spot-box.blue .spot-tag,
+.reveal .spot-circle.blue .spot-tag {
+  color: $vg-cobalt;
+  border-bottom-color: rgba($vg-cobalt, 0.5);
+}
+
+.reveal .spot-box.gold .spot-tag,
+.reveal .spot-circle.gold .spot-tag {
+  color: $vg-gold-dk;
+  border-bottom-color: rgba($vg-gold-dk, 0.55);
+}
+
+.reveal .spot-box.teal .spot-tag,
+.reveal .spot-circle.teal .spot-tag {
+  color: $vg-teal;
+  border-bottom-color: rgba($vg-teal, 0.55);
+}
+
+@keyframes vgSketchIn {
+  0%   { opacity: 0; transform: scale(1.05) rotate(-1.5deg); }
+  100% { opacity: 1; transform: scale(1) rotate(-0.45deg); }
+}
+
+.reveal .spot-box.fragment.visible,
+.reveal .spot-circle.fragment.visible {
+  animation: vgSketchIn 260ms ease-out;
+}
+
+// ==============================================================================
+// SPONTANEOUS HUMAN STICKY NOTE / MARGIN ASIDE (Used sparingly on 3-4 beats)
+// ==============================================================================
+.reveal .vg-sticky {
+  display: inline-block;
+  background: $vg-postit;
+  border-left: 3.5px solid #D97706;
+  padding: 8px 14px 9px;
+  transform: rotate(-1.3deg);
+  box-shadow: 2px 3px 8px rgba(15, 23, 42, 0.09);
+  text-align: left;
+  font-family: $font-hand;
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 1.18;
+  color: #78350F;
+
+  &.tilt-r { transform: rotate(1.4deg); }
+  &.blue {
+    background: #EFF6FF;
+    border-left-color: $vg-cobalt;
+    color: $vg-navy;
+  }
+  &.coral {
+    background: #FEF2F2;
+    border-left-color: $vg-red;
+    color: #991B1B;
+  }
+
+  .st-sub {
+    display: block;
+    font-family: inherit;
+    font-size: 20px;
+    font-weight: 600;
+    opacity: 0.9;
+  }
+}
+
+// ==============================================================================
+// S02: EDITORIAL SYLLABUS ROADMAP (Replaces 5 identical SaaS cards)
+// ==============================================================================
+.reveal .vg-syllabus {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 10px 44px;
+  width: 100%;
+  margin: 0.25em 0;
+  text-align: left;
+}
+
+.reveal .vg-syl-row {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  align-items: baseline;
+  gap: 8px;
+  padding: 13px 6px 14px;
+  border-bottom: 1px solid $vg-hair;
+
+  &.core {
+    background: linear-gradient(90deg, rgba($vg-hl, 0.38) 0%, rgba($vg-hl, 0.08) 100%);
+    border-bottom: 2px solid $vg-gold;
+    padding-left: 10px;
+    border-radius: 4px;
+  }
+
+  .syl-idx {
+    font-family: $font-serif;
+    font-style: italic;
+    font-size: 32px;
+    font-weight: 600;
+    color: $vg-gold-dk;
+  }
+
+  .syl-head {
+    font-size: 27px;
+    font-weight: 700;
+    color: $vg-navy;
+    line-height: 1.2;
+  }
+
+  .syl-sub {
+    font-size: 19px;
+    color: $vg-muted;
+    margin-top: 3px;
+    line-height: 1.38;
+  }
+}
+
+.reveal .vg-syl-note {
+  margin-top: 12px;
+  font-family: $font-hand;
+  font-size: 26px;
+  color: $vg-red;
+  transform: rotate(-1deg);
+  display: inline-block;
+}
+
+// ==============================================================================
+// S04: MAGAZINE FACT-SHEET SPREAD (Goodfire AI - replaces 4 identical cards)
+// ==============================================================================
+.reveal .vg-mag-spread {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 38px;
+  width: 100%;
+  align-items: start;
+  text-align: left;
+}
+
+.reveal .vg-big-stat {
+  font-family: $font-serif;
+  font-size: 72px;
+  font-weight: 600;
+  color: $vg-navy;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+
+  &.gold { color: $vg-gold-dk; }
+  &.red  { color: $vg-red; }
+  &.teal { color: $vg-teal; }
+  &.md   { font-size: 58px; }
+}
+
+.reveal .vg-stat-lbl {
+  font-size: 21px;
+  font-weight: 600;
+  color: $vg-muted;
+  margin-top: 4px;
+  margin-bottom: 18px;
+}
+
+.reveal .vg-fact-list {
+  border-top: 2px solid $vg-navy;
+  padding-top: 10px;
+
+  .vg-fact {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 12px;
+    padding: 9px 0;
+    border-bottom: 1px solid $vg-hair;
+    font-size: 20px;
+    line-height: 1.36;
+
+    .fk {
+      font-weight: 700;
+      color: $vg-navy;
+      font-size: 17px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding-top: 2px;
+    }
+
+    .fv { color: $vg-ink; }
+  }
+}
+
+.reveal .vg-clipping {
+  background: $vg-paper;
+  border: 1.5px solid #D6D3C9;
+  border-top: 4px solid $vg-gold-dk;
+  padding: 20px 22px 18px;
+  transform: rotate(0.9deg);
+  box-shadow: 3px 5px 14px rgba(15, 23, 42, 0.08);
+  text-align: left;
+
+  .clip-date {
+    font-family: $font-serif;
+    font-style: italic;
+    font-size: 18px;
+    color: $vg-gold-dk;
+    margin-bottom: 4px;
+  }
+
+  .clip-hed {
+    font-family: $font-serif;
+    font-size: 31px;
+    font-weight: 600;
+    color: $vg-ink;
+    line-height: 1.15;
+    margin: 4px 0 10px;
+  }
+
+  .clip-body {
+    font-size: 19px;
+    line-height: 1.44;
+    color: $vg-muted;
+    margin: 0;
+  }
+}
+
+// ==============================================================================
+// RAW UNBOXED FIGURE LAYOUTS (No card borders, no top stripes, no drop shadows!)
+// ==============================================================================
+.reveal .vg-open-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 26px;
+  align-items: center;
+  width: 100%;
+  margin: 0.12em 0 0.24em;
+
+  &.w5842 { grid-template-columns: 1.35fr 1fr; }
+  &.w6040 { grid-template-columns: 1.48fr 1fr; }
+  &.w4456 { grid-template-columns: 0.84fr 1.16fr; }
+  &.w4258 { grid-template-columns: 0.78fr 1.22fr; }
+  &.w3664 { grid-template-columns: 0.62fr 1.38fr; gap: 22px; }
+  &.w6436 { grid-template-columns: 1.65fr 1fr; gap: 28px; }
+  &.w3664-txt { grid-template-columns: 0.92fr 1.68fr; gap: 26px; }
+}
+
+.reveal .vg-open-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+
+  &.v-rule-left {
+    border-left: 1.5px solid $vg-hair;
+    padding-left: 22px;
+  }
+
+  &.text-left {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  img {
+    display: block;
+    margin: 0 auto;
+    max-width: 100%;
+    max-height: 315px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+  }
+
+  &.tall img { max-height: 365px; }
+  &.short img { max-height: 225px; }
+}
+
+.reveal .vg-open-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+
+  .vg-stack-slot {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 4px 0;
+
+    & + .vg-stack-slot {
+      border-top: 1px dashed $vg-rule;
+      padding-top: 10px;
+    }
+
+    img {
+      max-height: 146px;
+      max-width: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+  }
+
+  &.compact .vg-stack-slot img { max-height: 118px; }
+  &.mi-pair {
+    gap: 8px;
+    .vg-stack-slot {
+      padding: 2px 0;
+      & + .vg-stack-slot { padding-top: 8px; }
+      &:first-child img { max-height: 142px; }
+      &:last-child img  { max-height: 92px; }
+    }
+  }
+}
+
+.reveal .vg-fig-cap {
+  font-size: 16px;
+  font-weight: 400;
+  color: $vg-muted;
+  margin-top: 6px;
+  line-height: 1.25;
+  text-align: center;
+
+  strong { color: $vg-navy; font-weight: 700; }
+}
+
+// ==============================================================================
+// S07: HORIZONTAL TIMELINE RAIL (Replaces 4 boxed stage cards)
+// ==============================================================================
+.reveal .vg-timeline {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  width: 100%;
+  margin: 0.14em 0 0.36em;
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: 24px;
+    right: 24px;
+    top: 17px;
+    height: 2px;
+    background: linear-gradient(90deg, $vg-rule 0%, $vg-navy 75%, $vg-red 100%);
+    z-index: 0;
+  }
+}
+
+.reveal .vg-tl-stop {
+  position: relative;
+  text-align: left;
+  padding: 0 4px;
+  display: flex;
+  flex-direction: column;
+
+  .tl-dot {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 2.5px solid $vg-navy;
+    color: $vg-navy;
+    font-family: $font-serif;
+    font-weight: 600;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+    position: relative;
+    z-index: 2;
+  }
+
+  &.final .tl-dot {
+    background: $vg-navy;
+    color: #ffffff;
+    border-color: $vg-navy;
+  }
+
+  .tl-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: $vg-navy;
+    line-height: 1.18;
+    margin-bottom: 8px;
+  }
+
+  .tl-thumb {
+    height: 142px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    margin-bottom: 8px;
+    overflow: hidden;
+
+    img {
+      max-width: 100%;
+      max-height: 134px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
+  }
+
+  .tl-desc {
+    font-size: 17px;
+    color: $vg-ink;
+    line-height: 1.34;
+    margin: 0 0 3px;
+  }
+
+  .tl-cite {
+    font-size: 14px;
+    font-style: italic;
+    color: $vg-faint;
+    margin-top: auto;
+  }
+}
+
+// Hand-drawn Sharpie circle highlighting Stop 4 on click
+.reveal .vg-tl-ring {
+  position: absolute;
+  inset: -8px -10px -8px -10px;
+  border: 3.5px solid $vg-red;
+  border-radius: 22px 14px 19px 12px / 14px 20px 12px 18px;
+  background: rgba($vg-hl, 0.16);
+  transform: rotate(-0.8deg);
+  pointer-events: none;
+  z-index: 1;
+
+  .spot-tag {
+    top: -32px;
+    right: 6px;
+    left: auto;
+    transform: rotate(2.2deg);
+    font-size: 24px;
+  }
+}
+
+// ==============================================================================
+// S12: NUMBERED EDITORIAL 2x2 LIST (Zero cards!)
+// ==============================================================================
+.reveal .vg-num-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px 38px;
+  width: 100%;
+  text-align: left;
+  margin: 0.2em 0;
+}
+
+.reveal .vg-num-item {
+  border-top: 2px solid $vg-hair;
+  padding: 14px 8px 6px 0;
+  position: relative;
+
+  .ni-num {
+    font-family: $font-serif;
+    font-style: italic;
+    font-size: 28px;
+    font-weight: 600;
+    color: $vg-gold-dk;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .ni-title {
+    font-size: 25px;
+    font-weight: 700;
+    color: $vg-navy;
+    margin-bottom: 6px;
+    line-height: 1.18;
+  }
+
+  .ni-body {
+    font-size: 20px;
+    color: $vg-ink;
+    line-height: 1.42;
+    margin: 0;
+  }
+
+  &.focus-item {
+    border-top-color: $vg-red;
+    background: linear-gradient(180deg, rgba(#FEE2E2, 0.45) 0%, rgba(#FEE2E2, 0.08) 100%);
+    padding: 14px 14px 12px;
+    border-radius: 4px;
+    .ni-num { color: $vg-red; }
+    .ni-title { color: #991B1B; }
+  }
+}
+
+// ==============================================================================
+// S13: SINGLE HORIZONTAL CITATION RIBBON (Replaces 4 chips)
+// ==============================================================================
+.reveal .vg-cite-ribbon {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  width: 100%;
+  border-top: 1.5px solid $vg-hair;
+  border-bottom: 1.5px solid $vg-hair;
+  padding: 9px 4px;
+  margin: 0.16em 0 0.22em;
+  font-size: 16.5px;
+  color: $vg-muted;
+
+  .cr-node {
+    strong { color: $vg-navy; }
+  }
+  .cr-arrow { color: $vg-gold-dk; font-weight: 700; }
+}
+
+// ==============================================================================
+// S14: SPLIT VLA LINEAGE (No outer boxes!)
+// ==============================================================================
+.reveal .vg-vla-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  width: 100%;
+  margin: 0.1em 0 0.22em;
+  text-align: left;
+
+  .vla-col {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+
+    & + .vla-col {
+      border-left: 1.5px solid $vg-hair;
+      padding-left: 26px;
+    }
+
+    .vc-head {
+      font-size: 22px;
+      font-weight: 700;
+      color: $vg-navy;
+      margin-bottom: 6px;
+      span {
+        font-family: $font-serif;
+        font-style: italic;
+        color: $vg-gold-dk;
+        font-weight: 600;
+        margin-right: 6px;
+      }
+    }
+
+    .vc-img {
+      height: 192px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 7px;
+
+      img {
+        max-width: 100%;
+        max-height: 188px;
+        width: auto;
+        height: auto;
+        object-fit: contain;
+      }
+    }
+
+    .vc-list {
+      font-size: 16.5px;
+      color: $vg-muted;
+      line-height: 1.35;
+      margin: 0;
+      strong { color: $vg-ink; }
+    }
+  }
+}
+
+// ==============================================================================
+// S16: NUMBERED EDITORIAL MANIFESTO ROWS (Replaces 3 cards)
+// ==============================================================================
+.reveal .vg-manifesto {
+  width: 100%;
+  text-align: left;
+  margin: 0.18em 0;
+
+  .mf-row {
+    display: grid;
+    grid-template-columns: 82px 260px 1fr;
+    align-items: baseline;
+    gap: 18px;
+    padding: 20px 6px;
+    border-bottom: 1.5px solid $vg-hair;
+
+    &:first-child { border-top: 2px solid $vg-navy; }
+
+    .mf-num {
+      font-family: $font-serif;
+      font-size: 46px;
+      font-weight: 600;
+      color: $vg-gold;
+      line-height: 1;
+    }
+
+    .mf-label {
+      font-size: 26px;
+      font-weight: 700;
+      color: $vg-navy;
+      line-height: 1.2;
+    }
+
+    .mf-body {
+      font-size: 22px;
+      color: $vg-ink;
+      line-height: 1.42;
+      margin: 0;
+    }
+  }
+}
+
+// ==============================================================================
+// S17: ASYMMETRIC NOTEBOOK (Left list 1, 3, 4 | Right hero Novelty 2)
+// ==============================================================================
+.reveal .vg-asym-nov {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 32px;
+  width: 100%;
+  align-items: stretch;
+  text-align: left;
+}
+
+.reveal .vg-nov-list {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+
+  .nl-item {
+    border-left: 3px solid $vg-rule;
+    padding: 4px 0 4px 16px;
+
+    .nl-k {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: $vg-faint;
+    }
+    .nl-t {
+      font-size: 23px;
+      font-weight: 700;
+      color: $vg-navy;
+      margin: 2px 0 4px;
+    }
+    .nl-b {
+      font-size: 18.5px;
+      color: $vg-ink;
+      line-height: 1.38;
+      margin: 0;
+    }
+  }
+}
+
+.reveal .vg-nov-hero {
+  position: relative;
+  background: $vg-paper;
+  border-left: 4px solid $vg-red;
+  padding: 24px 24px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  .nh-k {
+    font-family: $font-serif;
+    font-style: italic;
+    font-size: 19px;
+    color: $vg-red;
+    margin-bottom: 6px;
+  }
+  .nh-t {
+    font-family: $font-serif;
+    font-size: 32px;
+    font-weight: 600;
+    color: $vg-ink;
+    line-height: 1.15;
+    margin-bottom: 12px;
+  }
+  .nh-b {
+    font-size: 21px;
+    color: $vg-ink;
+    line-height: 1.44;
+    margin: 0;
+  }
+}
+
+.reveal .vg-hero-ring {
+  position: absolute;
+  inset: -6px;
+  border: 3.5px solid $vg-red;
+  border-radius: 16px 8px 12px 10px / 10px 14px 8px 14px;
+  transform: rotate(-0.6deg);
+  pointer-events: none;
+
+  .spot-tag {
+    top: -32px;
+    right: 12px;
+    left: auto;
+    transform: rotate(1.6deg);
+    font-size: 24px;
+  }
+}
+
+// ==============================================================================
+// S18 & S19: FRAMELESS CHALKBOARD / NOTEBOOK MATH CONTRAST
+// ==============================================================================
+.reveal .vg-math-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  width: 100%;
+  margin: 0.2em 0;
+  text-align: left;
+
+  .ms-col {
+    padding: 16px 26px;
+
+    & + .ms-col {
+      border-left: 2px solid $vg-rule;
+      background: linear-gradient(180deg, rgba($vg-paper, 0.95) 0%, rgba($vg-paper, 0.35) 100%);
+    }
+
+    p { margin: 0.1em 0; }
+
+    .ms-k {
+      font-family: $font-serif;
+      font-style: italic;
+      font-size: 19px;
+      color: $vg-gold-dk;
+    }
+
+    .ms-t {
+      font-family: $font-serif;
+      font-size: 30px;
+      font-weight: 600;
+      color: $vg-navy;
+      margin-bottom: 10px;
+    }
+
+    .ms-eq {
+      font-size: 0.7em;
+      margin: 0.28em 0 0.42em;
+      text-align: center;
+    }
+
+    ul {
+      margin: 0.2em 0 0;
+      padding-left: 1.05em;
+      font-size: 24px;
+      line-height: 1.42;
+    }
+
+    li { margin-bottom: 0.2em; }
+  }
+}
+
+.reveal .vg-proof-col {
+  text-align: left;
+  padding-right: 18px;
+  border-right: 1.5px solid $vg-hair;
+
+  p { margin: 0.1em 0; }
+
+  .pc-k {
+    font-family: $font-serif;
+    font-style: italic;
+    font-size: 18px;
+    color: $vg-faint;
+  }
+
+  .pc-t {
+    font-family: $font-serif;
+    font-size: 26px;
+    font-weight: 600;
+    color: $vg-navy;
+    margin-bottom: 8px;
+  }
+
+  .pc-eq {
+    font-size: 0.64em;
+    margin: 0.2em 0 0.35em;
+    text-align: center;
+  }
+
+  ul {
+    margin: 0.2em 0 0;
+    padding-left: 1.05em;
+    font-size: 21px;
+    line-height: 1.42;
+    color: $vg-ink;
+  }
+
+  li { margin-bottom: 0.28em; }
+}
+
+// ==============================================================================
+// S20: CLEAN INLINE LEGEND STRIP (Replaces chunky rounded pills)
+// ==============================================================================
+.reveal .vg-legend-line {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  margin-top: 12px;
+  font-size: 19px;
+  color: $vg-ink;
+
+  .lg-dot {
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    margin-right: 7px;
+    vertical-align: middle;
+
+    &.spatial { background: $vg-cobalt; }
+    &.task    { background: $vg-violet; }
+    &.action  { background: $vg-teal; }
+  }
+}
+
+// ==============================================================================
+// S21-S27 VARIED SIDE-BY-SIDE & HERO-STAT HELPERS
+// ==============================================================================
+.reveal .vg-side-notes {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  text-align: left;
+
+  .sn-stat {
+    font-family: $font-serif;
+    font-size: 56px;
+    font-weight: 600;
+    line-height: 0.96;
+    color: $vg-navy;
+
+    &.green { color: $vg-teal; }
+    &.red   { color: $vg-red; }
+    &.gold  { color: $vg-gold-dk; }
+  }
+
+  .sn-sub {
+    font-size: 18px;
+    color: $vg-muted;
+    margin-top: -8px;
+    margin-bottom: 4px;
+  }
+
+  .sn-pt {
+    font-size: 21px;
+    line-height: 1.38;
+    color: $vg-ink;
+    border-left: 3px solid $vg-hair;
+    padding-left: 13px;
+
+    strong { color: $vg-navy; }
+  }
+}
+
+// Bold editorial thesis bar above a hero figure (S25)
+.reveal .vg-thesis-bar {
+  font-family: $font-serif;
+  font-style: italic;
+  font-size: 26px;
+  color: $vg-ink;
+  text-align: center;
+  margin: 0.05em 0 0.14em;
+}
+
+// Compact horizontal stat contrast strip (S23, S31, S34)
+.reveal .vg-stat-strip {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 36px;
+  margin-top: 10px;
+  border-top: 1.5px solid $vg-hair;
+  padding-top: 9px;
+
+  .ss-cell {
+    font-size: 20px;
+    color: $vg-muted;
+
+    strong {
+      font-family: $font-serif;
+      font-size: 26px;
+      color: $vg-navy;
+      margin-right: 5px;
+    }
+
+    &.red strong   { color: $vg-red; }
+    &.green strong { color: $vg-teal; }
+    &.gold strong  { color: $vg-gold-dk; }
+  }
+}
+
+// ==============================================================================
+// S29: CLASSIC ACADEMIC BOOKTABS SPECIFICATION TABLE (Replaces 3 SaaS cards)
+// ==============================================================================
+.reveal .vg-spec-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.22em 0;
+  font-size: 21px;
+  text-align: left;
+
+  thead th {
+    border-top: 2.5px solid $vg-navy;
+    border-bottom: 1.5px solid $vg-navy;
+    padding: 10px 14px;
+    font-family: $font-serif;
+    font-size: 21px;
+    font-weight: 600;
+    color: $vg-navy;
+    background: transparent;
+  }
+
+  tbody td {
+    padding: 12px 14px;
+    border-bottom: 1px solid $vg-hair;
+    vertical-align: top;
+    line-height: 1.38;
+    color: $vg-ink;
+
+    &:first-child {
+      font-weight: 700;
+      color: $vg-navy;
+      width: 24%;
+      white-space: nowrap;
+    }
+
+    &:last-child {
+      color: $vg-muted;
+      width: 28%;
+      font-size: 18.5px;
+    }
+  }
+
+  tbody tr:last-child td {
+    border-bottom: 2.5px solid $vg-navy;
+  }
+}
+
+// ==============================================================================
+// S35 & S36: WARM EDITORIAL OUTRO & OPEN-VS-NEXT LEDGER
+// ==============================================================================
+.reveal .vg-outro-lessons {
+  width: 100%;
+  text-align: left;
+  margin: 0.2em 0;
+
+  .ol-item {
+    display: grid;
+    grid-template-columns: 74px 1fr;
+    gap: 14px;
+    padding: 18px 0;
+    border-bottom: 1px solid #DFDBD0;
+
+    &:first-child { border-top: 2px solid $vg-navy; }
+
+    .ol-roman {
+      font-family: $font-serif;
+      font-style: italic;
+      font-size: 38px;
+      font-weight: 600;
+      color: $vg-gold-dk;
+      line-height: 1;
+    }
+
+    .ol-hed {
+      font-family: $font-serif;
+      font-size: 29px;
+      font-weight: 600;
+      color: $vg-navy;
+      margin-bottom: 4px;
+    }
+
+    .ol-txt {
+      font-size: 21px;
+      color: $vg-ink;
+      line-height: 1.4;
+      margin: 0;
+    }
+  }
+}
+
+.reveal .vg-ledger {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 34px;
+  width: 100%;
+  text-align: left;
+  margin: 0.14em 0 0.28em;
+
+  .ld-col {
+    border-left: 3.5px solid $vg-red;
+    padding-left: 18px;
+
+    &.next { border-left-color: $vg-teal; }
+
+    .ld-h {
+      font-family: $font-serif;
+      font-size: 27px;
+      font-weight: 600;
+      color: $vg-navy;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 20px;
+      line-height: 1.45;
+      color: $vg-ink;
+      margin: 0 0 8px 0;
+    }
+  }
+}
+
+// Side-by-side raw figure pair (S31, S33, S34)
+.reveal .vg-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: end;
+  width: 100%;
+  margin: 0.14em 0;
+
+  .vg-pair-item {
+    text-align: center;
+
+    img {
+      max-height: 350px;
+      max-width: 100%;
+      width: auto;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .vg-cap {
+      font-size: 17.5px;
+      font-weight: 600;
+      color: $vg-muted;
+      margin-top: 7px;
+      line-height: 1.3;
+    }
+  }
+}
+
+// Slide 26 compact takeaway + PR-12 contrast sticky bar
+.reveal .vg-wrist-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  margin-top: 4px;
+
+  .wb-txt {
+    text-align: left;
+    font-size: 21px;
+    line-height: 1.42;
+    color: $vg-ink;
+    strong { color: $vg-navy; }
+    .red-val { color: $vg-red; font-weight: 700; }
+  }
+}
+
+// Slide 37 clean editorial links (no blue SaaS pills)
+.reveal .vg-links {
+  display: inline-block;
+  text-align: left;
+  margin: 0.45em auto 0;
+  font-size: 24px;
+  line-height: 1.8;
+  border-top: 1.5px solid $vg-hair;
+  padding-top: 14px;
+
+  a {
+    color: $vg-navy;
+    text-decoration: none;
+    font-family: ui-monospace, Menlo, monospace;
+    font-size: 21px;
+    border-bottom: 1.5px solid $vg-gold;
+    padding-bottom: 1px;
+
+    &:hover { border-bottom-color: $vg-navy; }
+  }
+}
+
+// ==============================================================================
+// SLIDE 30: INTERACTIVE MOLMOBOT HOOK EXPLORER (Clean editorial tool style)
+// ==============================================================================
+.reveal #vg-explorer {
+  width: 100%;
+  text-align: left;
+  background: $vg-paper;
+  border: 1.5px solid $vg-rule;
+  border-radius: 6px;
+  padding: 13px 16px;
+
+  .vge-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 11px;
+  }
+
+  .vge-btn {
+    padding: 5px 12px;
+    border-radius: 4px;
+    border: 1.5px solid $vg-rule;
+    background: #ffffff;
+    color: $vg-ink;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 120ms ease;
+
+    &:hover { border-color: $vg-navy; color: $vg-navy; }
+    &.active { background: $vg-navy; border-color: $vg-navy; color: #ffffff; }
+  }
+
+  .vge-streams {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 11px;
+  }
+
+  .vge-box {
+    border: 1.5px solid $vg-rule;
+    border-radius: 4px;
+    padding: 10px 13px;
+    background: #ffffff;
+    transition: border-color 150ms ease;
+
+    &.lit-vlm { border-color: $vg-cobalt; background: #F8FAFF; }
+    &.lit-ae  { border-color: $vg-teal; background: #F4FBF9; }
+  }
+
+  .vge-box-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 7px;
+    font-size: 18px;
+    font-weight: 700;
+    color: $vg-navy;
+  }
+
+  .vge-subtag {
+    font-size: 13px;
+    font-weight: 600;
+    color: $vg-faint;
+    font-family: ui-monospace, Menlo, monospace;
+  }
+
+  .vge-toks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 8px;
+  }
+
+  .vge-tok {
+    font-family: ui-monospace, Menlo, monospace;
+    font-size: 13px;
+    padding: 2px 7px;
+    border-radius: 3px;
+    background: #F8FAFC;
+    border: 1px solid $vg-rule;
+    color: $vg-muted;
+
+    &.lit { background: $vg-cobalt; border-color: $vg-cobalt; color: #ffffff; font-weight: 700; }
+  }
+
+  .vge-rail {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 4px;
+  }
+
+  .vge-layer {
+    text-align: center;
+    font-family: ui-monospace, Menlo, monospace;
+    font-size: 12px;
+    padding: 4px 2px;
+    border-radius: 3px;
+    background: #F8FAFC;
+    border: 1px solid $vg-hair;
+    color: $vg-faint;
+
+    &.lit-vlm   { background: $vg-cobalt; border-color: $vg-cobalt; color: #ffffff; font-weight: 700; }
+    &.lit-ae    { background: $vg-teal;   border-color: $vg-teal;   color: #ffffff; font-weight: 700; }
+    &.lit-warn  { background: $vg-red;    border-color: $vg-red;    color: #ffffff; font-weight: 700; }
+  }
+
+  .vge-flow-note {
+    font-size: 14px;
+    font-weight: 600;
+    color: $vg-gold-dk;
+    background: #FFFDF2;
+    border-left: 3px solid $vg-gold;
+    padding: 4px 9px;
+    margin-bottom: 8px;
+  }
+
+  .vge-detail {
+    background: #ffffff;
+    border-left: 3.5px solid $vg-navy;
+    padding: 9px 13px;
+    font-size: 17px;
+    line-height: 1.38;
+    color: $vg-ink;
+
+    code {
+      font-family: ui-monospace, Menlo, monospace;
+      font-size: 14.5px;
+      background: #F1F5F9;
+      padding: 1px 6px;
+      border-radius: 3px;
+    }
+  }
+}
