@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="a4b-harness-groot2" viewBox="0 0 1120 395" role="img" aria-labelledby="a4b-harness-groot2-t a4b-harness-groot2-d">
+<title id="a4b-harness-groot2-t">X-Harness frozen-policy gains and Agentic GR00T 2 cluttered assembly results</title>
+<desc id="a4b-harness-groot2-d">Left panel shows X-Harness gains with zero weight updates across VLABench, RoboMME, LIBERO-PRO, and RoboDojo. Right panel shows GR00T 2 100-trial assembly lifting to 97-98 percent with an agent.</desc>
+<style>
+  #a4b-harness-groot2 text { font-family: "Source Sans Pro", "Pretendard", sans-serif; }
+  #a4b-harness-groot2 .hdr { font-size: 21px; fill: #012169; font-weight: 700; }
+  #a4b-harness-groot2 .lbl { font-size: 18px; fill: #1E293B; font-weight: 600; }
+  #a4b-harness-groot2 .val { font-size: 16px; font-weight: 700; }
+  #a4b-harness-groot2 .sub { font-size: 15px; fill: #64748B; }
+</style>
+<rect width="1120" height="395" fill="#ffffff"/>
+
+<!-- Left Panel: X-Harness (arXiv:2611.34778) -->
+<rect x="16" y="10" width="540" height="372" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+<text x="286" y="42" text-anchor="middle" class="hdr">X-Harness: Zero Weight Updates (470K+ rollouts)</text>
+<!-- Legend -->
+<rect x="112" y="54" width="14" height="14" rx="2" fill="#94A3B8"/>
+<text x="132" y="66" class="sub">Frozen base policy</text>
+<rect x="290" y="54" width="14" height="14" rx="2" fill="#012169"/>
+<text x="310" y="66" class="sub">+ X-Harness (Opus / 3-VLM)</text>
+
+<!-- Bars x: 165..465 -> 300px = 100% -> 3.0px per % -->
+<!-- VLABench: 25.5 -> 68.3 (+42.8) -->
+<text x="155" y="114" text-anchor="end" class="lbl">VLABench</text>
+<rect x="165" y="92" width="76.5" height="17" rx="3" fill="#94A3B8"/>
+<text x="247" y="106" class="sub">25.5%</text>
+<rect x="165" y="111" width="204.9" height="19" rx="3" fill="#012169"/>
+<text x="376" y="126" class="val" fill="#012169">68.3% (+42.8)</text>
+
+<!-- RoboMME: 50.0 -> 89.7 (+39.7) highlighted in gold! -->
+<text x="155" y="182" text-anchor="end" class="lbl" fill="#9A7B3F">RoboMME</text>
+<rect x="165" y="160" width="150.0" height="17" rx="3" fill="#94A3B8"/>
+<text x="321" y="174" class="sub">50.0%</text>
+<rect x="165" y="179" width="269.1" height="19" rx="3" fill="#B9975B"/>
+<text x="440" y="194" class="val" fill="#9A7B3F">89.7% (+39.7)</text>
+
+<!-- LIBERO-PRO: 58.6 -> 95.4 (+36.8) -->
+<text x="155" y="250" text-anchor="end" class="lbl">LIBERO-PRO</text>
+<rect x="165" y="228" width="175.8" height="17" rx="3" fill="#94A3B8"/>
+<text x="347" y="242" class="sub">58.6%</text>
+<rect x="165" y="247" width="286.2" height="19" rx="3" fill="#012169"/>
+<text x="457" y="262" class="val" fill="#012169">95.4%</text>
+
+<!-- RoboDojo pool: 35.0 -> 62.2 (+27.2) -->
+<text x="155" y="318" text-anchor="end" class="lbl">RoboDojo</text>
+<rect x="165" y="296" width="105.0" height="17" rx="3" fill="#94A3B8"/>
+<text x="276" y="310" class="sub">35.0%</text>
+<rect x="165" y="315" width="186.6" height="19" rx="3" fill="#012169"/>
+<text x="358" y="330" class="val" fill="#012169">62.2% (+27.2)</text>
+
+<text x="286" y="366" text-anchor="middle" class="sub">Compiles 16.7-25 Hz offline code + Semi-online rescue (4-17x fewer tokens)</text>
+
+<!-- Right Panel: Agentic GR00T 2 (100-trial real assembly) -->
+<rect x="572" y="10" width="532" height="372" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+<text x="838" y="42" text-anchor="middle" class="hdr">Agentic GR00T 2: Cluttered Assembly (100 trials)</text>
+<!-- Legend -->
+<rect x="615" y="54" width="14" height="14" rx="2" fill="#CBD5E1"/>
+<text x="635" y="66" class="sub">SFT</text>
+<rect x="688" y="54" width="14" height="14" rx="2" fill="#64748B"/>
+<text x="708" y="66" class="sub">SFT+DAgger</text>
+<rect x="822" y="54" width="14" height="14" rx="2" fill="#012169"/>
+<text x="842" y="66" class="sub">+ Agent (WAM API + CaP)</text>
+
+<!-- Vertical bars y: 312 down to 102 -> 2.1px per % -->
+<line x1="615" y1="312" x2="1065" y2="312" stroke="#94A3B8" stroke-width="1.5"/>
+
+<!-- Toy Plane: 69, 84, 98 -->
+<rect x="635" y="167.1" width="34" height="144.9" rx="3" fill="#CBD5E1"/>
+<text x="652" y="160" text-anchor="middle" class="sub">69</text>
+<rect x="673" y="135.6" width="34" height="176.4" rx="3" fill="#64748B"/>
+<text x="690" y="128" text-anchor="middle" class="sub">84</text>
+<rect x="711" y="106.2" width="34" height="205.8" rx="3" fill="#012169"/>
+<text x="728" y="99" text-anchor="middle" class="val" fill="#012169">98</text>
+<text x="690" y="336" text-anchor="middle" class="lbl">Toy Plane</text>
+
+<!-- Toy Tractor: 51, 78, 97 -->
+<rect x="782" y="204.9" width="34" height="107.1" rx="3" fill="#CBD5E1"/>
+<text x="799" y="198" text-anchor="middle" class="sub">51</text>
+<rect x="820" y="148.2" width="34" height="163.8" rx="3" fill="#64748B"/>
+<text x="837" y="141" text-anchor="middle" class="sub">78</text>
+<rect x="858" y="108.3" width="34" height="203.7" rx="3" fill="#012169"/>
+<text x="875" y="101" text-anchor="middle" class="val" fill="#012169">97</text>
+<text x="837" y="336" text-anchor="middle" class="lbl">Toy Tractor</text>
+
+<!-- Hot Wheels: 23, 71, 97 -->
+<rect x="929" y="263.7" width="34" height="48.3" rx="3" fill="#CBD5E1"/>
+<text x="946" y="256" text-anchor="middle" class="sub">23</text>
+<rect x="967" y="162.9" width="34" height="149.1" rx="3" fill="#64748B"/>
+<text x="984" y="155" text-anchor="middle" class="sub">71</text>
+<rect x="1005" y="108.3" width="34" height="203.7" rx="3" fill="#012169"/>
+<text x="1022" y="101" text-anchor="middle" class="val" fill="#012169">97</text>
+<text x="984" y="336" text-anchor="middle" class="lbl">Hot Wheels</text>
+
+<text x="838" y="366" text-anchor="middle" class="sub">Combined 292/300 (97.3%) on real YAM · GR00T 2 Turbo: 124 ms on Thor</text>
+</svg>

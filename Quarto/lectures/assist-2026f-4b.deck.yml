@@ -1,0 +1,24 @@
+profile: lecture
+publish: false
+title: "Inside and Beyond the VLA: Neural Geometry and Agentic Robotics"
+audience:
+  assumes: none
+  size: "20"
+  description: Working-professional MBA students (aSSIST AI & Strategic Management MBA, 2026-2)
+delivery: hybrid
+duration_min: 30
+video_min: 0
+qa_min: 2
+language:
+  slides: en
+  notes: ko
+  korean_allowance: 0
+sources:
+  - https://arxiv.org/abs/2610.20840
+  - https://arxiv.org/abs/2609.24170
+  - https://research.nvidia.com/labs/srl/projects/astranomy/
+  - https://research.nvidia.com/labs/gear/gr00t-2/
+  - https://arxiv.org/abs/2610.20442
+  - https://arxiv.org/abs/2611.34778
+  - https://arxiv.org/abs/2611.09030
+  - https://mmlab.hk/research/PhysicalRSI

@@ -1,0 +1,291 @@
+---
+title: "Inside and Beyond the VLA"
+subtitle: "Neural Geometry & Agentic Robotics after the Astra Moment<br>aSSIST MBA · Session 3 (Period 2, Part 2)"
+author: Yunsung Lee
+institute: WoRV / MaumAI
+date: "2026-12-05"
+title-slide-attributes:
+  data-background-gradient: "linear-gradient(180deg, #ffffff 0%, #E8EDF5 100%)"
+format:
+  revealjs:
+    theme: [default, ../clean-academic.scss]
+    css: assist-2026f-4b.css
+bibliography: ../../Bibliography_base.bib
+---
+
+## Recap: from VLA black boxes to what comes next
+
+- **Deck 4 recap:** VLAs map vision and language to actions
+- **Part 1 (8 min):** what geometric map lives *inside* a VLA?
+- **Part 2 (20 min):** after GPT-6 Astra, can agents run robots?
+- **Bridge:** how agentic tools fit your Dec 11 hackathon
+
+
+## {.divider}
+
+::: {.divider-number}
+1
+:::
+
+::: {.divider-title}
+Inside the VLA
+:::
+
+::: {.divider-sub}
+Neural Geometry in MolmoBot (Goodfire AI, Oct 2026)
+:::
+
+
+## What shape does the world take inside a VLA?
+
+![](../../Figures/papers/VLAGeometry/headline.png){width="92%"}
+
+- Checking if a concept is *readable* misses the [shape]{.hi-gold} it forms
+- Inside a VLA, physical quantities curve around real joint and task limits
+
+::: {.footnote}
+Source: Jacobs et al. (Goodfire AI, Oct 2026), [arXiv:2610.20840](https://arxiv.org/abs/2610.20840), Fig. 1.
+:::
+
+
+## What is Mechanistic Interpretability?
+
+![](../../Figures/papers/VLAGeometry/ref_bereska2024_fig1.png){width="76%"}
+
+- Black-box XAI only highlights pixels after the fact
+- Mechanistic Interpretability inspects live internal signals
+- Hooks **read** states and **edit** them to test cause and effect
+
+::: {.footnote}
+Sources: Bereska &amp; Gavves (TMLR 2024), Fig. 1; Jacobs et al. (Goodfire AI, 2026), [arXiv:2610.20840](https://arxiv.org/abs/2610.20840).
+:::
+
+
+## Seven control concepts inside MolmoBot
+
+![](../../Figures/papers/VLAGeometry/variables.png){width="84%"}
+
+- **Spatial (1-3):** hand, target, and distance (in the VLM)
+- **Task (4-5):** contact and phase (VLM + Action Expert)
+- **Action (6-7):** wrist and gripper (read + causal edit)
+
+::: {.footnote}
+Source: Jacobs et al. (Goodfire AI, Oct 2026), [arXiv:2610.20840](https://arxiv.org/abs/2610.20840).
+:::
+
+
+## End-effector position: a 3D map from pixels alone
+
+![](../../Figures/papers/VLAGeometry/position.png){width="68%"}
+
+- Accuracy: [$R^2 = 0.92$]{.hi-green} (error 2.7-4.0 cm, within gripper width)
+- The VLM gets **zero joint sensors** and infers 3D hand coordinates from RGB pixels
+
+::: {.footnote}
+Source: Jacobs et al. (Goodfire AI, Oct 2026), [arXiv:2610.20840](https://arxiv.org/abs/2610.20840), Fig. 2.
+:::
+
+
+## Contact: genuine visual sight, not a timer
+
+![](../../Figures/papers/VLAGeometry/contact.png){width="74%"}
+
+- Contact classifier reaches [**91.3%**]{.hi-green} accuracy (AUC 0.954)
+- Still detects forced early touch and induced slip at [**85-92%**]{.hi}
+
+::: {.footnote}
+Source: Jacobs et al. (Goodfire AI, Oct 2026), [arXiv:2610.20840](https://arxiv.org/abs/2610.20840), Fig. 4 &amp; App. Fig. S9.
+:::
+
+
+## Task phase: fragile whenever the arm pauses
+
+![](../../Figures/papers/VLAGeometry/phase.png){width="72%"}
+
+- Without action history, freezing one frame tricks reach into [grasp (50-86%)]{.hi-red}
+- A brief pause triggers spurious gripper errors ([+43 pp / -68 pp]{.hi-red})
+
+::: {.footnote}
+Source: Jacobs et al. (Goodfire AI, Oct 2026), [arXiv:2610.20840](https://arxiv.org/abs/2610.20840), Fig. 5 &amp; App. Fig. S11.
+:::
+
+
+## Takeaway: internal shape explains why VLAs fail
+
+- **Curved internals:** physical limits bend concepts into arcs and L-curves
+- **Real sight, fragile state:** VLAs see contact well, yet lack episode memory
+- **Design lever:** missing action history directly creates pause failures
+
+::: {.keybox}
+If single-frame VLAs are brittle on reasoning and recovery, what happens when a frontier reasoning model takes control?
+:::
+
+::: {.footnote}
+Source: Jacobs et al. (Goodfire AI, Oct 2026), [arXiv:2610.20840](https://arxiv.org/abs/2610.20840).
+:::
+
+
+## {.divider}
+
+::: {.divider-number}
+2
+:::
+
+::: {.divider-title}
+After the Astra Moment
+:::
+
+::: {.divider-sub}
+Agentic Robotics (September - November 2026)
+:::
+
+
+## The Astra moment: an unexpected robot policy
+
+{{< inline-svg ../../Figures/lectures/assist-2026f-4b/chart-robodojo-polarization.svg width="86%" >}}
+
+- OpenAI launched **GPT-6 Astra** (Sep 3, 2026) with no robotics claim
+- Zero-shot #1 on RoboDojo ([22.5%]{.hi-gold}), yet only [4.0%]{.hi-red} on precision
+
+::: {.footnote}
+Sources: [OpenAI (Sep 3, 2026)](https://openai.com/index/gpt-6-astra/) · Zhang et al., [arXiv:2609.24170](https://arxiv.org/abs/2609.24170) (v1 Sep 21 / v2 Nov 29, 2026).
+:::
+
+
+## NVIDIA Astranomy: zero-shot leap on RoboLab-120
+
+{{< inline-svg ../../Figures/lectures/assist-2026f-4b/chart-astranomy-sr.svg width="86%" >}}
+
+- Agentic Astra + Codex hits [**74.8%**]{.hi-gold} zero-shot vs **28.0%** for $\pi_{0.5}$
+- Orchestrated WAM ([66.5%]{.hi}) barely beat stateless Direct EEF ([66.3%]{.hi})
+
+::: {.footnote}
+Source: Yang, Khetan, &amp; Zhang (NVIDIA SRL), *Astranomy*, CoRL 2026 LBR (Oct 14, 2026), [project report](https://research.nvidia.com/labs/srl/projects/astranomy/).
+:::
+
+
+## The hidden bill: 400x latency and $36 per episode
+
+{{< inline-svg ../../Figures/lectures/assist-2026f-4b/chart-astranomy-cost-latency.svg width="88%" >}}
+
+- Direct Astra: [**18.56 s/call**]{.hi-red} vs **47 ms** ($\pi_{0.5}$) · 95-98% waiting
+- Pick-and-place only: no contact-rich insertion or dynamic motion
+
+::: {.footnote}
+Source: NVIDIA SRL, *Astranomy* (Oct 14, 2026), Table 3 &amp; §7, [project report](https://research.nvidia.com/labs/srl/projects/astranomy/).
+:::
+
+
+## What "agentic robotics" actually means
+
+```{=html}
+<div class="pillar-grid">
+  <div class="pillar-card">
+    <div class="pillar-title">1. Model (5)</div>
+    <div class="pillar-items">Training · Perception · Planning · Control · Adaptation</div>
+  </div>
+  <div class="pillar-card">
+    <div class="pillar-title">2. Data (3)</div>
+    <div class="pillar-items">Collection · Annotation · Refinement</div>
+  </div>
+  <div class="pillar-card">
+    <div class="pillar-title">3. Environment (3)</div>
+    <div class="pillar-items">Reconstruction · Task Generation · Benchmarking</div>
+  </div>
+  <div class="pillar-card gold">
+    <div class="pillar-title">4. Harness (6)</div>
+    <div class="pillar-items">Orchestration · Memory · Monitoring &amp; Recovery · Skills · Infra · Layered Systems</div>
+  </div>
+</div>
+```
+
+- Shift from one policy to a **goal-directed agent + harness**
+- Calls perception, skills, and code; checks results; retries
+
+::: {.footnote}
+Source: Qin et al. (CUHK MMLab et al., Oct 14, 2026), *Towards Agentic Robots*, [arXiv:2610.20442](https://arxiv.org/abs/2610.20442), Table 1.
+:::
+
+
+## X-Harness & Agentic GR00T 2: hybrid systems win
+
+{{< inline-svg ../../Figures/lectures/assist-2026f-4b/chart-xharness-groot2.svg width="88%" >}}
+
+- **X-Harness:** frozen policies up [**+42.8 pp**]{.hi-green} (RoboMME **+39.7 pp**)
+- **GR00T 2:** agent + WAM API hits [**292/300**]{.hi} real assembly
+
+::: {.footnote}
+Sources: Lai et al. (Nov 25, 2026), [arXiv:2611.34778](https://arxiv.org/abs/2611.34778) (CC BY 4.0) · NVIDIA GEAR, [GR00T 2](https://research.nvidia.com/labs/gear/gr00t-2/) (Nov 9, 2026).
+:::
+
+
+## Code agents that debug robot policies
+
+{{< inline-svg ../../Figures/lectures/assist-2026f-4b/chart-code-repair.svg width="86%" >}}
+
+- Scale: **9 tasks, 631 configs, 27,600 rollouts** (Berkeley/Bosch/NVIDIA)
+- Generation $\neq$ repair: Opus 5 [**81%**]{.hi-green} vs Astra [**48%**]{.hi-red}
+
+::: {.footnote}
+Source: Chen et al. (Nov 6, 2026), [arXiv:2611.09030](https://arxiv.org/abs/2611.09030) (CC BY 4.0), Table 1.
+:::
+
+
+## PhysicalRSI: evolving the control harness
+
+```{=html}
+<div class="chips">
+  <div class="chip-gold"><b>36.27 / 31.4%</b>RoboDojo-Sim #1 (Oct 8, 2026)</div>
+  <div class="chip-light"><b>Dual-loop</b>System 2 rewrites System 1 harness</div>
+  <div class="chip-light"><b>Evolution</b>vary &rarr; evaluate &rarr; select &rarr; inherit</div>
+</div>
+```
+
+- **Self-Harness:** System 2 edits routing, code, and memory
+- **Oct 8 snapshot:** #1 on RoboDojo; later passed by VPP2/GR00T 2
+- **Reality check:** evolves harnesses, not yet L5 meta-learning
+
+::: {.footnote}
+Sources: HKU MMLab &amp; KAI, [PhysicalRSI 1.0](https://mmlab.hk/research/PhysicalRSI) (Oct 2026, Apache-2.0) · Survey check: Zhou et al., [arXiv:2610.18842](https://arxiv.org/abs/2610.18842).
+:::
+
+
+## Where agentic robotics still hits a wall
+
+- **Latency & cost:** 13-19 s/call and up to \$36/ep (Astranomy)
+- **Contact & collision:** tight clearance & cables break (`2611.09030`)
+- **Real safety:** unsafe actions halted real Astra runs (`2609.24170`)
+- **Feedback gap:** agents see symptoms but miss physical causes
+
+::: {.footnote}
+Sources: [NVIDIA Astranomy](https://research.nvidia.com/labs/srl/projects/astranomy/) · [arXiv:2609.24170](https://arxiv.org/abs/2609.24170) · [arXiv:2611.09030](https://arxiv.org/abs/2611.09030) · [arXiv:2611.34778](https://arxiv.org/abs/2611.34778).
+:::
+
+
+## What stays: the dual-system architecture
+
+| Layer | Role | Rate | Best engine |
+|:---|:---|:---:|:---|
+| **System 2** | Plan, memory, harness, recovery | 0.1-1 Hz | MLLM / Code agent |
+| **System 1** | Contact-rich continuous physics | 10-50 Hz | VLA / WAM (GR00T 2) |
+
+::: {.keybox}
+**System 2** decides *what* and recovers; **System 1** handles *physics* fast.
+:::
+
+::: {.footnote}
+Sources: [NVIDIA GR00T 2](https://research.nvidia.com/labs/gear/gr00t-2/) · [arXiv:2611.34778](https://arxiv.org/abs/2611.34778) · Connects back to Deck 4 Ch. 6 (Dual System).
+:::
+
+
+## Bridge to your Dec 11 hackathon
+
+- You do **not** need a humanoid or GPU cluster to build Physical AI
+- Coding agent + perception/sim + policy API **is** a robot harness
+- **13:30 lab:** test memory on **RoboMME** and control on **PushT**
+- **11:00 next:** deep dive into System 1 **World Models & WAMs**
+
+::: {.footnote}
+Break after Q&amp;A · Period 3 (Deck 5: World Models and WAM) starts at 11:00.
+:::
+

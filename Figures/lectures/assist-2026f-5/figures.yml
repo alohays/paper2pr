@@ -1,0 +1,30 @@
+# Figure provenance manifest for assist-2026f-5
+figures:
+  - file: robottt-ctx-scaling.svg
+    source: NVIDIA GEAR, RoboTTT, arXiv:2607.15275
+    licence: publisher figure, shown with attribution
+    third_party: true
+  - file: mecka_compressed.svg
+    source: DreamDojo
+    licence: paper figure, educational quotation
+    third_party: true
+  - file: correlation_compressed.svg
+    source: DreamDojo
+    licence: paper figure, educational quotation
+    third_party: true
+  - file: mpc_compressed.svg
+    source: DreamDojo
+    licence: paper figure, educational quotation
+    third_party: true
+  - file: unseen_success_rates.svg
+    source: DreamZero
+    licence: paper figure, educational quotation
+    third_party: true
+  - file: embodiment_transfer.svg
+    source: DreamZero
+    licence: paper figure, educational quotation
+    third_party: true
+  - file: main_exp_bar.svg
+    source: RoboTTT
+    licence: paper figure, educational quotation
+    third_party: true

@@ -1,0 +1,17 @@
+profile: lecture
+publish: false
+title: "From Experience to Action: How Robots Learn"
+audience:
+  assumes: none
+  size: "20"
+  description: Working-professional MBA students (aSSIST AI & Strategic Management MBA, 2026-2)
+delivery: hybrid
+duration_min: 95
+video_min: 10
+qa_min: 5
+language:
+  slides: en
+  notes: ko
+  korean_allowance: 0
+sources:
+  - "/Users/iyunseong/Documents/vault/1-projects/maum/assist-physical-ai-2026fall/plans/2026-12-03-lecture-prep-plan.md"

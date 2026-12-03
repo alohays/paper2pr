@@ -1,0 +1,46 @@
+# Figure provenance manifest for assist-2026f-4b
+figures:
+  - file: headline.png
+    source: Goodfire AI
+    licence: paper figure, educational quotation
+    third_party: true
+  - file: ref_bereska2024_fig1.png
+    source: Bereska
+    licence: paper figure, educational quotation
+    third_party: true
+  - file: variables.png
+    source: Goodfire AI
+    licence: paper figure, educational quotation
+    third_party: true
+  - file: position.png
+    source: Goodfire AI
+    licence: paper figure, educational quotation
+    third_party: true
+  - file: contact.png
+    source: Goodfire AI
+    licence: paper figure, educational quotation
+    third_party: true
+  - file: phase.png
+    source: Goodfire AI
+    licence: paper figure, educational quotation
+    third_party: true
+  - file: chart-robodojo-polarization.svg
+    source: own work from arXiv:2609.24170 Table 1
+    licence: repo
+    third_party: false
+  - file: chart-astranomy-sr.svg
+    source: own work from NVIDIA Astranomy (2026) Fig. 2
+    licence: repo
+    third_party: false
+  - file: chart-astranomy-cost-latency.svg
+    source: own work from NVIDIA Astranomy (2026) Table 3
+    licence: repo
+    third_party: false
+  - file: chart-xharness-groot2.svg
+    source: own work from arXiv:2611.34778 and NVIDIA GR00T 2 (2026)
+    licence: repo
+    third_party: false
+  - file: chart-code-repair.svg
+    source: own work from arXiv:2611.09030 Table 1
+    licence: repo
+    third_party: false

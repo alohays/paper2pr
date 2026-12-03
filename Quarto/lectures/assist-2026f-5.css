@@ -1,0 +1,27 @@
+/* Extracted from tta-2026.qmd for assist-2026f-5 */
+.vf-panel { position: absolute; left: 56px; top: 48px; z-index: 2; max-width: 74%; text-align: left; background: rgba(1,33,105,0.62); border-left: 3px solid #FFD960; padding: 0.28em 0.6em; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+.vf-head { font-size: 1.02em; font-weight: 650; line-height: 1.22; color: #fff; text-shadow: 0 2px 18px rgba(0,0,0,0.65), 0 0 4px rgba(0,0,0,0.4); letter-spacing: -0.01em; }
+.vf-head p { margin: 0; text-align: left; }
+.vf-chips { position: absolute; left: 56px; bottom: 68px; z-index: 2; display: flex; gap: 0.5em; text-align: left; }
+.vf-chips p { margin: 0; display: flex; gap: 0.5em; }
+.chip { background: rgba(1,33,105,0.78); border-left: 3px solid #FFD960; color: #fff; padding: 0.32em 0.72em; font-size: 0.42em; font-weight: 300; text-align: left; line-height: 1.3; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+.chip b { display: block; font-size: 1.75em; font-weight: 700; letter-spacing: -0.02em; }
+.chips { display: flex; gap: 0.55em; justify-content: center; margin-top: 0.55em; }
+.chips p { margin: 0; display: flex; gap: 0.55em; justify-content: center; }
+.chip-light { background: #F2F5FA; border-left: 3px solid #012169; color: #1a1a1a; padding: 0.32em 0.72em; font-size: 0.42em; font-weight: 300; text-align: left; line-height: 1.3; }
+.chip-light b { display: block; font-size: 1.75em; font-weight: 700; color: #012169; letter-spacing: -0.02em; }
+.cosmos3-layout { display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr); gap: 0.8em; align-items: center; width: 100%; min-width: 0; }
+.cosmos3-copy, .cosmos3-media { min-width: 0; }
+.cosmos3-copy .chips { flex-direction: column; align-items: stretch; gap: 0.28em; margin: 0 0 0.45em; }
+.cosmos3-copy .chip-light { width: 100%; padding: 0.28em 0.62em; }
+.cosmos3-copy > ul { margin: 0.3em 0 0; padding-left: 1.4em; }
+.cosmos3-media figure.video-card { width: 100%; max-width: 440px; margin: 0 auto; }
+.cosmos3-media figure.video-card video.video-inline,
+.cosmos3-media figure.video-card img.video-poster-print { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; background: #000; }
+.k { color: #012169; font-weight: 650; }
+mark { background: rgba(242,169,0,0.30); color: inherit; padding: 0 0.12em; font-weight: 600; }
+.diagram { display: flex; justify-content: center; }
+.diagram svg { max-width: 100%; height: auto; }
+.diagram text { font-family: inherit; }
+.footnote { padding-right: 80px; }
+.footnote p { overflow: hidden; text-overflow: ellipsis; }
