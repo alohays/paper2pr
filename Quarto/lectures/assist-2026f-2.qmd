@@ -536,7 +536,7 @@ Correction = gain × (target − reading)
 [**Overshoot** above 1 m · 0.16 m now, 0.32 m with a late reading.]{.fragment}
 
 ::: {.footnote}
-W13 Robot Body Lab simulation · [Stanford CS123 · Lab 1, step 7](https://cs123-stanford.readthedocs.io/en/latest/schedule/labs/fall-26/lab-1.html)
+Robot Body Lab simulation · [Stanford CS123 · Lab 1, step 7](https://cs123-stanford.readthedocs.io/en/latest/schedule/labs/fall-26/lab-1.html)
 :::
 
 

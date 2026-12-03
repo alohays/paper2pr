@@ -1168,7 +1168,9 @@ Up next (Deck 4b): **Inside the VLA & After the Astra Moment**
 - [Hi Robot](https://hi-robot-vla.github.io/) · [PhysicalRSI](https://mmlab.hk/research/PhysicalRSI) · [Astra](https://arxiv.org/abs/2609.24170) · [VPP2](https://arxiv.org/abs/2610.10270)
 
 
+
 ## Surveys and learning resources {#reading data-chapter="0" data-seconds="0" }
 
 - Surveys: [Hu et al., 2024](https://arxiv.org/html/2312.08782v3) · [Bai et al., 2026](https://arxiv.org/html/2512.22983v2) · [Hou et al., 2026](https://arxiv.org/html/2605.00080v1)
 - Learning resources: [Stanford CS231n, Lecture 17](https://cs231n.stanford.edu/slides/2025/lecture_17.pdf) · [Hugging Face Robotics Course](https://huggingface.co/learn/robotics-course/en/unit0/1)
+
