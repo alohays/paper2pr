@@ -1,0 +1,26 @@
+profile: lecture
+publish: false
+title: "Physical AI Lab: Memory, Diffusion, and Field Reality"
+audience:
+  assumes: none
+  size: "20"
+  description: Working-professional MBA students (aSSIST AI & Strategic Management MBA, 2026-2)
+delivery: hybrid
+duration_min: 30
+video_min: 0
+qa_min: 2
+language:
+  slides: en
+  notes: ko
+  korean_allowance: 0
+sources:
+  - https://arxiv.org/abs/2603.04639
+  - https://robomme.github.io/
+  - https://robomme.github.io/leaderboard.html
+  - https://huggingface.co/spaces/HongzeFu/RoboMME
+  - https://github.com/RoboMME/robomme_benchmark
+  - https://huggingface.co/datasets/Yinpei/selected_robomme_eval_results
+  - https://github.com/huggingface/gym-pusht
+  - https://huggingface.co/datasets/lerobot/pusht_keypoints
+  - https://arxiv.org/abs/2608.24115
+  - https://arxiv.org/abs/2511.20216

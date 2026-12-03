@@ -1,0 +1,14 @@
+# Figure provenance manifest for assist-2026f-lab
+figures:
+  - file: chart-robomme-taxonomy.svg
+    source: own work from arXiv:2603.04639 Table 1 and Table 11
+    licence: repo
+    third_party: false
+  - file: chart-robomme-frontier.svg
+    source: own work from arXiv:2603.04639 and robomme.github.io leaderboard (Nov 18, 2026)
+    licence: repo
+    third_party: false
+  - file: chart-costnav-economics.svg
+    source: own work from arXiv:2511.20216 (CoRL 2026)
+    licence: repo
+    third_party: false

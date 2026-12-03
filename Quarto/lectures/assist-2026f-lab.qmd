@@ -1,0 +1,206 @@
+---
+title: "Physical AI Lab: Memory, Diffusion, and Field Reality"
+subtitle: "aSSIST MBA · Session 4 (Afternoon Hands-on Lab)"
+author: Yunsung Lee
+institute: WoRV / MaumAI
+date: "2026-12-05"
+title-slide-attributes:
+  data-background-gradient: "linear-gradient(180deg, #ffffff 0%, #E8EDF5 100%)"
+format:
+  revealjs:
+    theme: [default, ../clean-academic.scss]
+    css: assist-2026f-lab.css
+bibliography: ../../Bibliography_base.bib
+---
+
+## Morning recap: from theory to hands-on
+
+- **Deck 4:** Diffusion Policy predicts smooth action chunks
+- **Deck 5 & 4b:** context memory (RoboTTT) and agentic harnesses lift SR
+- **Afternoon goal:** experience *why* memory fails and how policies train
+- **Action now:** open PushT Colab and run Cell 1 before Part A
+
+::: {.chips}
+::: {.chip-light}
+<b>13:30</b>
+RoboMME intro (30m)
+:::
+::: {.chip-light}
+<b>14:00</b>
+Part A: RoboMME (70m)
+:::
+::: {.chip-light}
+<b>15:20</b>
+Part B: PushT Colab (50m)
+:::
+::: {.chip-gold}
+<b>16:10</b>
+Cases &amp; Hackathon (50m)
+:::
+:::
+
+
+## Why reactive policies break after five seconds
+
+- Most VLAs map only the current frame $o_t$ to action $a_t$
+- A single frame cannot tell cycle 1 from cycle 3 or hidden cubes
+- Result: memoryless $\pi_{0.5}$ scores **17.9%** across 16 tasks
+- Real deployments fail on history, occlusion, and identity
+
+::: {.keybox}
+**Core question:** when a robot fails, is it weak motor skill or amnesia?
+:::
+
+
+## RoboMME: four memory types, sixteen tasks
+
+![](../../Figures/lectures/assist-2026f-lab/chart-robomme-taxonomy.svg){fig-alt="Four RoboMME memory categories and sixteen manipulation tasks" width="96%"}
+
+
+## Oracle Planner isolates memory from motor skill
+
+- RoboMME supports a `multi_choice` VideoQA action mode
+- You watch a short clip once, pick an action, and click target pixels
+- A guaranteed oracle planner executes all low-level arm motion
+- Human benchmark hits **90.5%**; cloud VLMs score **27.9% to 47.9%**
+
+::: {.chips}
+::: {.chip-light}
+<b>90.5%</b>
+Human (18 subjects)
+:::
+::: {.chip-gold}
+<b>47.9%</b>
+Gemini-2.5-Pro + Oracle
+:::
+::: {.chip-light}
+<b>30.6%</b>
+GPT-4o + Oracle
+:::
+::: {.chip-light}
+<b>27.9%</b>
+Qwen3-VL-32B + Oracle
+:::
+:::
+
+
+## Part A-1: beat the benchmark yourselves (35 min)
+
+- **Space:** `huggingface.co/spaces/HongzeFu/RoboMME` (1 laptop/team)
+- **4 tasks:** `StopCube`, `VideoUnmask`, `PickHighlight`, `PatternLock`
+- **Rules:** demo plays once; CPU server (10 slots, 90s timeout: F5)
+
+::: {.keybox}
+**Team check:** after each episode, note *what* you had to keep in mind
+:::
+
+
+## Part A-2: diagnose blind rollout videos (35 min)
+
+- **Materials:** blind video player + 1-page worksheet (12 pairs)
+- **4 tasks:** `SwingXtimes`, `VideoUnmask`, `VideoRepick`, `RouteStick`
+- **Protocol:** mark Pass/Fail and failure mode before answer reveal
+
+::: {.keybox}
+**Watch closely:** clean `512x260` clips; neither system scores 100%
+:::
+
+
+## Eight months of memory progress on RoboMME
+
+![](../../Figures/lectures/assist-2026f-lab/chart-robomme-frontier.svg){fig-alt="RoboMME leaderboard progression from March to November 2026" width="96%"}
+
+
+## Part B: build a Diffusion Policy in Colab (50 min)
+
+- **Setup:** 2D PushT (`lerobot/pusht_keypoints`, 1.98 MB) + 1M U-Net
+- **Runtime:** one-click Run all on Colab T4 (~4.4 min) or CPU (~6.5 min)
+- **3 levers:** `denoising steps`, `action_horizon`, `obs_horizon`
+
+::: {.keybox}
+**Memory bridge:** drop `obs_horizon` from 2 to 1 and watch 2D control slip
+:::
+
+
+## Field case 1: turning an MLLM into robot memory
+
+- **PonderPounce** (`arXiv:2608.24115`, WoRV · SNU · Georgia Tech)
+- **Design:** async MLLM (`Ponder`) guides fast actor (`Pounce`)
+- **RoboMME:** **60.83%** base (Sep 2026 #1), **75.54%** at 9x data
+- **Real robot (4 tasks):** **60.98%** vs. `FrameSamp+Modul` **40.67%**
+
+::: {.chips}
+::: {.chip-gold}
+<b>60.83%</b>
+Base RoboMME (Sep 2026 #1)
+:::
+::: {.chip-light}
+<b>75.54%</b>
+With 9x training data
+:::
+::: {.chip-light}
+<b>60.98%</b>
+Real-robot avg (vs. 40.7%)
+:::
+::: {.chip-light}
+<b>26.21%</b>
+When history is ablated
+:::
+:::
+
+
+## Field case 2: task success is not unit economics
+
+![](../../Figures/lectures/assist-2026f-lab/chart-costnav-economics.svg){fig-alt="CostNav SLA compliance versus contribution margin per delivery run" width="96%"}
+
+
+## Hackathon workshop: scope your half-page plan
+
+- **Schedule:** 16:20 to 17:00; submit 1 half-page plan by 17:00
+- **Fill in:** field problem, Physical AI fit, Dec 11 demo, top risk
+- **Rubric:** Idea **50%** · Tech **30%** · Working demo **20%**
+- **Feedback:** written notes by **Mon Dec 7**; demos **Fri Dec 11**
+
+::: {.keybox}
+**Tip:** an agentic code harness or working simulation slice beats an unbuilt grand vision
+:::
+
+
+## Three habits for your Dec 11 demo
+
+- **Diagnose first:** separate motor control from memory and reasoning gaps
+- **Measure cost:** check latency, compute, and recovery beside success rate
+- **Ship a slice:** prove one repeatable end-to-end loop before scaling up
+
+::: {.chips}
+::: {.chip-light}
+<b>Today 17:00</b>
+Submit half-page plan
+:::
+::: {.chip-gold}
+<b>Mon Dec 7</b>
+Written feedback
+:::
+::: {.chip-light}
+<b>Fri Dec 11 · 18:30</b>
+5 team demos + Q&amp;A
+:::
+:::
+
+
+## Sources, datasets, and open licenses
+
+<table class="license-table">
+<thead>
+<tr><th>Resource</th><th>Primary Source</th><th>License / Use</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>RoboMME Paper</strong></td><td>Dai et al., ICML 2026 Oral (<code>arXiv:2603.04639</code>)</td><td>CC BY 4.0</td></tr>
+<tr><td><strong>RoboMME Benchmark &amp; Eval</strong></td><td><code>github.com/RoboMME/robomme_benchmark</code>; <code>Yinpei/selected_robomme_eval_results</code></td><td>Apache-2.0</td></tr>
+<tr><td><strong>RoboMME Space &amp; Page</strong></td><td><code>huggingface.co/spaces/HongzeFu/RoboMME</code>; <code>robomme.github.io</code></td><td>Unstated (linked only; no re-hosting)</td></tr>
+<tr><td><strong>PushT Env &amp; Keypoints</strong></td><td><code>github.com/huggingface/gym-pusht</code>; <code>lerobot/pusht_keypoints</code></td><td>Apache-2.0 (from Chi et al. MIT)</td></tr>
+<tr><td><strong>Diffusion Policy</strong></td><td>Chi et al., RSS 2023 / IJRR 2024 (<code>arXiv:2303.04137</code>)</td><td>MIT License</td></tr>
+<tr><td><strong>Public Field Cases</strong></td><td>PonderPounce (<code>arXiv:2608.24115</code>); CostNav (<code>arXiv:2511.20216</code>, CoRL 2026)</td><td>arXiv public papers</td></tr>
+</tbody>
+</table>
+
