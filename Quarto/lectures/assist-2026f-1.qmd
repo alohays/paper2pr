@@ -1,0 +1,629 @@
+---
+title: "The Paradigm Shift Toward Embodied AI"
+subtitle: "Physical AI: Intelligence in the Real World<br>aSSIST AI & Strategic Management MBA · Session 2 (Period 1)"
+author: Yunsung Lee
+date: "2026-12-04"
+title-slide-attributes:
+  data-background-gradient: "linear-gradient(180deg, #ffffff 0%, #E8EDF5 100%)"
+format:
+  revealjs:
+    theme: [default, ../clean-academic.scss]
+    css: dgist-2026f-w02.css
+bibliography: ../../Bibliography_base.bib
+---
+
+## About me {.tight}
+
+```{=html}
+<div class="who">
+  <img class="profile-photo" src="../../Figures/lectures/dgist-2026f-w02/profile.png" alt="Yunsung Lee">
+  <div class="who-name">Yunsung Lee</div>
+</div>
+```
+
+**WoRV:** World Models for Robotics and Vehicle Control<br>
+Robotics research lab at Maum.AI
+
+**Course team:** Chris Choi (CEO) & Mir Won (Maum.AI)<br>
+Session 1 (Nov 28) · Technical sessions & hackathon (Dec 4, 5, 11)
+
+![](../../Figures/lectures/dgist-2026f-w02/maum-ai-logo.svg){fig-alt="Maum AI" width="260px"}
+
+
+## Physical AI Idea Hackathon: overview
+
+- **Format:** 4 people per team, [5 teams total]{.hi} (20 students)
+- **Goal:** turn one Physical AI problem into a pitch and working demo
+- **Scope:** simulation, agentic workflow, or real-world prototype
+- **Delivery:** live demo and Q&A on [Dec 11 (Fri), 18:30-22:15]{.hi-gold}
+
+
+## Hackathon timeline: Dec 4 to Dec 11
+
+```{=html}
+<div class="timeline">
+  <div class="tl-item"><div class="tl-date">Dec 4 (Fri)</div><div class="tl-name">Register teams<br>by 22:15 (4/team)</div></div>
+  <div class="tl-item"><div class="tl-date">Dec 5 (Sat PM)</div><div class="tl-name">Team discussion<br>+ 0.5p proposal</div></div>
+  <div class="tl-item"><div class="tl-date">By Dec 7 (Mon)</div><div class="tl-name">Written feedback<br>on all 5 proposals</div></div>
+  <div class="tl-item"><div class="tl-date">Dec 11 (Fri PM)</div><div class="tl-name">Final demo day<br>18:30-22:15</div></div>
+</div>
+```
+
+::: {.footnote}
+Unassigned students are auto-matched into 4-person teams right after tonight's session.
+:::
+
+
+## Deliverables, rubric, and Dec 11 format
+
+- **Deliverables:** slide deck, [working demo]{.hi}, and code link
+- **Rubric:** Idea & problem fit [50%]{.hi} · Technical validity [30%]{.hi} · Demo [20%]{.hi-gold}
+- **Dec 11 flow:** 5 teams × (20 min pitch + 10 min Q&A) + wrap-up
+- **Questions anytime:** raise a hand in Room 201 or use Zoom chat
+
+
+## {.video-full video="@s07a-bd-atlas-bring-me-a-drink"}
+
+
+## Autonomous or teleoperated?
+
+::: {.question-overlay .fragment .fade-out fragment-index="1"}
+[Hands up: did Atlas move on its own?]{.statement}
+:::
+
+:::: {.columns}
+::: {.column style="flex:0 0 44%;"}
+::: {.fragment .claim-block fragment-index="1"}
+[Boston Dynamics says]{.eyebrow}
+[Trained in simulation.<br>Runs on its own.]{.claim}
+[Atlas · May 2026 · autonomy claimed]{.meta-line}
+:::
+
+::: {.fragment .claim-block fragment-index="2"}
+[Never said]{.eyebrow}
+["No teleoperation."]{.claim}
+:::
+
+::: {.fragment .claim-block fragment-index="3"}
+[For comparison]{.eyebrow}
+[This is teleoperation [→]{.hi-gold}]{.claim}
+:::
+:::
+
+::: {.column style="flex:0 0 52%;"}
+{{< video-card s08c-unitree-embodied-avatar-teleop class="fragment" >}}
+:::
+::::
+
+
+## Moravec's paradox (1988)
+
+[The hard problems are easy.<br>The easy problems are hard.]{.statement}
+
+Chess fell in 1997. An AI can write your report.<br>Fetching a drink held out until now.
+
+::: {.footnote}
+Hans Moravec, *Mind Children* (1988) - paraphrased.
+:::
+
+
+##
+
+[AI is getting a body: from AI that [talks]{.hi-gold} to AI that [acts]{.hi-gold}.]{.statement}
+
+
+## Today's route
+
+1. The problem - why easy is hard (done)
+2. The history - how AI learned to see and talk, 2012-2022
+3. The turn - why action is next, and why now
+4. The map - tonight, tomorrow, and Dec 11 hackathon
+
+
+## {.divider}
+
+::: {.divider-number}
+1
+:::
+
+::: {.divider-title}
+How AI Learned to See and Talk
+:::
+
+::: {.divider-sub}
+2012 - 2022
+:::
+
+
+## 2012 · AlexNet: Machines Learn to See
+
+{{< inline-svg ../../Figures/lectures/dgist-2026f-w02/s13-ilsvrc.svg width="60%" >}}
+
+- ImageNet: 1.2 million labeled photos, plus two gaming GPUs
+- No hand-written rules - the network learned from examples
+- Within three years it beat a human at this benchmark
+
+::: {.footnote}
+Metric: ILSVRC top-5 error · Data: Russakovsky et al. (2015); 2015 point: He et al. (2016), ensemble · [Try a CNN yourself](https://poloclub.github.io/cnn-explainer/)
+:::
+
+
+## 2017 · One architecture for everything
+
+:::: {.columns}
+::: {.column style="flex:0 0 58%;"}
+You don't need to read this diagram. Just remember the name: [Transformer]{.hi}.
+:::
+
+::: {.column style="flex:0 0 34%;"}
+<img src="../../Figures/lectures/dgist-2026f-w02/s14-transformer-architecture.png" alt="Transformer architecture from Vaswani et al. (2017)" style="display:block;max-height:450px;max-width:100%;margin:0 auto;object-fit:contain;">
+:::
+::::
+
+::: {.footnote}
+Figure: Vaswani et al. (2017), "Attention Is All You Need" · Interactive: [poloclub.github.io/transformer-explainer](https://poloclub.github.io/transformer-explainer/)
+:::
+
+
+## 2018-2020 · GPT: One Simple Game {.tight}
+
+Guess the next word. That was the whole training.
+
+"Scientists discovered unicorns in the Andes<br>that spoke perfect \_\_\_\_" [English.]{.fragment .hi-gold}
+
+::: {.highlightbox .fragment}
+**GPT-2 continues (2019):**<br>
+"The scientist named the population, after their distinctive horn, Ovid's Unicorn."
+:::
+
+[Fluent is not the same as true.]{.fragment}
+
+::: {.footnote}
+Sample: OpenAI (2019), "Better language models and their implications"
+:::
+
+
+## 2020 · Bigger kept getting better
+
+{{< inline-svg ../../Figures/lectures/dgist-2026f-w02/s16-scaling-laws.svg width="60%" >}}
+
+- Bigger model + more data + more compute = predictably better
+- A straight line, again and again - no ceiling in sight
+- That one chart became the industry's playbook: scale up
+
+::: {.footnote}
+Concept chart after Kaplan et al. (2020), Fig. 1
+:::
+
+
+## 2022 · Language Meets Images
+
+One sentence in, a painting out: "a fox in a field, in the style of Monet"
+
+:::: {.columns}
+::: {.column}
+![2021 · DALL-E 1](../../Figures/lectures/dgist-2026f-w02/s17-dalle1-fox-monet.png){width="100%" style="max-height:330px;"}
+:::
+
+::: {.column}
+![2022 · DALL-E 2](../../Figures/lectures/dgist-2026f-w02/s17-dalle2-fox-monet.png){width="100%" style="max-height:330px;"}
+:::
+
+::: {.column .fragment}
+![2025 · the tool you use today](../../Figures/lectures/dgist-2026f-w02/s17-gpt4o-whiteboard.png){width="100%" style="max-height:330px;"}
+:::
+::::
+
+::: {.footnote}
+Source: OpenAI (2022, 2025)
+:::
+
+
+## 2022 · Talking AI becomes a habit
+
+[100 million users in two months.]{.statement}
+
+Talking AI stopped being a demo and became a habit.
+
+::: {.footnote}
+Estimate: UBS / Similarweb, reported by Reuters (Feb 2023)
+:::
+
+
+## Foundation Models: Train Once, Do Many Things
+
+:::: {.columns}
+::: {.column style="flex:0 0 48%;"}
+- One model from varied data
+- Adapt it to many tasks
+- That is a [foundation model]{.hi}
+:::
+
+::: {.column style="flex:0 0 48%;"}
+<img src="../../Figures/lectures/dgist-2026f-w02/s19-foundation-model-pipeline.png" alt="Foundation model pipeline from Bommasani et al. (2021)" style="display:block;width:100%;max-height:390px;object-fit:contain;margin:0 auto;">
+:::
+::::
+
+::: {.footnote}
+Figure: Bommasani et al. (2021), Fig. 2 - CC BY 4.0
+:::
+
+
+## Meanwhile, Robots…
+
+{{< video-card s20a-bd-atlas-partners-in-parkour >}}
+
+- Model-based control made dynamic whole-body motion possible.
+- Learning systems now build on that engineering foundation.
+
+
+## Two Waves, One Wall
+
+```{=html}
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 24px;width:100%;">
+  <div class="hi" style="text-align:center;">Wave 1 · Trial and error</div>
+  <div class="hi" style="text-align:center;">Wave 2 · Imitation</div>
+  <figure style="margin:0;">
+    <img src="../../Figures/lectures/dgist-2026f-w02/s21-qtopt-robot-farm.png" alt="QT-Opt robot farm" style="display:block;width:100%;height:115px;object-fit:cover;margin:0;">
+    <figcaption>Robot farm - Google, 2018</figcaption>
+  </figure>
+  <figure style="margin:0;">
+    <img src="../../Figures/lectures/dgist-2026f-w02/s21-rt1-teaser.png" alt="RT-1 task montage" style="display:block;width:100%;height:115px;object-fit:cover;margin:0;">
+    <figcaption>Thousands of demonstrations - Google, 2022</figcaption>
+  </figure>
+  <figure style="margin:0;">
+    <img src="../../Figures/lectures/dgist-2026f-w02/s21-rubiks-cube-hand.png" alt="Robot hand holding a Rubik's Cube" style="display:block;width:100%;height:115px;object-fit:cover;margin:0;">
+    <figcaption>Robot-hand dexterity - OpenAI, 2019</figcaption>
+  </figure>
+  <figure style="margin:0;">
+    <img src="../../Figures/lectures/dgist-2026f-w02/s21-aloha-teleop.png" alt="ALOHA dual-arm manipulation" style="display:block;width:100%;height:115px;object-fit:cover;margin:0;">
+    <figcaption>Two arms copy human hands - Stanford, 2023</figcaption>
+  </figure>
+</div>
+```
+
+::: {.keybox .fragment}
+Both waves hit the same wall: generalization.
+:::
+
+::: {.footnote}
+Sources: Kalashnikov et al. (2018) · OpenAI (2019) · Brohan et al. (2022) · Zhao et al. (2023)
+:::
+
+
+## What Was Still Missing
+
+The robots of that decade were missing three things.
+
+- Common sense - everyday knowledge of how the world works
+- Language - you could not just tell a robot what you wanted
+- The open world - anything beyond the scripted lab task
+
+[By 2022, talking AI suddenly had all three.<br>What happens when you give it a body?]{.fragment .hi}
+
+
+## {.divider}
+
+::: {.divider-number}
+2
+:::
+
+::: {.divider-title}
+The Turn
+:::
+
+::: {.divider-sub}
+Why action is next - and why now
+:::
+
+
+## Same recipe, new output
+
+{{< inline-svg ../../Figures/lectures/dgist-2026f-w02/s24-lm-vlm-vla.svg width="100%" >}}
+
+- Language models learn one trick: predict the next word.
+- Give the model eyes, and the same trick describes images (VLM).
+- Give it a body, and the same trick predicts the next action (VLA).
+
+
+## The only formula this course needs
+
+$$
+\pi(a \mid o, l)
+$$
+
+::: {.formula-legend}
+- $a$ - the action the robot takes
+- $o$ - what the robot observes
+- $l$ - the instruction, in language
+- $\pi$ - the rule that picks the action (researchers call it a policy)
+:::
+
+It comes back every week.
+
+
+## RT-2: web knowledge moves a robot arm
+
+{{< video-card rt2-extinct-animal >}}
+
+- "Pick up the extinct animal" - it picks the dinosaur.
+- The command never appears in its robot training data.
+- Web knowledge starts moving a robot arm.
+
+
+## What does Embodied AI mean?
+
+Embodied AI closes the loop in one body: seeing, understanding, deciding, and acting.
+
+```{=html}
+<figure class="chart-figure">
+<svg id="s27-terms" viewBox="0 0 900 390" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Embodied AI terminology map">
+  <style>
+    #s27-terms text { font-family: inherit; fill: #012169; }
+    #s27-terms .outer { fill: #f3f6fb; stroke: #012169; stroke-width: 4; }
+    #s27-terms .inner { fill: #ffffff; stroke: #B9975B; stroke-width: 4; }
+    #s27-terms .chip { fill: #012169; }
+    #s27-terms .chip-text { fill: #ffffff; }
+    #s27-terms .muted { fill: #59667a; }
+  </style>
+  <rect class="outer" x="35" y="25" width="830" height="335" rx="38"/>
+  <text x="450" y="78" text-anchor="middle" font-size="32" font-weight="700">Embodied AI ≈ Physical AI</text>
+  <text class="muted" x="450" y="110" text-anchor="middle" font-size="22">industry term</text>
+  <rect class="inner" x="165" y="138" width="570" height="175" rx="30"/>
+  <text x="450" y="185" text-anchor="middle" font-size="30" font-weight="700">Robot Learning</text>
+  <text class="muted" x="450" y="216" text-anchor="middle" font-size="22">the academic field</text>
+  <rect class="chip" x="265" y="238" width="370" height="54" rx="27"/>
+  <text class="chip-text" x="450" y="273" text-anchor="middle" font-size="24" font-weight="700">RFM · Robot Foundation Models</text>
+</svg>
+</figure>
+```
+
+From here on, we use the term [Embodied AI]{.hi}.
+
+
+## Every new model bets on one of three axes
+
+{{< inline-svg ../../Figures/lectures/dgist-2026f-w02/s28-generalization-axes.svg width="100%" >}}
+
+
+## The data barrier
+
+{{< inline-svg ../../Figures/lectures/dgist-2026f-w02/s29-data-barrier.svg width="92%" >}}
+
+[Action is [not on the internet]{.hi}.]{.fragment .statement}
+
+::: {.footnote}
+Log scale; units differ by type (words / images / hours) - read orders of magnitude, not counts.
+:::
+
+
+## {.video-full video="@pi0-laundry"}
+
+{{< video-caption pi0-laundry >}}
+
+
+## {.video-full video="@pi05-unseen-bedroom"}
+
+{{< video-caption pi05-unseen-bedroom >}}
+
+
+## Helix: two robots, one brain
+
+{{< video-card helix-two-robots >}}
+
+- Two Figure robots share one learned policy (Feb 2025).
+- By 2026, Figure describes Helix 02 as "fully autonomous, not teleoperated."
+
+::: {.footnote}
+Sources: Figure (2025, 2026). The autonomy wording belongs to the 2026 Helix 02 announcement.
+:::
+
+
+## {.video-full video="@unitree-gala"}
+
+{{< video-caption unitree-gala >}}
+
+
+## {.video-full video="@atlas-tomorrow"}
+
+{{< video-caption atlas-tomorrow >}}
+
+
+## {.video-full video="@neo-home"}
+
+{{< video-caption neo-home >}}
+
+
+## The 2023-2026 unlock
+
+```{=html}
+<div class="timeline" style="width:94%;margin:0 auto;row-gap:0.4em;">
+  <div class="tl-item"><img class="tl-thumb" src="../../Figures/lectures/dgist-2026f-w02/s33-rt2.png" alt="RT-2 robot"><div class="tl-date">Jul 2023</div><div class="tl-name">RT-2</div></div>
+  <div class="tl-item"><img class="tl-thumb" src="../../Figures/lectures/dgist-2026f-w02/s33-openvla.png" alt="OpenVLA robot"><div class="tl-date">Jun 2024</div><div class="tl-name">OpenVLA</div></div>
+  <div class="tl-item"><img class="tl-thumb" src="../../Figures/lectures/dgist-2026f-w02/s33-pi0.png" alt="Physical Intelligence pi zero"><div class="tl-date">Oct 2024</div><div class="tl-name">&pi;<sub>0</sub></div></div>
+  <div class="tl-item"><img class="tl-thumb" src="../../Figures/lectures/dgist-2026f-w02/s33-helix.png" alt="Figure Helix robots"><div class="tl-date">Feb 2025</div><div class="tl-name">Helix</div></div>
+  <div class="tl-item"><img class="tl-thumb" src="../../Figures/lectures/dgist-2026f-w02/s33-gemini-robotics.png" alt="Gemini Robotics"><div class="tl-date">Mar 2025</div><div class="tl-name">Gemini Robotics</div></div>
+  <div class="tl-item"><img class="tl-thumb" src="../../Figures/lectures/dgist-2026f-w02/s33-groot-n1.png" alt="NVIDIA GR00T N1"><div class="tl-date">Mar 2025</div><div class="tl-name">GR00T N1</div></div>
+  <div class="tl-item"><img class="tl-thumb" src="../../Figures/lectures/dgist-2026f-w02/s33-pi05.png" alt="Physical Intelligence pi zero point five"><div class="tl-date">Apr 2025</div><div class="tl-name">&pi;<sub>0.5</sub></div></div>
+  <div class="tl-item"><img class="tl-thumb" src="../../Figures/lectures/dgist-2026f-w02/s33-gemini-robotics-2.png" alt="Gemini Robotics 2"><div class="tl-date">Jul 2026</div><div class="tl-name">Gemini Robotics 2</div></div>
+</div>
+```
+
+Everything you just watched happened in [36 months]{.hi-gold}.
+
+::: {.footnote}
+Sources: Google DeepMind · OpenVLA, Kim et al. (2024) · Physical Intelligence · Figure · NVIDIA
+:::
+
+
+## The pull now comes from industry, not academia
+
+```{=html}
+<div class="fact-grid">
+  <div class="fact-label">Capital</div>
+  <div class="fact-text">Figure $1B+ at $39B; Skild $1.4B at $14B+; NEURA up to $1.4B.</div>
+  <div class="fact-label">Production</div>
+  <div class="fact-text">Unitree reports 5,500+ humanoids shipped in 2025; its $904M IPO rose 460% on debut. It was mainland China’s first listed humanoid maker.</div>
+  <div class="fact-label">Platforms</div>
+  <div class="fact-text">NVIDIA’s open GR00T reference humanoid and Google DeepMind’s whole-body Gemini Robotics 2 arrived in 2026.</div>
+</div>
+```
+
+::: {.footnote}
+Capital: Figure, Sep 16 2025 · Skild, Jan 14 2026 · NEURA/CNBC, Jun 10 2026<br>
+Production: Bloomberg/Unitree, Aug 19 2026 (shipments company-reported)<br>
+Platforms: NVIDIA, Jun 1 2026 · Google DeepMind, Jul 30 2026
+:::
+
+
+## One case from where I work
+
+::: {.two-up}
+{{< video-card costnav-teaser >}}
+
+{{< video-card worv-bimanual >}}
+:::
+
+Left: can a robot's route earn its keep? Right: can two arms do real work?
+
+
+## From demo to deployment
+
+::: {.compact}
+- Precise contact - buttons, cables, glassware.
+- Long horizons - an hour of chores without a reset.
+- Unfamiliar bodies - policies still cling to their own hardware.
+- Speed and safety - human pace, around actual humans.
+:::
+
+::: {.keybox .fragment}
+The next question: what capability can scale?
+:::
+
+
+## {.divider}
+
+::: {.divider-number}
+3
+:::
+
+::: {.divider-title}
+The map
+:::
+
+::: {.divider-sub}
+Where these three days go
+:::
+
+
+## Tonight (Dec 4): from body to data
+
+```{=html}
+<div class="roadmap">
+  <div class="rm-row">
+    <img class="rm-thumb" src="../../Figures/lectures/dgist-2026f-w02/s40-figure03.png" alt="Humanoid robotics paradigm shift">
+    <div class="rm-text">
+      <div class="rm-title">Period 1 (Done) · Paradigm Shift Toward Embodied AI</div>
+      <div class="rm-desc">Why foundation models now output action, and why now.</div>
+    </div>
+  </div>
+  <div class="rm-row">
+    <img class="rm-thumb" src="../../Figures/lectures/dgist-2026f-w02/s39-aloha-hardware.png" alt="ALOHA teleoperation hardware">
+    <div class="rm-text">
+      <div class="rm-title">Period 2 (19:45) · Robot Hardware, Control, and Platforms</div>
+      <div class="rm-desc">Motors, sensors, feedback loops, and choosing a body for a job.</div>
+    </div>
+  </div>
+  <div class="rm-row">
+    <img class="rm-thumb rm-fit" src="../../Figures/lectures/dgist-2026f-w02/s39-openx-data-strip.png" alt="Open X-Embodiment data overview">
+    <div class="rm-text">
+      <div class="rm-title">Period 3 (21:00) · Action Modality and Data Scaling</div>
+      <div class="rm-desc">Where robot experience comes from, plus team registration by 22:15.</div>
+    </div>
+  </div>
+</div>
+```
+
+::: {.footnote}
+Sources: Figure (2025) · Zhao et al. (2023) · Open X-Embodiment Collaboration (2023)
+:::
+
+
+## Tomorrow (Dec 5): learning, models, and lab
+
+```{=html}
+<div class="roadmap">
+  <div class="rm-row">
+    <img class="rm-thumb rm-fit" src="../../Figures/lectures/dgist-2026f-w02/s40-diffusion-policy.png" alt="Diffusion Policy gradient field">
+    <div class="rm-text">
+      <div class="rm-title">Morning 1-2 · Learning Methods, VLA, and Agentic Robotics</div>
+      <div class="rm-desc">BC, RL, Diffusion Policy, VLA internals, and post-Astra agents.</div>
+    </div>
+  </div>
+  <div class="rm-row">
+    <img class="rm-thumb" src="../../Figures/lectures/dgist-2026f-w02/s39-dreamzero-world-action-model.png" alt="DreamZero World Action Model">
+    <div class="rm-text">
+      <div class="rm-title">Morning 3 · World Models and World-Action Models</div>
+      <div class="rm-desc">Predicting futures and actions together (DreamZero, DreamDojo, RoboTTT).</div>
+    </div>
+  </div>
+  <div class="rm-row">
+    <img class="rm-thumb rm-fit" src="../../Figures/lectures/dgist-2026f-w02/s40-vggt.png" alt="Hands-on simulation and policy lab">
+    <div class="rm-text">
+      <div class="rm-title">Afternoon (13:30-17:00) · RoboMME &amp; PushT Lab + Proposal</div>
+      <div class="rm-desc">Memory benchmark play, rollout failure analysis, Colab policy lab, team pitch draft.</div>
+    </div>
+  </div>
+</div>
+```
+
+::: {.footnote}
+Sources: Chi et al. (2023) · DreamZero (NVIDIA, 2026) · Wang et al. (2025)
+:::
+
+
+## Next week (Dec 11): Physical AI Hackathon
+
+```{=html}
+<div class="roadmap rm-two">
+  <div class="rm-row">
+    <img class="rm-thumb rm-fit" src="../../Figures/lectures/dgist-2026f-w02/s40-gr2-safety.png" alt="Evaluation and deployment review">
+    <div class="rm-text">
+      <div class="rm-title">By Dec 7 (Mon) · Written Proposal Feedback</div>
+      <div class="rm-desc">Scope check and technical feasibility notes for all 5 teams.</div>
+    </div>
+  </div>
+  <div class="rm-row">
+    <img class="rm-thumb rm-fit" src="../../Figures/lectures/dgist-2026f-w02/s40-figure03.png" alt="Final hackathon presentation">
+    <div class="rm-text">
+      <div class="rm-title">Dec 11 (Fri, 18:30-22:15) · 5-Team Demo Day</div>
+      <div class="rm-desc">20 min pitch + 10 min Q&amp;A per team · deck, working demo, code link.</div>
+    </div>
+  </div>
+</div>
+```
+
+::: {.footnote}
+Sources: Google DeepMind (2026) · Figure (2025)
+:::
+
+
+## Three takeaways
+
+```{=html}
+<ol class="takeaways">
+  <li>Same recipe, new output: <span class="hi">action</span>.</li>
+  <li class="fragment"><span class="hi">Data</span> is the bottleneck: action is not on the internet.</li>
+  <li class="fragment">The next frontier: <span class="hi-gold">generalize and scale</span>.</li>
+</ol>
+```
+
+
+## Questions
+
+[Questions from Room 201 or Zoom chat]{.statement}
+
+Break after Q&A · Period 2 starts at **19:45**
+
+
+<!-- End of deck. -->

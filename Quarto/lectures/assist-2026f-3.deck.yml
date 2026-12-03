@@ -1,0 +1,17 @@
+profile: lecture
+publish: false
+title: "Action as a New Modality and the Scaling of Robot Learning Data"
+audience:
+  assumes: none
+  size: "20"
+  description: Working-professional MBA students (aSSIST AI & Strategic Management MBA, 2026-2)
+delivery: hybrid
+duration_min: 75
+video_min: 10
+qa_min: 9
+language:
+  slides: en
+  notes: ko
+  korean_allowance: 0
+sources:
+  - "/Users/iyunseong/Documents/vault/1-projects/maum/assist-physical-ai-2026fall/plans/2026-12-03-lecture-prep-plan.md"
