@@ -92,8 +92,8 @@
 
   <!-- Legend -->
   <rect x="20" y="408" width="16" height="16" rx="3" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.5"/>
-  <text x="44" y="421" font-size="13.5" font-weight="600" fill="#1E3A8A">† Part A-1 Space tasks</text>
-  <rect x="218" y="408" width="16" height="16" rx="3" fill="#FEF3C7" stroke="#B9975B" stroke-width="1.5"/>
-  <text x="242" y="421" font-size="13.5" font-weight="600" fill="#78350F">* Part A-2 blind video tasks</text>
+  <text x="44" y="421" font-size="13.5" font-weight="600" fill="#1E3A8A">† Featured in Space demo / Lab 2</text>
+  <rect x="290" y="408" width="16" height="16" rx="3" fill="#FEF3C7" stroke="#B9975B" stroke-width="1.5"/>
+  <text x="314" y="421" font-size="13.5" font-weight="600" fill="#78350F">* Live 6-pair blind quiz tasks</text>
   <text x="1040" y="421" font-size="13" fill="#64748B" text-anchor="end">Source: Dai et al., ICML 2026 Oral (arXiv:2603.04639, Table 1 &amp; Table 11)</text>
 </svg>

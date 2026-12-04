@@ -12,19 +12,11 @@ figures:
     source: own work from arXiv:2511.20216 (CoRL 2026)
     licence: repo
     third_party: false
-  - file: icon-lab-oracle.svg
-    source: own work (custom vector icon, Higgsfield Recraft V4.1)
-    licence: own
+  - file: qr-lab1-colab.svg
+    source: generated with qrencode for course Colab Lab 1 (PushT Diffusion and Occlusion Memory)
+    licence: repo
     third_party: false
-  - file: icon-lab-space.svg
-    source: own work (custom vector icon, Higgsfield Recraft V4.1)
-    licence: own
-    third_party: false
-  - file: icon-lab-diagnose.svg
-    source: own work (custom vector icon, Higgsfield Recraft V4.1)
-    licence: own
-    third_party: false
-  - file: icon-lab-diffusion.svg
-    source: own work (custom vector icon, Higgsfield Recraft V4.1)
-    licence: own
+  - file: qr-lab2-colab.svg
+    source: generated with qrencode for course Colab Lab 2 (2D Mini-RoboMME Memory Harness)
+    licence: repo
     third_party: false
