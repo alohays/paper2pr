@@ -25,3 +25,5 @@ mark { background: rgba(242,169,0,0.30); color: inherit; padding: 0 0.12em; font
 .diagram text { font-family: inherit; }
 .footnote { padding-right: 80px; }
 .footnote p { overflow: hidden; text-overflow: ellipsis; }
+.reveal .slides section.video-full.bobcat-full .vf-panel { top: 28px; max-width: 88%; }
+.reveal .slides section.video-full.bobcat-full .video-caption { top: 102px; bottom: auto; left: 56px; right: auto; width: auto; height: auto; border-top: none; border-left: 3px solid #FFD960; background: rgba(1,33,105,0.68); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); padding: 0.24em 0.65em; gap: 1.1em; }

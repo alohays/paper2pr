@@ -481,10 +481,11 @@ Platforms: NVIDIA, Jun 1 2026 · Google DeepMind, Jul 30 2026
 ::: {.two-up}
 {{< video-card costnav-teaser >}}
 
-{{< video-card worv-bimanual >}}
+{{< video-card worv-bobcat-loader >}}
 :::
 
-Left: can a robot's route earn its keep? Right: can two arms do real work?
+Left: can a robot's route earn its keep?\
+Right: can a tabletop VLA run a multi-ton loader?
 
 
 ## From demo to deployment

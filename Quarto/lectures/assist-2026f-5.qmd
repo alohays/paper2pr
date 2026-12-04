@@ -853,13 +853,13 @@ NVIDIA, Jun 2026: action tuning uses 9 ZFLOPs; full video pretraining uses 50+ Z
 : {tbl-colwidths="[16,24,30,30]"}
 
 
-## {.video-full video="@worv-rfm-demo"}
+## {.video-full .bobcat-full video="@worv-bobcat-loader"}
 
 ```{=html}
-<div class="vf-panel"><div class="vf-head">WoRV at MaumAI: robot foundation models for wheeled platforms</div></div>
+<div class="vf-panel"><div class="vf-head">MaumAI &times; Bobcat: dual-system VLA on a real loader</div></div>
 ```
 
-{{< video-caption worv-rfm-demo >}}
+{{< video-caption worv-bobcat-loader >}}
 
 
 ## CostNav: navigation as unit economics
