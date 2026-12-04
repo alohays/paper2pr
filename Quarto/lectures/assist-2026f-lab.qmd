@@ -30,7 +30,7 @@ bibliography: ../../Bibliography_base.bib
   <div class="lt-card">
     <div class="lt-time">15:05 · 55 min</div>
     <div class="lt-title">Colab Lab 2: Harness</div>
-    <div class="lt-desc">2D Mini-RoboMME memory challenge in 2 seconds on free CPU</div>
+    <div class="lt-desc">2D Mini-RoboMME memory challenge in ~9s on free CPU</div>
   </div>
   <div class="lt-card lt-gold">
     <div class="lt-time">16:00 · 60 min</div>
@@ -368,15 +368,15 @@ Qwen3-VL-32B + Oracle
   <div class="colab-steps">
     <div class="cs-item">
       <div class="cs-head">Exp 1 · MLP BC vs. Diffusion Policy (same 1.98 MB dataset)</div>
-      <div class="cs-body">Deterministic regression averages conflicting pushes (<strong>~0.33</strong>); Diffusion generates coherent chunks (<strong>~0.83 to 0.95</strong>).</div>
+      <div class="cs-body">Deterministic regression averages conflicting pushes (<strong>~0.33</strong>); Diffusion generates coherent chunks (<strong>~0.95</strong>).</div>
     </div>
     <div class="cs-item">
-      <div class="cs-head">Exp 2 · Interactive sliders (zero retraining)</div>
-      <div class="cs-body">Sweep <code>denoising_steps</code> (2 to 25) and <code>action_horizon</code> (1 to 16) to watch speed vs. smoothness live.</div>
+      <div class="cs-head">Exp 2 · Sweeps + instant sliders (1 to 2s, zero retraining)</div>
+      <div class="cs-body">Sweep <code>denoising_steps</code> (2 to 25) and <code>action_horizon</code> (1 to 16), then test your own values live in Cell 4b.</div>
     </div>
     <div class="cs-item cs-gold">
       <div class="cs-head">Exp 3 · Camera blackout + 2-line memory buffer</div>
-      <div class="cs-body">Black out 67% of frames: frozen Diffusion drops to <strong>0.11</strong>, then jumps back to <strong>0.99</strong> with 2 lines of memory!</div>
+      <div class="cs-body">Black out 67% of frames: frozen Diffusion drops (<strong>0.95 &#8594; 0.21</strong>), then jumps back to <strong>0.95</strong> with 2 lines of memory!</div>
     </div>
   </div>
   <div class="colab-qr-card">
@@ -384,7 +384,7 @@ Qwen3-VL-32B + Oracle
     <img src="../../Figures/lectures/assist-2026f-lab/qr-lab1-colab.svg" alt="QR code for Colab Lab 1 PushT Diffusion Policy">
     <div class="colab-qr-meta">
       <strong>File &#8594; Save a copy in Drive</strong>
-      T4 GPU (~3.4m) or CPU (~3m)<br>
+      T4 GPU (~2.7m) or CPU (~4m)<br>
       Click <span class="qr-run">Runtime &#8594; Run all</span>
     </div>
   </div>
@@ -398,7 +398,7 @@ Qwen3-VL-32B + Oracle
 <div class="colab-layout">
   <div class="colab-steps">
     <div class="cs-item">
-      <div class="cs-head">3 instant 2D memory tasks (zero install · 2s on free CPU)</div>
+      <div class="cs-head">3 instant 2D memory tasks (zero install · ~9s full run, ~2s sliders)</div>
       <div class="cs-body"><code>Mini-SwingX</code> (Counting) · <code>Mini-UnmaskSwap</code> (Cup shuffle) · <code>Mini-RouteStick</code> (Obstacle weave).</div>
     </div>
     <div class="cs-item">
@@ -411,7 +411,7 @@ Qwen3-VL-32B + Oracle
     </div>
   </div>
   <div class="colab-qr-card qr-gold">
-    <div class="colab-qr-badge">Lab 2 · Free CPU (2s)</div>
+    <div class="colab-qr-badge">Lab 2 · Free CPU (~9s)</div>
     <img src="../../Figures/lectures/assist-2026f-lab/qr-lab2-colab.svg" alt="QR code for Colab Lab 2 2D Mini-RoboMME Memory Harness">
     <div class="colab-qr-meta">
       <strong>Zero API key · Zero install</strong>
@@ -562,13 +562,13 @@ Written feedback
 <script>
 (function () {
   function syncSlideVideos(slide) {
-    document.querySelectorAll('section.blind-slide video.blind-vid').forEach(function (v) {
+    document.querySelectorAll('section.blind-slide video.blind-vid, .space-video-wrap video').forEach(function (v) {
       if (!slide || !slide.contains(v)) {
         try { v.pause(); v.currentTime = 0; } catch (e) {}
       }
     });
-    if (slide && slide.classList.contains('blind-slide')) {
-      var vids = slide.querySelectorAll('video.blind-vid');
+    if (slide) {
+      var vids = slide.querySelectorAll('video.blind-vid, .space-video-wrap video');
       vids.forEach(function (v) {
         try { v.currentTime = 0; var p = v.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
       });

@@ -20,14 +20,14 @@
   <rect x="320" y="106" width="430" height="28" rx="6" fill="#F1F5F9"/>
   <rect class="bar-h r2" x="320" y="106" width="77.1" height="28" rx="6" fill="#64748B"/>
   <text class="val-fade" x="407.1" y="125" font-size="15.5" font-weight="700" fill="#475569">17.9%</text>
-  <text x="774" y="125" font-size="13.5" font-weight="500" fill="#475569">Part A-2 System B</text>
+  <text x="774" y="125" font-size="13.5" font-weight="500" fill="#475569">Blind Quiz System B</text>
 
   <!-- Row 3 -->
   <text x="306" y="171" font-size="15.5" font-weight="600" fill="#1E293B" text-anchor="end">FrameSamp+Modul (ICML paper)</text>
   <rect x="320" y="152" width="430" height="28" rx="6" fill="#F1F5F9"/>
   <rect class="bar-h r3" x="320" y="152" width="191.4" height="28" rx="6" fill="#2B509A"/>
   <text class="val-fade" x="521.4" y="171" font-size="15.5" font-weight="700" fill="#2B509A">44.5%</text>
-  <text x="774" y="171" font-size="13.5" font-weight="500" fill="#475569">Part A-2 System A (+26.6 pp)</text>
+  <text x="774" y="171" font-size="13.5" font-weight="500" fill="#475569">Blind Quiz System A (+26.6 pp)</text>
 
   <!-- Row 4: PonderPounce highlight -->
   <text x="306" y="217" font-size="15.5" font-weight="700" fill="#8A6A2E" text-anchor="end">PonderPounce (Sep 2026 #1)</text>
