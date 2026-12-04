@@ -8,7 +8,10 @@ title-slide-attributes:
 format:
   revealjs:
     theme: [default, ../clean-academic.scss]
-    css: dgist-2026f-w02.css
+    css:
+      - dgist-2026f-w02.css
+      - assist-motion.css
+      - assist-2026f-1.css
 bibliography: ../../Bibliography_base.bib
 ---
 
@@ -32,20 +35,36 @@ Session 1 (Nov 28) · Technical sessions & hackathon (Dec 4, 5, 11)
 
 ## Physical AI Idea Hackathon: overview
 
-- **Format:** 4 people per team, [5 teams total]{.hi} (20 students)
-- **Goal:** turn one Physical AI problem into a pitch and working demo
-- **Scope:** simulation, agentic workflow, or real-world prototype
-- **Delivery:** live demo and Q&A on [Dec 11 (Fri), 18:30-22:15]{.hi-gold}
+```{=html}
+<div class="a1-overview-grid assist-stagger">
+  <div class="a1-overview-card">
+    <div class="assist-eyebrow">01 · Format</div>
+    <div class="a1-overview-text">4 people per team, <span class="hi">5 teams total</span> (20 students)</div>
+  </div>
+  <div class="a1-overview-card">
+    <div class="assist-eyebrow">02 · Goal</div>
+    <div class="a1-overview-text">Turn one Physical AI problem into a pitch and working demo</div>
+  </div>
+  <div class="a1-overview-card">
+    <div class="assist-eyebrow">03 · Scope</div>
+    <div class="a1-overview-text">Simulation, agentic workflow, or real-world prototype</div>
+  </div>
+  <div class="a1-overview-card is-gold">
+    <div class="assist-eyebrow">04 · Delivery</div>
+    <div class="a1-overview-text">Live demo and Q&amp;A on <span class="hi-gold">Dec 11 (Fri), 18:30-22:15</span></div>
+  </div>
+</div>
+```
 
 
 ## Hackathon timeline: Dec 4 to Dec 11
 
 ```{=html}
-<div class="timeline">
-  <div class="tl-item"><div class="tl-date">Dec 4 (Fri)</div><div class="tl-name">Register teams<br>by 22:15 (4/team)</div></div>
-  <div class="tl-item"><div class="tl-date">Dec 5 (Sat PM)</div><div class="tl-name">Team discussion<br>+ 0.5p proposal</div></div>
-  <div class="tl-item"><div class="tl-date">By Dec 7 (Mon)</div><div class="tl-name">Written feedback<br>on all 5 proposals</div></div>
-  <div class="tl-item"><div class="tl-date">Dec 11 (Fri PM)</div><div class="tl-name">Final demo day<br>18:30-22:15</div></div>
+<div class="timeline a1-hack-timeline">
+  <div class="tl-item"><div class="tl-step">Step 1</div><div class="tl-date">Dec 4 (Fri)</div><div class="tl-name">Register teams<br>by 22:15 (4/team)</div></div>
+  <div class="tl-item"><div class="tl-step">Step 2</div><div class="tl-date">Dec 5 (Sat PM)</div><div class="tl-name">Team discussion<br>+ 0.5p proposal</div></div>
+  <div class="tl-item"><div class="tl-step">Step 3</div><div class="tl-date">By Dec 7 (Mon)</div><div class="tl-name">Written feedback<br>on all 5 proposals</div></div>
+  <div class="tl-item is-final"><div class="tl-step">Step 4</div><div class="tl-date">Dec 11 (Fri PM)</div><div class="tl-name">Final demo day<br>18:30-22:15</div></div>
 </div>
 ```
 
@@ -56,10 +75,39 @@ Unassigned students are auto-matched into 4-person teams right after tonight's s
 
 ## Deliverables, rubric, and Dec 11 format
 
-- **Deliverables:** slide deck, [working demo]{.hi}, and code link
-- **Rubric:** Idea & problem fit [50%]{.hi} · Technical validity [30%]{.hi} · Demo [20%]{.hi-gold}
-- **Dec 11 flow:** 5 teams × (20 min pitch + 10 min Q&A) + wrap-up
-- **Questions anytime:** raise a hand in Room 201 or use Zoom chat
+```{=html}
+<div class="a1-rubric-board assist-stagger">
+  <div class="a1-deliv-row">
+    <div class="a1-deliv-label">Deliverables</div>
+    <div class="a1-deliv-chips">
+      <span class="assist-chip">Slide deck</span>
+      <span class="assist-chip is-primary">Working demo</span>
+      <span class="assist-chip">Code link</span>
+    </div>
+  </div>
+  <div class="a1-rubric-panel">
+    <div class="a1-rubric-head">
+      <div class="assist-eyebrow">Evaluation Rubric</div>
+      <div class="a1-rubric-total">Total 100%</div>
+    </div>
+    <div class="a1-rubric-bar" role="img" aria-label="Rubric split: 50 percent idea and problem fit, 30 percent technical validity, 20 percent demo">
+      <div class="a1-rubric-seg seg-50"><span class="a1-seg-pct">50%</span><span class="a1-seg-name">Idea &amp; problem fit</span></div>
+      <div class="a1-rubric-seg seg-30"><span class="a1-seg-pct">30%</span><span class="a1-seg-name">Technical validity</span></div>
+      <div class="a1-rubric-seg seg-20"><span class="a1-seg-pct">20%</span><span class="a1-seg-name">Demo</span></div>
+    </div>
+  </div>
+  <div class="a1-flow-grid">
+    <div class="a1-flow-tile">
+      <div class="assist-eyebrow">Dec 11 Flow</div>
+      <div class="a1-flow-val">5 teams &times; (20 min pitch + 10 min Q&amp;A) + wrap-up</div>
+    </div>
+    <div class="a1-flow-tile is-gold">
+      <div class="assist-eyebrow">Questions Anytime</div>
+      <div class="a1-flow-val">Raise a hand in Room 201 or use Zoom chat</div>
+    </div>
+  </div>
+</div>
+```
 
 
 ## {.video-full video="@s07a-bd-atlas-bring-me-a-drink"}
@@ -98,12 +146,20 @@ Unassigned students are auto-matched into 4-person teams right after tonight's s
 
 ## Moravec's paradox (1988)
 
-[The hard problems are easy.<br>The easy problems are hard.]{.statement}
-
-Chess fell in 1997. An AI can write your report.<br>Fetching a drink held out until now.
+```{=html}
+<div class="a1-moravec-statement">The hard problems are easy.<br>The easy problems are hard.</div>
+<div class="a1-moravec-visual assist-pop">
+  <img src="../../Figures/lectures/assist-2026f-1/moravec-editorial.png" alt="Editorial contrast: geometric navy chess king for abstract reasoning versus a robotic hand delicately grasping a glass of water">
+  <div class="a1-moravec-labels">
+    <div class="a1-moravec-tag is-navy">Abstract reasoning · Chess, reports</div>
+    <div class="a1-moravec-tag is-gold">Everyday dexterity · Grasp, balance, fetch</div>
+  </div>
+</div>
+<div class="a1-moravec-closing">Chess fell in 1997. An AI can write your report.<br>Fetching a drink held out until now.</div>
+```
 
 ::: {.footnote}
-Hans Moravec, *Mind Children* (1988) - paraphrased.
+Hans Moravec, *Mind Children* (1988) - paraphrased. · Conceptual illustration
 :::
 
 
@@ -114,10 +170,34 @@ Hans Moravec, *Mind Children* (1988) - paraphrased.
 
 ## Today's route
 
-1. The problem - why easy is hard (done)
-2. The history - how AI learned to see and talk, 2012-2022
-3. The turn - why action is next, and why now
-4. The map - tonight, tomorrow, and Dec 11 hackathon
+```{=html}
+<div class="a1-route-list assist-stagger">
+  <div class="a1-route-row is-done">
+    <div class="a1-route-num">1</div>
+    <div class="a1-route-title">The problem</div>
+    <div class="a1-route-desc">Why easy is hard</div>
+    <div class="a1-route-pill">Done</div>
+  </div>
+  <div class="a1-route-row">
+    <div class="a1-route-num">2</div>
+    <div class="a1-route-title">The history</div>
+    <div class="a1-route-desc">How AI learned to see and talk, 2012-2022</div>
+    <div></div>
+  </div>
+  <div class="a1-route-row">
+    <div class="a1-route-num">3</div>
+    <div class="a1-route-title">The turn</div>
+    <div class="a1-route-desc">Why action is next, and why now</div>
+    <div></div>
+  </div>
+  <div class="a1-route-row">
+    <div class="a1-route-num">4</div>
+    <div class="a1-route-title">The map</div>
+    <div class="a1-route-desc">Tonight, tomorrow, and Dec 11 hackathon</div>
+    <div></div>
+  </div>
+</div>
+```
 
 
 ## {.divider}
@@ -221,9 +301,14 @@ Source: OpenAI (2022, 2025)
 
 ## 2022 · Talking AI becomes a habit
 
-[100 million users in two months.]{.statement}
-
-Talking AI stopped being a demo and became a habit.
+```{=html}
+<div class="a1-stat-hero assist-pop">
+  <div class="a1-stat-num">100 million</div>
+  <div class="a1-stat-unit">users in two months</div>
+  <div class="a1-stat-rule"></div>
+  <div class="a1-stat-sub">Talking AI stopped being a demo and became a habit.</div>
+</div>
+```
 
 ::: {.footnote}
 Estimate: UBS / Similarweb, reported by Reuters (Feb 2023)
@@ -293,11 +378,26 @@ Sources: Kalashnikov et al. (2018) · OpenAI (2019) · Brohan et al. (2022) · Z
 
 ## What Was Still Missing
 
-The robots of that decade were missing three things.
-
-- Common sense - everyday knowledge of how the world works
-- Language - you could not just tell a robot what you wanted
-- The open world - anything beyond the scripted lab task
+```{=html}
+<div class="a1-missing-intro">The robots of that decade were missing three things.</div>
+<div class="a1-gap-grid assist-stagger">
+  <div class="a1-gap-card">
+    <div class="a1-gap-num">Gap 01</div>
+    <div class="a1-gap-title">Common sense</div>
+    <div class="a1-gap-desc">Everyday knowledge of how the world works</div>
+  </div>
+  <div class="a1-gap-card">
+    <div class="a1-gap-num">Gap 02</div>
+    <div class="a1-gap-title">Language</div>
+    <div class="a1-gap-desc">You could not just tell a robot what you wanted</div>
+  </div>
+  <div class="a1-gap-card">
+    <div class="a1-gap-num">Gap 03</div>
+    <div class="a1-gap-title">The open world</div>
+    <div class="a1-gap-desc">Anything beyond the scripted lab task</div>
+  </div>
+</div>
+```
 
 [By 2022, talking AI suddenly had all three.<br>What happens when you give it a body?]{.fragment .hi}
 
@@ -328,18 +428,51 @@ Why action is next - and why now
 
 ## The only formula this course needs
 
+::: {.a1-formula-pill .assist-pop}
 $$
 \pi(a \mid o, l)
 $$
-
-::: {.formula-legend}
-- $a$ - the action the robot takes
-- $o$ - what the robot observes
-- $l$ - the instruction, in language
-- $\pi$ - the rule that picks the action (researchers call it a policy)
 :::
 
-It comes back every week.
+::::: {.a1-formula-grid .assist-stagger}
+:::: {.a1-sym-card .sym-a}
+::: {.a1-sym-badge}
+$a$
+:::
+::: {.a1-sym-desc}
+the action the robot takes
+:::
+::::
+
+:::: {.a1-sym-card .sym-o}
+::: {.a1-sym-badge}
+$o$
+:::
+::: {.a1-sym-desc}
+what the robot observes
+:::
+::::
+
+:::: {.a1-sym-card .sym-l}
+::: {.a1-sym-badge}
+$l$
+:::
+::: {.a1-sym-desc}
+the instruction, in language
+:::
+::::
+
+:::: {.a1-sym-card .sym-pi}
+::: {.a1-sym-badge}
+$\pi$
+:::
+::: {.a1-sym-desc}
+the rule that picks the action (researchers call it a policy)
+:::
+::::
+:::::
+
+[It comes back every week.]{.a1-formula-foot}
 
 
 ## RT-2: web knowledge moves a robot arm
@@ -490,12 +623,46 @@ Right: can a tabletop VLA run a multi-ton loader?
 
 ## From demo to deployment
 
-::: {.compact}
-- Precise contact - buttons, cables, glassware.
-- Long horizons - an hour of chores without a reset.
-- Unfamiliar bodies - policies still cling to their own hardware.
-- Speed and safety - human pace, around actual humans.
-:::
+```{=html}
+<div class="a1-barrier-grid assist-stagger">
+  <div class="a1-barrier-card">
+    <div class="a1-barrier-icon">
+      <img src="../../Figures/lectures/assist-2026f-1/icon-contact.svg" alt="Precise contact icon">
+    </div>
+    <div>
+      <div class="a1-barrier-title">Precise contact</div>
+      <div class="a1-barrier-desc">Buttons, cables, glassware.</div>
+    </div>
+  </div>
+  <div class="a1-barrier-card is-gold">
+    <div class="a1-barrier-icon">
+      <img src="../../Figures/lectures/assist-2026f-1/icon-horizon.svg" alt="Long horizons icon">
+    </div>
+    <div>
+      <div class="a1-barrier-title">Long horizons</div>
+      <div class="a1-barrier-desc">An hour of chores without a reset.</div>
+    </div>
+  </div>
+  <div class="a1-barrier-card is-gold">
+    <div class="a1-barrier-icon">
+      <img src="../../Figures/lectures/assist-2026f-1/icon-body.svg" alt="Unfamiliar bodies icon">
+    </div>
+    <div>
+      <div class="a1-barrier-title">Unfamiliar bodies</div>
+      <div class="a1-barrier-desc">Policies still cling to their own hardware.</div>
+    </div>
+  </div>
+  <div class="a1-barrier-card">
+    <div class="a1-barrier-icon">
+      <img src="../../Figures/lectures/assist-2026f-1/icon-safety.svg" alt="Speed and safety icon">
+    </div>
+    <div>
+      <div class="a1-barrier-title">Speed and safety</div>
+      <div class="a1-barrier-desc">Human pace, around actual humans.</div>
+    </div>
+  </div>
+</div>
+```
 
 ::: {.keybox .fragment}
 The next question: what capability can scale?

@@ -26,7 +26,9 @@ title-slide-attributes:
 format:
   revealjs:
     theme: [default, ../clean-academic.scss]
-    css: dgist-2026f-w13.css
+    css:
+      - dgist-2026f-w13.css
+      - assist-motion.css
     shortcodes: [_w13/lecture.lua]
     default-timing: 60
     transition: none

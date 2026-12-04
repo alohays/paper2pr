@@ -1,0 +1,305 @@
+/* ============================================================================
+ * assist-motion.css — Shared Editorial Minimalism & Motion Layer
+ * Linked ONLY by aSSIST MBA decks (assist-2026f-*).
+ * Does NOT modify clean-academic.scss or shared dgist-2026f-*.css.
+ *
+ * Safety invariants:
+ *   1. Zero changes to Reveal.js fragment counts or click pacing.
+ *   2. Never overrides .visual-stack .fragment or .source-stack .fragment
+ *      (transition: none steppers on Decks 2, 3, 4 remain untouched).
+ *   3. All entrance animations trigger strictly on section.present and settle
+ *      immediately under @media print and prefers-reduced-motion: reduce.
+ * ============================================================================ */
+
+:root {
+  --assist-navy: #012169;
+  --assist-navy-mid: #1E3A7A;
+  --assist-navy-soft: #E8EDF5;
+  --assist-gold: #B9975B;
+  --assist-gold-text: #9A7B3F;
+  --assist-gold-tint: #FBF7EF;
+  --assist-surface: #F8FAFC;
+  --assist-border: #DCE4F0;
+  --assist-ink: #1A1A1A;
+  --assist-muted: #526073;
+  --assist-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- Keyframes ---------- */
+
+@keyframes assistFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes assistFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes assistPopIn {
+  from {
+    opacity: 0;
+    transform: scale(0.965);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes assistRuleGrow {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+@keyframes assistGrowY {
+  from { transform: scaleY(0); }
+  to   { transform: scaleY(1); }
+}
+
+@keyframes assistGrowX {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+@keyframes assistDrawLine {
+  from { stroke-dashoffset: var(--assist-dash-len, 600); }
+  to   { stroke-dashoffset: 0; }
+}
+
+@keyframes assistDashFlow {
+  from { stroke-dashoffset: 0; }
+  to   { stroke-dashoffset: -28; }
+}
+
+@keyframes assistGoldPulse {
+  0%   { box-shadow: 0 0 0 0 rgba(185, 151, 91, 0.45); }
+  70%  { box-shadow: 0 0 0 12px rgba(185, 151, 91, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(185, 151, 91, 0); }
+}
+
+/* ---------- Universal Editorial Polish (All 7 aSSIST Decks) ---------- */
+
+.reveal .slides section > h2::after {
+  background: linear-gradient(
+    90deg,
+    #B9975B 0%,
+    rgba(185, 151, 91, 0.36) 58%,
+    rgba(185, 151, 91, 0.10) 100%
+  );
+  transform-origin: left center;
+}
+
+.reveal figure.video-card video.video-inline {
+  border-radius: 6px;
+  border: 1px solid rgba(1, 33, 105, 0.10);
+  box-shadow: 0 8px 22px rgba(1, 33, 105, 0.09);
+}
+
+.reveal .keybox,
+.reveal .highlightbox,
+.reveal .methodbox {
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(1, 33, 105, 0.07);
+}
+
+/* ---------- Reusable Editorial Card & Badge Primitives ---------- */
+
+.reveal .assist-grid-2,
+.reveal .assist-grid-3,
+.reveal .assist-grid-4 {
+  display: grid;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.reveal .assist-grid-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 22px;
+}
+
+.reveal .assist-grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.reveal .assist-grid-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.reveal .assist-card {
+  background: var(--assist-surface);
+  border: 1px solid var(--assist-border);
+  border-top: 3px solid var(--assist-navy);
+  border-radius: 12px;
+  padding: 20px 22px;
+  box-shadow: 0 4px 16px rgba(1, 33, 105, 0.055);
+  text-align: left;
+  box-sizing: border-box;
+}
+
+.reveal .assist-card.is-gold {
+  border-top-color: var(--assist-gold);
+  background: var(--assist-gold-tint);
+}
+
+.reveal .assist-eyebrow {
+  font-size: 0.44em;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--assist-gold-text);
+  line-height: 1.25;
+  margin-bottom: 6px;
+}
+
+.reveal .assist-card-title {
+  font-size: 0.78em;
+  font-weight: 700;
+  color: var(--assist-navy);
+  line-height: 1.2;
+  margin-bottom: 8px;
+}
+
+.reveal .assist-card-body {
+  font-size: 0.66em;
+  font-weight: 400;
+  color: var(--assist-ink);
+  line-height: 1.38;
+}
+
+.reveal .assist-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: var(--assist-surface);
+  border: 1.5px solid var(--assist-border);
+  color: var(--assist-navy);
+  font-size: 0.66em;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.reveal .assist-chip.is-primary {
+  background: var(--assist-navy);
+  border-color: var(--assist-navy);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(1, 33, 105, 0.18);
+}
+
+.reveal .assist-chip.is-gold {
+  background: var(--assist-gold-tint);
+  border-color: var(--assist-gold);
+  color: var(--assist-gold-text);
+}
+
+/* ---------- Deck 2 (w13) Safe Micro-Polish ---------- */
+
+.reveal .w13-agenda-list li[aria-current="step"] {
+  border-left: 4px solid var(--assist-gold);
+  padding-left: 14px;
+  margin-left: -18px;
+  background: linear-gradient(90deg, rgba(185, 151, 91, 0.12) 0%, rgba(185, 151, 91, 0) 92%);
+  border-radius: 0 6px 6px 0;
+}
+
+.reveal .w13-flow-step {
+  box-shadow: 0 4px 14px rgba(1, 33, 105, 0.055);
+}
+
+/* ---------- Deck 3 (w06) Safe Micro-Polish ---------- */
+
+.reveal .route-stop.current .route-number {
+  box-shadow: 0 4px 14px rgba(185, 151, 91, 0.32);
+}
+
+.reveal .route-bridge {
+  padding-top: 14px;
+  border-top: 1px solid rgba(1, 33, 105, 0.12);
+}
+
+/* ---------- Motion Triggers (prefers-reduced-motion: no-preference) ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Title accent line sweeps in cleanly */
+  .reveal .slides section.present > h2::after {
+    animation: assistRuleGrow 0.46s var(--assist-ease) both;
+  }
+
+  /* Divider slides stagger cleanly */
+  .reveal .slides section.divider.present .divider-number {
+    animation: assistFadeUp 0.45s var(--assist-ease) 0.04s both;
+  }
+  .reveal .slides section.divider.present .divider-title {
+    animation: assistFadeUp 0.48s var(--assist-ease) 0.14s both;
+  }
+  .reveal .slides section.divider.present .divider-sub {
+    animation: assistFadeUp 0.45s var(--assist-ease) 0.24s both;
+  }
+
+  /* Generic staggered card / grid children */
+  .reveal .slides section.present .assist-stagger > *:not(.fragment) {
+    animation: assistFadeUp 0.46s var(--assist-ease) both;
+  }
+  .reveal .slides section.present .assist-stagger > *:nth-child(1) { animation-delay: 0.05s; }
+  .reveal .slides section.present .assist-stagger > *:nth-child(2) { animation-delay: 0.13s; }
+  .reveal .slides section.present .assist-stagger > *:nth-child(3) { animation-delay: 0.21s; }
+  .reveal .slides section.present .assist-stagger > *:nth-child(4) { animation-delay: 0.29s; }
+  .reveal .slides section.present .assist-stagger > *:nth-child(5) { animation-delay: 0.37s; }
+  .reveal .slides section.present .assist-stagger > *:nth-child(6) { animation-delay: 0.45s; }
+
+  /* Pop-in hero visual */
+  .reveal .slides section.present .assist-pop {
+    animation: assistPopIn 0.55s var(--assist-ease) 0.08s both;
+  }
+
+  /* Deck 2 S03 flow cards stagger */
+  .reveal .slides section.present .w13-flow .w13-flow-step {
+    animation: assistFadeUp 0.46s var(--assist-ease) both;
+  }
+  .reveal .slides section.present .w13-flow .w13-flow-step:nth-child(1) { animation-delay: 0.05s; }
+  .reveal .slides section.present .w13-flow .w13-flow-step:nth-child(2) { animation-delay: 0.15s; }
+  .reveal .slides section.present .w13-flow .w13-flow-step:nth-child(3) { animation-delay: 0.25s; }
+
+  /* Deck 3 route stops stagger + active gold pulse */
+  .reveal .slides section.present .route-stops .route-stop {
+    animation: assistFadeUp 0.42s var(--assist-ease) both;
+  }
+  .reveal .slides section.present .route-stops .route-stop:nth-child(1) { animation-delay: 0.04s; }
+  .reveal .slides section.present .route-stops .route-stop:nth-child(2) { animation-delay: 0.10s; }
+  .reveal .slides section.present .route-stops .route-stop:nth-child(3) { animation-delay: 0.16s; }
+  .reveal .slides section.present .route-stops .route-stop:nth-child(4) { animation-delay: 0.22s; }
+  .reveal .slides section.present .route-stops .route-stop:nth-child(5) { animation-delay: 0.28s; }
+
+  .reveal .slides section.present .route-stop.current .route-number {
+    animation: assistGoldPulse 2.4s ease-out 0.45s infinite;
+  }
+}
+
+/* ---------- Print & Reduced-Motion Safety (Instant Final State) ---------- */
+
+@media print, (prefers-reduced-motion: reduce) {
+  .reveal .slides section *,
+  .reveal .slides section *::before,
+  .reveal .slides section *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .reveal .slides section .assist-stagger > *,
+  .reveal .slides section .assist-pop,
+  .reveal .slides section .w13-flow-step,
+  .reveal .slides section .route-stop {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

@@ -4,7 +4,9 @@ format:
   revealjs:
     theme: [default, ../clean-academic.scss]
     transition: none
-    css: dgist-2026f-w06.css
+    css:
+      - dgist-2026f-w06.css
+      - assist-motion.css
     include-after-body:
       - text: '<script src="dgist-2026f-w06-media.js"></script>'
       - text: '<script src="dgist-2026f-w06-speaker.js?v=c98a03f9"></script>'

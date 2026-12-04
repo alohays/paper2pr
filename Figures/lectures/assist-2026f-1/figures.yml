@@ -19,6 +19,26 @@ figures:
     source: own work
     licence: repo
     third_party: false
+  - file: moravec-editorial.png
+    source: own work (conceptual illustration, Higgsfield GPT Image 2.6)
+    licence: own
+    third_party: false
+  - file: icon-contact.svg
+    source: own work (custom vector icon, Higgsfield Recraft V4.1)
+    licence: own
+    third_party: false
+  - file: icon-horizon.svg
+    source: own work (custom vector icon, Higgsfield Recraft V4.1)
+    licence: own
+    third_party: false
+  - file: icon-body.svg
+    source: own work (custom vector icon, Higgsfield Recraft V4.1)
+    licence: own
+    third_party: false
+  - file: icon-safety.svg
+    source: own work (custom vector icon, Higgsfield Recraft V4.1)
+    licence: own
+    third_party: false
 
   - file: profile.png
     source: Yunsung Lee (alohays.github.io/assets/images/profile.png)
