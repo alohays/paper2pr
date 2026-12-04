@@ -1,6 +1,11 @@
 profile: lecture
-publish: false
+publish: true
 title: "The Paradigm Shift Toward Embodied AI"
+landing_group: "assist-2026f"
+landing_heading: "Physical AI: Intelligence in the Real World (aSSIST AI & Strategic Management MBA, 2026 Fall)"
+landing_slot: "P1"
+landing_date: "2026-12-04"
+landing_order: 1
 audience:
   assumes: none
   size: "20"

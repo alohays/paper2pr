@@ -22,8 +22,7 @@
       "duration_s": 6.0,
       "autonomy_label": "autonomy claimed",
       "release_url": "https://github.com/alohays/paper2pr/releases/download/media-dgist-2026f-w06/openvla-cup-recovery.mp4",
-      "poster_url": "https://github.com/alohays/paper2pr/releases/download/media-dgist-2026f-w06/openvla-cup-recovery-poster.jpg",
-      "local_only": true
+      "poster_url": "https://github.com/alohays/paper2pr/releases/download/media-dgist-2026f-w06/openvla-cup-recovery-poster.jpg"
     },
     {
       "slug": "aloha-teleoperation-realtime",
@@ -44,8 +43,7 @@
       "duration_s": 12.0,
       "autonomy_label": "teleoperated",
       "release_url": "https://github.com/alohays/paper2pr/releases/download/media-dgist-2026f-w06/aloha-teleoperation-realtime.mp4",
-      "poster_url": "https://github.com/alohays/paper2pr/releases/download/media-dgist-2026f-w06/aloha-teleoperation-realtime-poster.jpg",
-      "local_only": true
+      "poster_url": "https://github.com/alohays/paper2pr/releases/download/media-dgist-2026f-w06/aloha-teleoperation-realtime-poster.jpg"
     },
     {
       "slug": "aloha2-leader-follower",
@@ -66,8 +64,7 @@
       "duration_s": 7.0,
       "autonomy_label": "teleoperated",
       "release_url": "https://github.com/alohays/paper2pr/releases/download/media-dgist-2026f-w06/aloha2-leader-follower.mp4",
-      "poster_url": "https://github.com/alohays/paper2pr/releases/download/media-dgist-2026f-w06/aloha2-leader-follower-poster.jpg",
-      "local_only": true
+      "poster_url": "https://github.com/alohays/paper2pr/releases/download/media-dgist-2026f-w06/aloha2-leader-follower-poster.jpg"
     },
     {
       "slug": "umi-human-collection",
@@ -88,8 +85,7 @@
       "duration_s": 8.0,
       "autonomy_label": "autonomy not stated",
       "release_url": "https://github.com/alohays/paper2pr/releases/download/media-dgist-2026f-w06/umi-human-collection.mp4",
-      "poster_url": "https://github.com/alohays/paper2pr/releases/download/media-dgist-2026f-w06/umi-human-collection-poster.jpg",
-      "local_only": true
+      "poster_url": "https://github.com/alohays/paper2pr/releases/download/media-dgist-2026f-w06/umi-human-collection-poster.jpg"
     },
     {
       "slug": "sunday-capture-to-memo",
@@ -110,8 +106,7 @@
       "duration_s": 12.0,
       "autonomy_label": "autonomy claimed",
       "release_url": "https://github.com/alohays/paper2pr/releases/download/media-dgist-2026f-w06/sunday-capture-to-memo.mp4",
-      "poster_url": "https://github.com/alohays/paper2pr/releases/download/media-dgist-2026f-w06/sunday-capture-to-memo-poster.jpg",
-      "local_only": true
+      "poster_url": "https://github.com/alohays/paper2pr/releases/download/media-dgist-2026f-w06/sunday-capture-to-memo-poster.jpg"
     },
     {
       "slug": "umi-several-places",
@@ -132,8 +127,7 @@
       "duration_s": 5.3,
       "autonomy_label": "autonomy not stated",
       "release_url": "https://github.com/alohays/paper2pr/releases/download/media-dgist-2026f-w06/umi-several-places.mp4",
-      "poster_url": "https://github.com/alohays/paper2pr/releases/download/media-dgist-2026f-w06/umi-several-places-poster.jpg",
-      "local_only": true
+      "poster_url": "https://github.com/alohays/paper2pr/releases/download/media-dgist-2026f-w06/umi-several-places-poster.jpg"
     },
     {
       "slug": "parkour-human-pov",
@@ -154,8 +148,7 @@
       "duration_s": 8.0,
       "autonomy_label": "autonomy not stated",
       "release_url": "https://github.com/alohays/paper2pr/releases/download/media-dgist-2026f-w06/parkour-human-pov.mp4",
-      "poster_url": "https://github.com/alohays/paper2pr/releases/download/media-dgist-2026f-w06/parkour-human-pov-poster.jpg",
-      "local_only": true
+      "poster_url": "https://github.com/alohays/paper2pr/releases/download/media-dgist-2026f-w06/parkour-human-pov-poster.jpg"
     },
     {
       "slug": "egoverse-record",
@@ -176,8 +169,7 @@
       "duration_s": 12.0,
       "autonomy_label": "autonomy not stated",
       "release_url": "https://github.com/alohays/paper2pr/releases/download/media-dgist-2026f-w06/egoverse-record.mp4",
-      "poster_url": "https://github.com/alohays/paper2pr/releases/download/media-dgist-2026f-w06/egoverse-record-poster.jpg",
-      "local_only": true
+      "poster_url": "https://github.com/alohays/paper2pr/releases/download/media-dgist-2026f-w06/egoverse-record-poster.jpg"
     },
     {
       "slug": "egosuite-human-activities",
@@ -198,8 +190,7 @@
       "duration_s": 9.5,
       "autonomy_label": "autonomy not stated",
       "release_url": "https://github.com/alohays/paper2pr/releases/download/media-dgist-2026f-w06/egosuite-human-activities.mp4",
-      "poster_url": "https://github.com/alohays/paper2pr/releases/download/media-dgist-2026f-w06/egosuite-human-activities-poster.jpg",
-      "local_only": true
+      "poster_url": "https://github.com/alohays/paper2pr/releases/download/media-dgist-2026f-w06/egosuite-human-activities-poster.jpg"
     },
     {
       "slug": "gen15-human",
@@ -220,8 +211,7 @@
       "duration_s": 4.0,
       "autonomy_label": "autonomy not stated",
       "release_url": "https://github.com/alohays/paper2pr/releases/download/media-dgist-2026f-w06/gen15-human.mp4",
-      "poster_url": "https://github.com/alohays/paper2pr/releases/download/media-dgist-2026f-w06/gen15-human-poster.jpg",
-      "local_only": true
+      "poster_url": "https://github.com/alohays/paper2pr/releases/download/media-dgist-2026f-w06/gen15-human-poster.jpg"
     },
     {
       "slug": "gen15-robot",
@@ -242,8 +232,7 @@
       "duration_s": 3.9,
       "autonomy_label": "autonomy claimed",
       "release_url": "https://github.com/alohays/paper2pr/releases/download/media-dgist-2026f-w06/gen15-robot.mp4",
-      "poster_url": "https://github.com/alohays/paper2pr/releases/download/media-dgist-2026f-w06/gen15-robot-poster.jpg",
-      "local_only": true
+      "poster_url": "https://github.com/alohays/paper2pr/releases/download/media-dgist-2026f-w06/gen15-robot-poster.jpg"
     },
     {
       "slug": "dyna-human",
@@ -264,8 +253,7 @@
       "duration_s": 10.0,
       "autonomy_label": "autonomy not stated",
       "release_url": "https://github.com/alohays/paper2pr/releases/download/media-dgist-2026f-w06/dyna-human.mp4",
-      "poster_url": "https://github.com/alohays/paper2pr/releases/download/media-dgist-2026f-w06/dyna-human-poster.jpg",
-      "local_only": true
+      "poster_url": "https://github.com/alohays/paper2pr/releases/download/media-dgist-2026f-w06/dyna-human-poster.jpg"
     },
     {
       "slug": "dreamdojo-generated-futures",
@@ -286,8 +274,7 @@
       "duration_s": 8.0,
       "autonomy_label": "autonomy not stated",
       "release_url": "https://github.com/alohays/paper2pr/releases/download/media-dgist-2026f-w06/dreamdojo-generated-futures.mp4",
-      "poster_url": "https://github.com/alohays/paper2pr/releases/download/media-dgist-2026f-w06/dreamdojo-generated-futures-poster.jpg",
-      "local_only": true
+      "poster_url": "https://github.com/alohays/paper2pr/releases/download/media-dgist-2026f-w06/dreamdojo-generated-futures-poster.jpg"
     },
     {
       "slug": "genie3-navigation",
@@ -308,8 +295,7 @@
       "duration_s": 10.0,
       "autonomy_label": "autonomy not stated",
       "release_url": "https://github.com/alohays/paper2pr/releases/download/media-dgist-2026f-w06/genie3-navigation.mp4",
-      "poster_url": "https://github.com/alohays/paper2pr/releases/download/media-dgist-2026f-w06/genie3-navigation-poster.jpg",
-      "local_only": true
+      "poster_url": "https://github.com/alohays/paper2pr/releases/download/media-dgist-2026f-w06/genie3-navigation-poster.jpg"
     },
     {
       "slug": "vjepa2-robot-execution",
@@ -330,8 +316,7 @@
       "duration_s": 5.0,
       "autonomy_label": "autonomous",
       "release_url": "https://github.com/alohays/paper2pr/releases/download/media-dgist-2026f-w06/vjepa2-robot-execution.mp4",
-      "poster_url": "https://github.com/alohays/paper2pr/releases/download/media-dgist-2026f-w06/vjepa2-robot-execution-poster.jpg",
-      "local_only": true
+      "poster_url": "https://github.com/alohays/paper2pr/releases/download/media-dgist-2026f-w06/vjepa2-robot-execution-poster.jpg"
     },
     {
       "slug": "lewm-pusht-planning",
@@ -352,8 +337,7 @@
       "duration_s": 6.8,
       "autonomy_label": "autonomy not stated",
       "release_url": "https://github.com/alohays/paper2pr/releases/download/media-dgist-2026f-w06/lewm-pusht-planning.mp4",
-      "poster_url": "https://github.com/alohays/paper2pr/releases/download/media-dgist-2026f-w06/lewm-pusht-planning-poster.jpg",
-      "local_only": true
+      "poster_url": "https://github.com/alohays/paper2pr/releases/download/media-dgist-2026f-w06/lewm-pusht-planning-poster.jpg"
     }
   ]
 }

@@ -1,6 +1,11 @@
 profile: lecture
-publish: false
+publish: true
 title: "Action as a New Modality and the Scaling of Robot Learning Data"
+landing_group: "assist-2026f"
+landing_heading: "Physical AI: Intelligence in the Real World (aSSIST AI & Strategic Management MBA, 2026 Fall)"
+landing_slot: "P3"
+landing_date: "2026-12-04"
+landing_order: 3
 audience:
   assumes: none
   size: "20"

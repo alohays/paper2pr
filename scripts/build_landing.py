@@ -79,7 +79,7 @@ def rows_for(genre: str) -> list[str]:
         if deck.genre != genre:
             continue
         cfg = deckprofile.load(deck)
-        if cfg.series and cfg.series_index is not None:
+        if (cfg.series and cfg.series_index is not None) or cfg.raw.get("landing_group"):
             continue
         title = html.escape(str(cfg.raw.get("title") or deck.name))
         desc = html.escape(str(cfg.raw.get("description") or ""))
@@ -104,17 +104,27 @@ def series_groups(genre: str) -> list[tuple[str, str, list[str]]]:
         if deck.genre != genre:
             continue
         cfg = deckprofile.load(deck)
-        if not (cfg.series and cfg.series_index is not None):
-            continue
-        data = cfg._series_data() or {}
-        g = groups.setdefault(cfg.series, {
-            "heading": "{} ({}, {}, {})".format(
-                data.get("course") or cfg.series, data.get("code") or "?",
-                data.get("institution") or "?", data.get("term") or "?"),
-            "decks": [],
-        })
-        session = cfg.series_session or {}
-        g["decks"].append((cfg.series_index, session, cfg, deck))
+        if cfg.series and cfg.series_index is not None:
+            data = cfg._series_data() or {}
+            g = groups.setdefault(cfg.series, {
+                "heading": "{} ({}, {}, {})".format(
+                    data.get("course") or cfg.series, data.get("code") or "?",
+                    data.get("institution") or "?", data.get("term") or "?"),
+                "decks": [],
+            })
+            session = cfg.series_session or {}
+            g["decks"].append((cfg.series_index, session, cfg, deck))
+        elif cfg.raw.get("landing_group"):
+            gkey = str(cfg.raw["landing_group"]).strip()
+            heading = str(cfg.raw.get("landing_heading") or gkey)
+            g = groups.setdefault(gkey, {"heading": heading, "decks": []})
+            order = int(cfg.raw.get("landing_order") or 999)
+            session = {
+                "week": str(cfg.raw.get("landing_slot") or f"S{order:02d}"),
+                "date": str(cfg.raw.get("landing_date") or ""),
+                "title": str(cfg.raw.get("title") or deck.name),
+            }
+            g["decks"].append((order, session, cfg, deck))
     out = []
     for name in sorted(groups):
         g = groups[name]
