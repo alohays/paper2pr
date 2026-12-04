@@ -1,6 +1,11 @@
 profile: lecture
-publish: false
+publish: true
 title: "Physical AI Lab: Memory, Diffusion, and Field Reality"
+landing_group: "assist-2026f"
+landing_heading: "Physical AI: Intelligence in the Real World (aSSIST AI & Strategic Management MBA, 2026 Fall)"
+landing_slot: "Lab"
+landing_date: "2026-12-05"
+landing_order: 7
 audience:
   assumes: none
   size: "20"

@@ -140,7 +140,7 @@ Qwen3-VL-32B + Oracle
 
 ```{=html}
 <div class="space-video-wrap">
-  <video src="../../Figures/lectures/assist-2026f-lab/videos/robomme-space-demo.mp4" poster="../../Figures/lectures/assist-2026f-lab/videos/robomme-space-demo-poster.jpg" controls playsinline autoplay loop muted preload="auto"></video>
+  <video src="https://github.com/alohays/paper2pr/releases/download/media-assist-2026f-lab/robomme-space-demo.mp4" poster="https://github.com/alohays/paper2pr/releases/download/media-assist-2026f-lab/robomme-space-demo-poster.jpg" controls playsinline autoplay loop muted preload="auto"></video>
 </div>
 ```
 
@@ -189,11 +189,11 @@ Qwen3-VL-32B + Oracle
 <div class="blind-grid">
   <div class="blind-card">
     <div class="blind-label"><span>System A</span><span class="blind-cam">Overhead | Wrist</span></div>
-    <video class="blind-vid" src="../../Figures/lectures/assist-2026f-lab/videos/blind-p01-a.mp4" controls playsinline muted preload="auto"></video>
+    <video class="blind-vid" src="https://github.com/alohays/paper2pr/releases/download/media-assist-2026f-lab/blind-p01-a.mp4" controls playsinline muted preload="auto"></video>
   </div>
   <div class="blind-card">
     <div class="blind-label"><span>System B</span><span class="blind-cam">Overhead | Wrist</span></div>
-    <video class="blind-vid" src="../../Figures/lectures/assist-2026f-lab/videos/blind-p01-b.mp4" controls playsinline muted preload="auto"></video>
+    <video class="blind-vid" src="https://github.com/alohays/paper2pr/releases/download/media-assist-2026f-lab/blind-p01-b.mp4" controls playsinline muted preload="auto"></video>
   </div>
 </div>
 ```
@@ -219,11 +219,11 @@ Qwen3-VL-32B + Oracle
 <div class="blind-grid">
   <div class="blind-card">
     <div class="blind-label"><span>System A</span><span class="blind-cam">Overhead | Wrist</span></div>
-    <video class="blind-vid" src="../../Figures/lectures/assist-2026f-lab/videos/blind-p03-a.mp4" controls playsinline muted preload="auto"></video>
+    <video class="blind-vid" src="https://github.com/alohays/paper2pr/releases/download/media-assist-2026f-lab/blind-p03-a.mp4" controls playsinline muted preload="auto"></video>
   </div>
   <div class="blind-card">
     <div class="blind-label"><span>System B</span><span class="blind-cam">Overhead | Wrist</span></div>
-    <video class="blind-vid" src="../../Figures/lectures/assist-2026f-lab/videos/blind-p03-b.mp4" controls playsinline muted preload="auto"></video>
+    <video class="blind-vid" src="https://github.com/alohays/paper2pr/releases/download/media-assist-2026f-lab/blind-p03-b.mp4" controls playsinline muted preload="auto"></video>
   </div>
 </div>
 ```
@@ -249,11 +249,11 @@ Qwen3-VL-32B + Oracle
 <div class="blind-grid">
   <div class="blind-card">
     <div class="blind-label"><span>System A</span><span class="blind-cam">Overhead | Wrist</span></div>
-    <video class="blind-vid" src="../../Figures/lectures/assist-2026f-lab/videos/blind-p04-a.mp4" controls playsinline muted preload="auto"></video>
+    <video class="blind-vid" src="https://github.com/alohays/paper2pr/releases/download/media-assist-2026f-lab/blind-p04-a.mp4" controls playsinline muted preload="auto"></video>
   </div>
   <div class="blind-card">
     <div class="blind-label"><span>System B</span><span class="blind-cam">Overhead | Wrist</span></div>
-    <video class="blind-vid" src="../../Figures/lectures/assist-2026f-lab/videos/blind-p04-b.mp4" controls playsinline muted preload="auto"></video>
+    <video class="blind-vid" src="https://github.com/alohays/paper2pr/releases/download/media-assist-2026f-lab/blind-p04-b.mp4" controls playsinline muted preload="auto"></video>
   </div>
 </div>
 ```
@@ -279,11 +279,11 @@ Qwen3-VL-32B + Oracle
 <div class="blind-grid">
   <div class="blind-card">
     <div class="blind-label"><span>System A</span><span class="blind-cam">Overhead | Wrist</span></div>
-    <video class="blind-vid" src="../../Figures/lectures/assist-2026f-lab/videos/blind-p06-a.mp4" controls playsinline muted preload="auto"></video>
+    <video class="blind-vid" src="https://github.com/alohays/paper2pr/releases/download/media-assist-2026f-lab/blind-p06-a.mp4" controls playsinline muted preload="auto"></video>
   </div>
   <div class="blind-card">
     <div class="blind-label"><span>System B</span><span class="blind-cam">Overhead | Wrist</span></div>
-    <video class="blind-vid" src="../../Figures/lectures/assist-2026f-lab/videos/blind-p06-b.mp4" controls playsinline muted preload="auto"></video>
+    <video class="blind-vid" src="https://github.com/alohays/paper2pr/releases/download/media-assist-2026f-lab/blind-p06-b.mp4" controls playsinline muted preload="auto"></video>
   </div>
 </div>
 ```
@@ -309,11 +309,11 @@ Qwen3-VL-32B + Oracle
 <div class="blind-grid">
   <div class="blind-card">
     <div class="blind-label"><span>System A</span><span class="blind-cam">Overhead | Wrist</span></div>
-    <video class="blind-vid" src="../../Figures/lectures/assist-2026f-lab/videos/blind-p07-a.mp4" controls playsinline muted preload="auto"></video>
+    <video class="blind-vid" src="https://github.com/alohays/paper2pr/releases/download/media-assist-2026f-lab/blind-p07-a.mp4" controls playsinline muted preload="auto"></video>
   </div>
   <div class="blind-card">
     <div class="blind-label"><span>System B</span><span class="blind-cam">Overhead | Wrist</span></div>
-    <video class="blind-vid" src="../../Figures/lectures/assist-2026f-lab/videos/blind-p07-b.mp4" controls playsinline muted preload="auto"></video>
+    <video class="blind-vid" src="https://github.com/alohays/paper2pr/releases/download/media-assist-2026f-lab/blind-p07-b.mp4" controls playsinline muted preload="auto"></video>
   </div>
 </div>
 ```
@@ -339,11 +339,11 @@ Qwen3-VL-32B + Oracle
 <div class="blind-grid">
   <div class="blind-card">
     <div class="blind-label"><span>System A</span><span class="blind-cam">Overhead | Wrist</span></div>
-    <video class="blind-vid" src="../../Figures/lectures/assist-2026f-lab/videos/blind-p10-a.mp4" controls playsinline muted preload="auto"></video>
+    <video class="blind-vid" src="https://github.com/alohays/paper2pr/releases/download/media-assist-2026f-lab/blind-p10-a.mp4" controls playsinline muted preload="auto"></video>
   </div>
   <div class="blind-card">
     <div class="blind-label"><span>System B</span><span class="blind-cam">Overhead | Wrist</span></div>
-    <video class="blind-vid" src="../../Figures/lectures/assist-2026f-lab/videos/blind-p10-b.mp4" controls playsinline muted preload="auto"></video>
+    <video class="blind-vid" src="https://github.com/alohays/paper2pr/releases/download/media-assist-2026f-lab/blind-p10-b.mp4" controls playsinline muted preload="auto"></video>
   </div>
 </div>
 ```

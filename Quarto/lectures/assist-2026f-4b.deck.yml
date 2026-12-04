@@ -1,6 +1,11 @@
 profile: lecture
-publish: false
+publish: true
 title: "Inside and Beyond the VLA: Neural Geometry and Agentic Robotics"
+landing_group: "assist-2026f"
+landing_heading: "Physical AI: Intelligence in the Real World (aSSIST AI & Strategic Management MBA, 2026 Fall)"
+landing_slot: "P4b"
+landing_date: "2026-12-05"
+landing_order: 5
 audience:
   assumes: none
   size: "20"

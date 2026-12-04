@@ -1,6 +1,11 @@
 profile: lecture
-publish: false
+publish: true
 title: "From Experience to Action: How Robots Learn"
+landing_group: "assist-2026f"
+landing_heading: "Physical AI: Intelligence in the Real World (aSSIST AI & Strategic Management MBA, 2026 Fall)"
+landing_slot: "P4"
+landing_date: "2026-12-05"
+landing_order: 4
 audience:
   assumes: none
   size: "20"
