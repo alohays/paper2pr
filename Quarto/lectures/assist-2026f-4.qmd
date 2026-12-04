@@ -13,7 +13,7 @@ format:
   revealjs:
     theme: [default, ../clean-academic.scss]
     transition: none
-    css: [dgist-2026f-w09.css, dgist-2026f-w06-fonts.css]
+    css: [dgist-2026f-w09.css, dgist-2026f-w06-fonts.css, assist-motion.css, assist-2026f-4.css]
     include-after-body:
       - text: '<script src="dgist-2026f-w09-media.js"></script>'
 bibliography: ../../Bibliography_base.bib
@@ -106,13 +106,40 @@ Experience → Updated policy
 
 ## Why manipulation, and why now? {#manipulation-focus data-chapter="1" data-seconds="45"}
 
-**Precise actions, sustained over many steps**
-
-Long-horizon tasks require adaptation and recovery.
-
-**Robot foundation models are accelerating progress.**
-
-Generalization and reliability remain open challenges.
+```{=html}
+<div class="a4-manip-grid assist-stagger">
+  <div class="a4-manip-card">
+    <div>
+      <div class="assist-eyebrow">01 · Why manipulation</div>
+      <div class="a4-manip-title">Precise actions, sustained over many steps</div>
+    </div>
+    <div class="a4-manip-body">Long-horizon tasks require adaptation and recovery.</div>
+    <div class="a4-manip-chain">
+      <span class="a4-manip-pill">Reach</span>
+      <span class="a4-manip-arrow">&rarr;</span>
+      <span class="a4-manip-pill">Grasp</span>
+      <span class="a4-manip-arrow">&rarr;</span>
+      <span class="a4-manip-pill">Adapt</span>
+      <span class="a4-manip-arrow">&rarr;</span>
+      <span class="a4-manip-pill is-accent">Recover</span>
+    </div>
+  </div>
+  <div class="a4-manip-card is-gold">
+    <div>
+      <div class="assist-eyebrow">02 · Why now</div>
+      <div class="a4-manip-title">Robot foundation models are accelerating progress.</div>
+    </div>
+    <div class="a4-manip-body">Generalization and reliability remain open challenges.</div>
+    <div class="a4-manip-chain">
+      <span class="a4-manip-pill">Fixed line</span>
+      <span class="a4-manip-arrow">&rarr;</span>
+      <span class="a4-manip-pill">Foundation models</span>
+      <span class="a4-manip-arrow">&rarr;</span>
+      <span class="a4-manip-pill is-accent">Open frontier</span>
+    </div>
+  </div>
+</div>
+```
 
 ::: {.footnote}
 [Earlier long-horizon manipulation (2021)](https://proceedings.mlr.press/v155/pirk21a.html) · [π0.5 (2025)](https://arxiv.org/abs/2504.16054) · [π*0.6 (2025)](https://arxiv.org/abs/2511.14759)
@@ -988,24 +1015,38 @@ Who chooses the next task?
 
 ## Two modes of human thinking {#human-thinking data-chapter="6" data-seconds="36"}
 
-:::: {.columns}
-::: {.column width="48%"}
-**System 1**
-
-Fast, automatic
-
-Recognize your familiar mug.
-:::
-::: {.column width="48%"}
-**System 2**
-
-Deliberate, effortful
-
-Plan around a broken coffee machine.
-:::
-::::
-
-A way to describe thinking, not two separate brain modules.
+```{=html}
+<div class="a4-modes-grid assist-stagger">
+  <div class="a4-mode-card">
+    <div class="a4-mode-head">
+      <span class="a4-mode-badge">Fast · Automatic</span>
+      <svg class="a4-mode-icon" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="22" cy="22" r="20" fill="#E8EDF5"/>
+        <path d="M24 10L14 24H22L20 34L30 20H22L24 10Z" stroke="#012169" stroke-width="2.2" stroke-linejoin="round" fill="#FFFFFF"/>
+      </svg>
+    </div>
+    <div class="a4-mode-title">System 1</div>
+    <div class="a4-mode-traits">Fast, automatic</div>
+    <div class="a4-mode-example">Recognize your familiar mug.</div>
+  </div>
+  <div class="a4-mode-card is-gold">
+    <div class="a4-mode-head">
+      <span class="a4-mode-badge">Deliberate · Effortful</span>
+      <svg class="a4-mode-icon" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="22" cy="22" r="20" fill="#F3E7CC"/>
+        <circle cx="14" cy="22" r="3.5" fill="#9A7B3F"/>
+        <circle cx="30" cy="14" r="3.5" stroke="#9A7B3F" stroke-width="2.2" fill="#FFFFFF"/>
+        <circle cx="30" cy="30" r="3.5" stroke="#9A7B3F" stroke-width="2.2" fill="#FFFFFF"/>
+        <path d="M17.5 20.5L26.5 15.5M17.5 23.5L26.5 28.5" stroke="#9A7B3F" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="a4-mode-title">System 2</div>
+    <div class="a4-mode-traits">Deliberate, effortful</div>
+    <div class="a4-mode-example">Plan around a broken coffee machine.</div>
+  </div>
+</div>
+<div class="a4-modes-note">A way to describe thinking, not two separate brain modules.</div>
+```
 
 ::: {.footnote}
 [Stanovich & West (2000)](https://static.cambridge.org/content/id/urn:cambridge.org:id:article:S0140525X00243434/resource/name/S0140525X00003435a.pdf#page=14) · [Kahneman, *Thinking, Fast and Slow* (2011)](https://us.macmillan.com/books/9780374275631/thinkingfastandslow/)

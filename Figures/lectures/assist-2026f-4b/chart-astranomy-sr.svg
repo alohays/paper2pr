@@ -2,52 +2,60 @@
 <title id="a4b-astranomy-sr-t">NVIDIA Astranomy zero-shot success rates on RoboLab-120</title>
 <desc id="a4b-astranomy-sr-d">Horizontal bar chart comparing Agentic, Orchestrated, Direct Astra policies against Lakeside, Cosmos3-Nano-Policy, and pi0.5.</desc>
 <style>
-  #a4b-astranomy-sr text { font-family: "Source Sans Pro", "Pretendard", sans-serif; }
-  #a4b-astranomy-sr .lbl { font-size: 21px; fill: #1E293B; font-weight: 600; }
-  #a4b-astranomy-sr .val { font-size: 21px; font-weight: 700; }
-  #a4b-astranomy-sr .tick { font-size: 16px; fill: #64748B; }
-  #a4b-astranomy-sr .grid { stroke: #E2E8F0; stroke-width: 1; }
-  #a4b-astranomy-sr .badge { font-size: 16px; fill: #9A7B3F; font-weight: 600; }
+  #a4b-astranomy-sr text { font-family: "Source Sans Pro", "Pretendard", sans-serif; font-variant-numeric: tabular-nums; }
+  #a4b-astranomy-sr .lbl { font-size: 20px; fill: #1E293B; font-weight: 600; }
+  #a4b-astranomy-sr .val { font-size: 20px; font-weight: 700; }
+  #a4b-astranomy-sr .tick { font-size: 15px; fill: #64748B; }
+  #a4b-astranomy-sr .grid { stroke: #E2E8F0; stroke-width: 1; stroke-dasharray: 4 4; }
+  #a4b-astranomy-sr .badge { font-size: 15.5px; fill: #8A6A2E; font-weight: 600; }
 </style>
-<rect width="1120" height="400" fill="#ffffff"/>
+<rect width="1120" height="400" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+<!-- Subtle tracks -->
+<rect x="350" y="44" width="640" height="36" rx="6" fill="#F8FAFC"/>
+<rect x="350" y="93" width="640" height="36" rx="6" fill="#F8FAFC"/>
+<rect x="350" y="142" width="640" height="36" rx="6" fill="#F8FAFC"/>
+<rect x="350" y="191" width="640" height="36" rx="6" fill="#F8FAFC"/>
+<rect x="350" y="240" width="640" height="36" rx="6" fill="#F8FAFC"/>
+<rect x="350" y="289" width="640" height="36" rx="6" fill="#F8FAFC"/>
+
 <!-- x range: 350 to 990 -> 640px = 80% -> 8px per % -->
-<line x1="350" y1="36" x2="350" y2="332" stroke="#94A3B8" stroke-width="1.5"/>
-<line x1="510" y1="36" x2="510" y2="332" class="grid"/>
-<line x1="670" y1="36" x2="670" y2="332" class="grid"/>
-<line x1="830" y1="36" x2="830" y2="332" class="grid"/>
-<line x1="990" y1="36" x2="990" y2="332" class="grid"/>
-<text x="350" y="356" text-anchor="middle" class="tick">0%</text>
-<text x="510" y="356" text-anchor="middle" class="tick">20%</text>
-<text x="670" y="356" text-anchor="middle" class="tick">40%</text>
-<text x="830" y="356" text-anchor="middle" class="tick">60%</text>
-<text x="990" y="356" text-anchor="middle" class="tick">80%</text>
+<line x1="510" y1="34" x2="510" y2="332" class="grid"/>
+<line x1="670" y1="34" x2="670" y2="332" class="grid"/>
+<line x1="830" y1="34" x2="830" y2="332" class="grid"/>
+<line x1="990" y1="34" x2="990" y2="332" class="grid"/>
+<line x1="350" y1="34" x2="350" y2="332" stroke="#94A3B8" stroke-width="1.5"/>
+<text x="350" y="354" text-anchor="middle" class="tick">0%</text>
+<text x="510" y="354" text-anchor="middle" class="tick">20%</text>
+<text x="670" y="354" text-anchor="middle" class="tick">40%</text>
+<text x="830" y="354" text-anchor="middle" class="tick">60%</text>
+<text x="990" y="354" text-anchor="middle" class="tick">80%</text>
 
 <!-- Bars -->
-<text x="336" y="72" text-anchor="end" class="lbl">Agentic (Astra + Codex)</text>
-<rect x="350" y="46" width="598.4" height="36" rx="5" fill="#B9975B"/>
-<text x="960" y="72" class="val" fill="#9A7B3F">74.8%</text>
+<text x="336" y="70" text-anchor="end" class="lbl" fill="#012169">Agentic (Astra + Codex)</text>
+<rect class="bar-h r1" x="350" y="44" width="598.4" height="36" rx="6" fill="#B9975B"/>
+<text class="val val-fade" x="960" y="70" fill="#9A7B3F">74.8%</text>
 
-<text x="336" y="121" text-anchor="end" class="lbl">Orchestrated (Astra + WAM)</text>
-<rect x="350" y="95" width="532.0" height="36" rx="5" fill="#D4B475"/>
-<text x="894" y="121" class="val" fill="#9A7B3F">66.5%</text>
+<text x="336" y="119" text-anchor="end" class="lbl">Orchestrated (Astra + WAM)</text>
+<rect class="bar-h r2" x="350" y="93" width="532.0" height="36" rx="6" fill="#D4B475"/>
+<text class="val val-fade" x="894" y="119" fill="#9A7B3F">66.5%</text>
 
-<text x="336" y="170" text-anchor="end" class="lbl">Direct Policy · EEF (Astra)</text>
-<rect x="350" y="144" width="530.4" height="36" rx="5" fill="#D4B475"/>
-<text x="892" y="170" class="val" fill="#9A7B3F">66.3%</text>
+<text x="336" y="168" text-anchor="end" class="lbl">Direct Policy · EEF (Astra)</text>
+<rect class="bar-h r3" x="350" y="142" width="530.4" height="36" rx="6" fill="#DFC592"/>
+<text class="val val-fade" x="892" y="168" fill="#9A7B3F">66.3%</text>
 
-<text x="336" y="219" text-anchor="end" class="lbl">Lakeside (best prior policy)</text>
-<rect x="350" y="193" width="408.0" height="36" rx="5" fill="#012169"/>
-<text x="770" y="219" class="val" fill="#012169">51.0%</text>
+<text x="336" y="217" text-anchor="end" class="lbl">Lakeside (best prior policy)</text>
+<rect class="bar-h r4" x="350" y="191" width="408.0" height="36" rx="6" fill="#012169"/>
+<text class="val val-fade" x="770" y="217" fill="#012169">51.0%</text>
 
-<text x="336" y="268" text-anchor="end" class="lbl">Cosmos3-Nano-Policy (WAM)</text>
-<rect x="350" y="242" width="294.4" height="36" rx="5" fill="#3B5998"/>
-<text x="656" y="268" class="val" fill="#012169">36.8%</text>
+<text x="336" y="266" text-anchor="end" class="lbl">Cosmos3-Nano-Policy (WAM)</text>
+<rect class="bar-h r5" x="350" y="240" width="294.4" height="36" rx="6" fill="#3B5998"/>
+<text class="val val-fade" x="656" y="266" fill="#012169">36.8%</text>
 
-<text x="336" y="317" text-anchor="end" class="lbl">π0.5 (VLA)</text>
-<rect x="350" y="291" width="224.0" height="36" rx="5" fill="#64748B"/>
-<text x="586" y="317" class="val" fill="#475569">28.0%</text>
+<text x="336" y="315" text-anchor="end" class="lbl">π0.5 (VLA)</text>
+<rect class="bar-h r6" x="350" y="289" width="224.0" height="36" rx="6" fill="#64748B"/>
+<text class="val val-fade" x="586" y="315" fill="#475569">28.0%</text>
 
 <!-- Caveat pill -->
-<rect x="260" y="366" width="600" height="28" rx="14" fill="#FEF3C7"/>
-<text x="560" y="385" text-anchor="middle" class="badge">Simulation · 120 DROID pick-and-place tasks · sim paused during inference</text>
+<rect x="240" y="365" width="640" height="27" rx="13.5" fill="#FBF5E4" stroke="#E5D1A1" stroke-width="1"/>
+<text x="560" y="384" text-anchor="middle" class="badge">Simulation · 120 DROID pick-and-place tasks · sim paused during inference</text>
 </svg>

@@ -9,43 +9,113 @@ title-slide-attributes:
 format:
   revealjs:
     theme: [default, ../clean-academic.scss]
-    css: assist-2026f-lab.css
+    css: [assist-motion.css, assist-2026f-lab.css]
 bibliography: ../../Bibliography_base.bib
 ---
 
 ## Morning recap: from theory to hands-on
 
-- **Deck 4:** Diffusion Policy predicts smooth action chunks
-- **Deck 5 & 4b:** context memory (RoboTTT) and agentic harnesses lift SR
-- **Afternoon goal:** experience *why* memory fails and how policies train
-- **Action now:** open PushT Colab and run Cell 1 before Part A
+```{=html}
+<div class="alab-recap-top assist-stagger">
+  <div class="alab-recap-card">
+    <div class="assist-eyebrow">Deck 4</div>
+    <div class="alab-recap-body">Diffusion Policy predicts smooth action chunks</div>
+  </div>
+  <div class="alab-recap-card">
+    <div class="assist-eyebrow">Deck 5 &amp; 4b</div>
+    <div class="alab-recap-body">Context memory (RoboTTT) and agentic harnesses lift SR</div>
+  </div>
+  <div class="alab-recap-card is-gold">
+    <div class="assist-eyebrow">Afternoon Goal</div>
+    <div class="alab-recap-body">Experience <em>why</em> memory fails and how policies train</div>
+  </div>
+</div>
 
-::: {.chips}
-::: {.chip-light}
-<b>13:30</b>
-RoboMME intro (30m)
-:::
-::: {.chip-light}
-<b>14:00</b>
-Part A: RoboMME (70m)
-:::
-::: {.chip-light}
-<b>15:20</b>
-Part B: PushT Colab (50m)
-:::
-::: {.chip-gold}
-<b>16:10</b>
-Cases &amp; Hackathon (50m)
-:::
-:::
+<div class="alab-sched-bar assist-stagger">
+  <div class="alab-sched-node">
+    <div class="alab-sched-time">13:30</div>
+    <div class="alab-sched-name">RoboMME intro (30m)</div>
+  </div>
+  <div class="alab-sched-node">
+    <div class="alab-sched-time">14:00</div>
+    <div class="alab-sched-name">Part A: RoboMME (70m)</div>
+  </div>
+  <div class="alab-sched-node">
+    <div class="alab-sched-time">15:20</div>
+    <div class="alab-sched-name">Part B: PushT Colab (50m)</div>
+  </div>
+  <div class="alab-sched-node is-gold">
+    <div class="alab-sched-time">16:10</div>
+    <div class="alab-sched-name">Cases &amp; Hackathon (50m)</div>
+  </div>
+</div>
+
+<div class="alab-prep-banner">
+  <span class="alab-prep-tag">Action Now</span>
+  <div class="alab-prep-txt">Open PushT Colab and run Cell 1 before Part A</div>
+</div>
+```
 
 
 ## Why reactive policies break after five seconds
 
-- Most VLAs map only the current frame $o_t$ to action $a_t$
-- A single frame cannot tell cycle 1 from cycle 3 or hidden cubes
-- Result: memoryless $\pi_{0.5}$ scores **17.9%** across 16 tasks
-- Real deployments fail on history, occlusion, and identity
+```{=html}
+<div class="alab-amnesia-svg">
+  <svg id="alab-amnesia-3step" viewBox="0 0 1080 216" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three-panel diagram showing cup covering red cube, cups swapping positions, and 1-frame amnesia five seconds later">
+    <defs>
+      <marker id="lab-ar-g" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L7,4 L0,8 z" fill="#B9975B"/></marker>
+      <marker id="lab-ar-n" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L7,4 L0,8 z" fill="#012169"/></marker>
+    </defs>
+
+    <!-- Panel 1: t=0s Cover -->
+    <rect x="10" y="8" width="320" height="200" rx="12" fill="#F8FAFC" stroke="#DCE4F0" stroke-width="1.6"/>
+    <rect x="26" y="22" width="128" height="24" rx="12" fill="#012169"/>
+    <text x="90" y="39" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">1 · t = 0 s · Cover</text>
+    <!-- Table line -->
+    <line x1="36" y1="168" x2="304" y2="168" stroke="#94A3B8" stroke-width="2"/>
+    <!-- Left cube + cup descending -->
+    <rect x="86" y="136" width="32" height="32" rx="4" fill="#B91C1C"/>
+    <path d="M 68 78 L 136 78 L 126 122 L 78 122 Z" fill="#E8EDF5" stroke="#012169" stroke-width="2.2"/>
+    <line class="flow-dash" x1="102" y1="54" x2="102" y2="74" stroke="#012169" stroke-width="2.2" marker-end="url(#lab-ar-n)"/>
+    <!-- Right empty cup -->
+    <path d="M 206 120 L 274 120 L 264 168 L 216 168 Z" fill="#E8EDF5" stroke="#012169" stroke-width="2.2"/>
+    <text x="170" y="194" text-anchor="middle" font-size="14" font-weight="600" fill="#334155">Cup covers the red cube</text>
+
+    <!-- Arrow 1->2 -->
+    <line x1="336" y1="108" x2="372" y2="108" stroke="#94A3B8" stroke-width="2.4" marker-end="url(#lab-ar-n)"/>
+
+    <!-- Panel 2: t=2s Swap -->
+    <rect x="380" y="8" width="320" height="200" rx="12" fill="#FBF8F1" stroke="#DFC793" stroke-width="1.6"/>
+    <rect x="396" y="22" width="128" height="24" rx="12" fill="#B9975B"/>
+    <text x="460" y="39" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">2 · t = 2 s · Swap</text>
+    <line x1="406" y1="168" x2="674" y2="168" stroke="#94A3B8" stroke-width="2"/>
+    <path d="M 438 120 L 506 120 L 496 168 L 448 168 Z" fill="#E8EDF5" stroke="#012169" stroke-width="2.2"/>
+    <path d="M 576 120 L 644 120 L 634 168 L 586 168 Z" fill="#E8EDF5" stroke="#012169" stroke-width="2.2"/>
+    <!-- Curved swap arrows -->
+    <path class="flow-dash" d="M 476 112 C 504 68, 578 68, 606 112" fill="none" stroke="#B9975B" stroke-width="2.8" marker-end="url(#lab-ar-g)"/>
+    <path class="flow-dash-slow" d="M 606 148 C 574 176, 508 176, 476 148" fill="none" stroke="#012169" stroke-width="2.2" marker-end="url(#lab-ar-n)"/>
+    <text x="540" y="194" text-anchor="middle" font-size="14" font-weight="600" fill="#8A6A2E">Opaque cups swap positions</text>
+
+    <!-- Arrow 2->3 -->
+    <line x1="706" y1="108" x2="742" y2="108" stroke="#94A3B8" stroke-width="2.4" marker-end="url(#lab-ar-n)"/>
+
+    <!-- Panel 3: t=5s Amnesia -->
+    <rect x="750" y="8" width="320" height="200" rx="12" fill="#FFF9F9" stroke="#FECACA" stroke-width="1.8"/>
+    <rect x="766" y="22" width="186" height="24" rx="12" fill="#B91C1C"/>
+    <text x="859" y="39" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">3 · t = 5 s · 1-frame view</text>
+    <line x1="776" y1="168" x2="1044" y2="168" stroke="#94A3B8" stroke-width="2"/>
+    <path d="M 808 120 L 876 120 L 866 168 L 818 168 Z" fill="#E8EDF5" stroke="#012169" stroke-width="2.2"/>
+    <text x="842" y="106" text-anchor="middle" font-size="30" font-weight="800" fill="#B91C1C">?</text>
+    <path d="M 946 120 L 1014 120 L 1004 168 L 956 168 Z" fill="#E8EDF5" stroke="#012169" stroke-width="2.2"/>
+    <text x="980" y="106" text-anchor="middle" font-size="30" font-weight="800" fill="#B91C1C">?</text>
+    <text x="910" y="194" text-anchor="middle" font-size="14" font-weight="700" fill="#B91C1C">Single frame o&#8348; looks identical</text>
+  </svg>
+</div>
+<div class="alab-amnesia-strip assist-stagger">
+  <div class="alab-stat-box">Most VLAs map only current frame <strong>o<sub>t</sub> &rarr; a<sub>t</sub></strong>: cannot tell cycle 1 from cycle 3 or hidden cubes; real deployments fail on history, occlusion, and identity</div>
+  <div class="alab-stat-box is-red"><strong>Result:</strong> memoryless &pi;<sub>0.5</sub> scores <strong style="color:#B91C1C;">17.9%</strong> across 16 RoboMME tasks</div>
+</div>
+```
 
 ::: {.keybox}
 **Core question:** when a robot fails, is it weak motor skill or amnesia?
@@ -54,41 +124,130 @@ Cases &amp; Hackathon (50m)
 
 ## RoboMME: four memory types, sixteen tasks
 
-![](../../Figures/lectures/assist-2026f-lab/chart-robomme-taxonomy.svg){fig-alt="Four RoboMME memory categories and sixteen manipulation tasks" width="96%"}
+{{< inline-svg ../../Figures/lectures/assist-2026f-lab/chart-robomme-taxonomy.svg width="96%" >}}
 
 
 ## Oracle Planner isolates memory from motor skill
 
-- RoboMME supports a `multi_choice` VideoQA action mode
-- You watch a short clip once, pick an action, and click target pixels
-- A guaranteed oracle planner executes all low-level arm motion
-- Human benchmark hits **90.5%**; cloud VLMs score **27.9% to 47.9%**
+```{=html}
+<div class="alab-head-strip">
+  <div class="alab-icon-box">
+    <img class="icon-oracle" src="../../Figures/lectures/assist-2026f-lab/icon-lab-oracle.svg" alt="Oracle Planner icon">
+  </div>
+  <div class="alab-head-meta">
+    <div class="alab-badge-row">
+      <span class="alab-step-pill">Workflow 01 · Oracle Planner</span>
+      <span class="alab-step-pill is-gold">multi_choice VideoQA</span>
+    </div>
+    <div class="alab-head-sub">Watch a short clip once, pick an action, and click target pixels; a guaranteed oracle planner executes all low-level arm motion</div>
+  </div>
+</div>
 
-::: {.chips}
-::: {.chip-light}
-<b>90.5%</b>
-Human (18 subjects)
-:::
-::: {.chip-gold}
-<b>47.9%</b>
-Gemini-2.5-Pro + Oracle
-:::
-::: {.chip-light}
-<b>30.6%</b>
-GPT-4o + Oracle
-:::
-::: {.chip-light}
-<b>27.9%</b>
-Qwen3-VL-32B + Oracle
-:::
-:::
+<div class="alab-oracle-grid">
+  <div class="alab-oracle-panel">
+    <svg id="alab-oracle-sep" viewBox="0 0 490 264" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Separation between VLM or Human memory decision and infallible Oracle low-level arm controller">
+      <defs>
+        <marker id="orc-ar-g" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L7,4 L0,8 z" fill="#B9975B"/></marker>
+      </defs>
+      <text x="245" y="24" text-anchor="middle" font-size="16" font-weight="700" fill="#012169">Decoupling Memory from Motor Control</text>
+
+      <!-- Top box: VLM / Human Brain -->
+      <rect x="24" y="42" width="442" height="78" rx="12" fill="#012169"/>
+      <text x="245" y="68" text-anchor="middle" font-size="12.5" font-weight="700" letter-spacing="1.4" fill="#FFD960">TESTED VARIABLE · EYES &amp; MEMORY</text>
+      <text x="245" y="96" text-anchor="middle" font-size="19" font-weight="700" fill="#FFFFFF">Human / Cloud VLM</text>
+      <text x="245" y="112" text-anchor="middle" font-size="13" fill="#CBD5E1">Remembers clip, picks action, clicks target pixel</text>
+
+      <!-- Flowing connector -->
+      <line class="flow-dash" x1="245" y1="122" x2="245" y2="162" stroke="#B9975B" stroke-width="3" marker-end="url(#orc-ar-g)"/>
+      <rect x="130" y="130" width="230" height="24" rx="12" fill="#FBF5E4" stroke="#E5D1A1"/>
+      <text x="245" y="147" text-anchor="middle" font-size="13" font-weight="700" fill="#8A6A2E">action choice + target (x, y)</text>
+
+      <!-- Bottom box: Guaranteed Oracle Arm -->
+      <rect x="24" y="170" width="442" height="78" rx="12" fill="#FBF8F1" stroke="#B9975B" stroke-width="2"/>
+      <text x="245" y="196" text-anchor="middle" font-size="12.5" font-weight="700" letter-spacing="1.4" fill="#9A7B3F">CONTROLLED CONSTANT · ZERO MOTOR ERROR</text>
+      <text x="245" y="224" text-anchor="middle" font-size="19" font-weight="700" fill="#012169">Guaranteed Oracle Planner Arm</text>
+      <text x="245" y="240" text-anchor="middle" font-size="13" fill="#475569">Executes collision-free grasping &amp; motion reliably</text>
+    </svg>
+  </div>
+
+  <div class="alab-oracle-panel">
+    <svg id="alab-oracle-bars" viewBox="0 0 530 264" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Horizontal score bar chart: Human 90.5% vs Gemini-2.5-Pro 47.9%, GPT-4o 30.6%, Qwen3-VL-32B 27.9%">
+      <text x="16" y="24" font-size="16" font-weight="700" fill="#012169">Multi-Choice VideoQA + Oracle Score</text>
+
+      <!-- Scale: x=204..464 -> 260px = 100% -> 2.6px per % -->
+      <line x1="204" y1="42" x2="204" y2="236" stroke="#94A3B8" stroke-width="1.5"/>
+      <line x1="334" y1="42" x2="334" y2="236" stroke="#E5ECF5" stroke-dasharray="4 4"/>
+      <line x1="464" y1="42" x2="464" y2="236" stroke="#E5ECF5" stroke-dasharray="4 4"/>
+
+      <!-- Human 90.5% -> 235.3px -->
+      <text x="194" y="76" text-anchor="end" font-size="15.5" font-weight="700" fill="#012169">Human (18 subj.)</text>
+      <rect x="204" y="54" width="260" height="30" rx="6" fill="#F1F5F9"/>
+      <rect class="bar-h r1" x="204" y="54" width="235.3" height="30" rx="6" fill="#012169"/>
+      <text class="val-fade" x="472" y="75" font-size="16" font-weight="700" fill="#012169">90.5%</text>
+
+      <!-- Gemini-2.5-Pro 47.9% -> 124.5px -->
+      <text x="194" y="124" text-anchor="end" font-size="15.5" font-weight="700" fill="#8A6A2E">Gemini-2.5-Pro</text>
+      <rect x="204" y="102" width="260" height="30" rx="6" fill="#FBF5E4"/>
+      <rect class="bar-h r2" x="204" y="102" width="124.5" height="30" rx="6" fill="#B9975B"/>
+      <text class="val-fade" x="338" y="123" font-size="16" font-weight="700" fill="#8A6A2E">47.9%</text>
+
+      <!-- GPT-4o 30.6% -> 79.6px -->
+      <text x="194" y="172" text-anchor="end" font-size="15.5" font-weight="600" fill="#334155">GPT-4o</text>
+      <rect x="204" y="150" width="260" height="30" rx="6" fill="#F1F5F9"/>
+      <rect class="bar-h r3" x="204" y="150" width="79.6" height="30" rx="6" fill="#64748B"/>
+      <text class="val-fade" x="292" y="171" font-size="16" font-weight="700" fill="#475569">30.6%</text>
+
+      <!-- Qwen3-VL-32B 27.9% -> 72.5px -->
+      <text x="194" y="220" text-anchor="end" font-size="15.5" font-weight="600" fill="#334155">Qwen3-VL-32B</text>
+      <rect x="204" y="198" width="260" height="30" rx="6" fill="#F1F5F9"/>
+      <rect class="bar-h r4" x="204" y="198" width="72.5" height="30" rx="6" fill="#94A3B8"/>
+      <text class="val-fade" x="285" y="219" font-size="16" font-weight="700" fill="#64748B">27.9%</text>
+
+      <text x="204" y="254" text-anchor="middle" font-size="12.5" fill="#64748B">0%</text>
+      <text x="334" y="254" text-anchor="middle" font-size="12.5" fill="#64748B">50%</text>
+      <text x="464" y="254" text-anchor="middle" font-size="12.5" fill="#64748B">100%</text>
+    </svg>
+  </div>
+</div>
+```
 
 
 ## Part A-1: beat the benchmark yourselves (35 min)
 
-- **Space:** `huggingface.co/spaces/HongzeFu/RoboMME` (1 laptop/team)
-- **4 tasks:** `StopCube`, `VideoUnmask`, `PickHighlight`, `PatternLock`
-- **Rules:** demo plays once; CPU server (10 slots, 90s timeout: F5)
+```{=html}
+<div class="alab-head-strip">
+  <div class="alab-icon-box">
+    <img class="icon-space" src="../../Figures/lectures/assist-2026f-lab/icon-lab-space.svg" alt="Interactive Space benchmark icon">
+  </div>
+  <div class="alab-head-meta">
+    <div class="alab-badge-row">
+      <span class="alab-step-pill">Workflow 02 · Live Space</span>
+      <span class="alab-step-pill is-gold">35 min · 1 laptop / team</span>
+    </div>
+    <div class="alab-head-sub">Open <code>huggingface.co/spaces/HongzeFu/RoboMME</code> and challenge the 90.5% human benchmark</div>
+  </div>
+</div>
+
+<div class="alab-brief-grid assist-stagger">
+  <div class="alab-brief-card">
+    <div class="assist-eyebrow">01 · Space Access</div>
+    <div class="alab-brief-body"><code>HongzeFu/RoboMME</code><br><strong>1 laptop per team</strong> so all 5 teams run smoothly</div>
+  </div>
+  <div class="alab-brief-card is-gold">
+    <div class="assist-eyebrow">02 · 4 Tasks (1 per Axis)</div>
+    <div class="alab-task-pills">
+      <span class="alab-task-pill">StopCube</span>
+      <span class="alab-task-pill is-gold">VideoUnmask</span>
+      <span class="alab-task-pill">PickHighlight</span>
+      <span class="alab-task-pill">PatternLock</span>
+    </div>
+  </div>
+  <div class="alab-brief-card">
+    <div class="assist-eyebrow">03 · Rules</div>
+    <div class="alab-brief-body">Demo plays <strong>once</strong>; CPU server (10 slots, 90s timeout: press <code>F5</code>)</div>
+  </div>
+</div>
+```
 
 ::: {.keybox}
 **Team check:** after each episode, note *what* you had to keep in mind
@@ -97,9 +256,40 @@ Qwen3-VL-32B + Oracle
 
 ## Part A-2: diagnose blind rollout videos (35 min)
 
-- **Materials:** blind video player + 1-page worksheet (12 pairs)
-- **4 tasks:** `SwingXtimes`, `VideoUnmask`, `VideoRepick`, `RouteStick`
-- **Protocol:** mark Pass/Fail and failure mode before answer reveal
+```{=html}
+<div class="alab-head-strip is-gold">
+  <div class="alab-icon-box">
+    <img class="icon-diagnose" src="../../Figures/lectures/assist-2026f-lab/icon-lab-diagnose.svg" alt="Blind rollout video diagnosis icon">
+  </div>
+  <div class="alab-head-meta">
+    <div class="alab-badge-row">
+      <span class="alab-step-pill">Workflow 03 · Blind Diagnosis</span>
+      <span class="alab-step-pill is-gold">35 min · 12 Episode Pairs</span>
+    </div>
+    <div class="alab-head-sub">Compare anonymized System A vs System B rollouts and diagnose failure modes before reveal</div>
+  </div>
+</div>
+
+<div class="alab-brief-grid assist-stagger">
+  <div class="alab-brief-card">
+    <div class="assist-eyebrow">01 · Materials</div>
+    <div class="alab-brief-body">Local blind video player + <strong>1-page worksheet</strong> (12 pairs, 24 clips)</div>
+  </div>
+  <div class="alab-brief-card is-gold">
+    <div class="assist-eyebrow">02 · 4 Tasks</div>
+    <div class="alab-task-pills">
+      <span class="alab-task-pill is-gold">SwingXtimes</span>
+      <span class="alab-task-pill is-gold">VideoUnmask</span>
+      <span class="alab-task-pill is-gold">VideoRepick</span>
+      <span class="alab-task-pill is-gold">RouteStick</span>
+    </div>
+  </div>
+  <div class="alab-brief-card">
+    <div class="assist-eyebrow">03 · Protocol</div>
+    <div class="alab-brief-body">Mark <strong>Pass/Fail</strong> and specific failure mode before answer reveal</div>
+  </div>
+</div>
+```
 
 ::: {.keybox}
 **Watch closely:** clean `512x260` clips; neither system scores 100%
@@ -108,14 +298,44 @@ Qwen3-VL-32B + Oracle
 
 ## Eight months of memory progress on RoboMME
 
-![](../../Figures/lectures/assist-2026f-lab/chart-robomme-frontier.svg){fig-alt="RoboMME leaderboard progression from March to November 2026" width="96%"}
+{{< inline-svg ../../Figures/lectures/assist-2026f-lab/chart-robomme-frontier.svg width="96%" >}}
 
 
 ## Part B: build a Diffusion Policy in Colab (50 min)
 
-- **Setup:** 2D PushT (`lerobot/pusht_keypoints`, 1.98 MB) + 1M U-Net
-- **Runtime:** one-click Run all on Colab T4 (~4.4 min) or CPU (~6.5 min)
-- **3 levers:** `denoising steps`, `action_horizon`, `obs_horizon`
+```{=html}
+<div class="alab-head-strip">
+  <div class="alab-icon-box">
+    <img class="icon-diffusion" src="../../Figures/lectures/assist-2026f-lab/icon-lab-diffusion.svg" alt="Diffusion Policy denoising icon">
+  </div>
+  <div class="alab-head-meta">
+    <div class="alab-badge-row">
+      <span class="alab-step-pill">Workflow 04 · Colab Diffusion</span>
+      <span class="alab-step-pill is-gold">50 min · Pure PyTorch</span>
+    </div>
+    <div class="alab-head-sub">Train a compact 1D U-Net Diffusion Policy on 2D PushT and test three control levers live</div>
+  </div>
+</div>
+
+<div class="alab-brief-grid assist-stagger">
+  <div class="alab-brief-card">
+    <div class="assist-eyebrow">01 · Setup</div>
+    <div class="alab-brief-body">2D PushT (<code>lerobot/pusht_keypoints</code>, 1.98 MB) + <strong>1M U-Net</strong></div>
+  </div>
+  <div class="alab-brief-card">
+    <div class="assist-eyebrow">02 · Runtime</div>
+    <div class="alab-brief-body">One-click <strong>Run all</strong> on Colab T4 (~4.4 min) or CPU (~6.5 min)</div>
+  </div>
+  <div class="alab-brief-card is-gold">
+    <div class="assist-eyebrow">03 · 3 Levers to Tune</div>
+    <div class="alab-task-pills">
+      <span class="alab-task-pill">denoising steps</span>
+      <span class="alab-task-pill">action_horizon</span>
+      <span class="alab-task-pill is-gold">obs_horizon</span>
+    </div>
+  </div>
+</div>
+```
 
 ::: {.keybox}
 **Memory bridge:** drop `obs_horizon` from 2 to 1 and watch 2D control slip
@@ -124,42 +344,133 @@ Qwen3-VL-32B + Oracle
 
 ## Field case 1: turning an MLLM into robot memory
 
-- **PonderPounce** (`arXiv:2608.24115`, WoRV · SNU · Georgia Tech)
-- **Design:** async MLLM (`Ponder`) guides fast actor (`Pounce`)
-- **RoboMME:** **60.83%** base (Sep 2026 #1), **75.54%** at 9x data
-- **Real robot (4 tasks):** **60.98%** vs. `FrameSamp+Modul` **40.67%**
+```{=html}
+<div class="alab-pp-meta"><strong>PonderPounce</strong> · <code>arXiv:2608.24115</code> · WoRV · SNU · Georgia Tech</div>
+<div class="alab-pp-grid">
+  <div class="alab-pp-panel">
+    <svg id="alab-ponderpounce" viewBox="0 0 490 308" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="PonderPounce asynchronous dual-system diagram: slow MLLM Ponder guides fast actor Pounce">
+      <defs>
+        <marker id="pp-ar-g" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L7,4 L0,8 z" fill="#B9975B"/></marker>
+        <marker id="pp-ar-n" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L7,4 L0,8 z" fill="#012169"/></marker>
+      </defs>
+      <text x="245" y="24" text-anchor="middle" font-size="16" font-weight="700" fill="#012169">Async Dual-System Memory Design</text>
 
-::: {.chips}
-::: {.chip-gold}
-<b>60.83%</b>
-Base RoboMME (Sep 2026 #1)
-:::
-::: {.chip-light}
-<b>75.54%</b>
-With 9x training data
-:::
-::: {.chip-light}
-<b>60.98%</b>
-Real-robot avg (vs. 40.7%)
-:::
-::: {.chip-light}
-<b>26.21%</b>
-When history is ablated
-:::
-:::
+      <!-- Ponder (MLLM) -->
+      <rect x="24" y="42" width="442" height="90" rx="12" fill="#FBF8F1" stroke="#B9975B" stroke-width="2"/>
+      <rect x="24" y="42" width="128" height="90" rx="12" fill="#B9975B"/>
+      <rect x="138" y="42" width="14" height="90" fill="#B9975B"/>
+      <text x="88" y="81" text-anchor="middle" font-size="21" font-weight="700" fill="#FFFFFF">Ponder</text>
+      <text x="88" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#FBF8F1">Async MLLM</text>
+      <text x="170" y="74" font-size="16" font-weight="700" fill="#012169">Long-horizon video memory</text>
+      <text x="170" y="100" font-size="13.5" fill="#475569">Tracks episode state asynchronously</text>
+      <text x="170" y="119" font-size="13" fill="#8A6A2E">Never blocks fast motor loop</text>
+
+      <!-- Bidirectional arrows -->
+      <line class="flow-dash" x1="176" y1="134" x2="176" y2="196" stroke="#B9975B" stroke-width="2.8" marker-end="url(#pp-ar-g)"/>
+      <text x="166" y="170" text-anchor="end" font-size="13" font-weight="700" fill="#8A6A2E">memory state</text>
+
+      <line class="flow-dash-slow" x1="314" y1="198" x2="314" y2="136" stroke="#012169" stroke-width="2.4" marker-end="url(#pp-ar-n)"/>
+      <text x="324" y="170" font-size="13" font-weight="700" fill="#012169">camera stream</text>
+
+      <!-- Pounce (Fast Actor) -->
+      <rect x="24" y="202" width="442" height="90" rx="12" fill="#F4F7FC" stroke="#012169" stroke-width="2"/>
+      <rect x="24" y="202" width="128" height="90" rx="12" fill="#012169"/>
+      <rect x="138" y="202" width="14" height="90" fill="#012169"/>
+      <text x="88" y="241" text-anchor="middle" font-size="21" font-weight="700" fill="#FFFFFF">Pounce</text>
+      <text x="88" y="266" text-anchor="middle" font-size="13" font-weight="700" fill="#FFD960">Fast Actor</text>
+      <text x="170" y="234" font-size="16" font-weight="700" fill="#012169">High-rate continuous actions</text>
+      <text x="170" y="260" font-size="13.5" fill="#475569">Conditioned on latest Ponder cognition</text>
+      <text x="170" y="279" font-size="13" fill="#012169">Powers real-robot + Bobcat dual-system</text>
+    </svg>
+  </div>
+
+  <div class="alab-pp-panel">
+    <svg id="alab-pp-bars" viewBox="0 0 540 308" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="PonderPounce 4-metric bar comparison: 75.54% at 9x data, 60.98% real robot vs 40.67% baseline, 60.83% base RoboMME, 26.21% without history">
+      <text x="16" y="24" font-size="16" font-weight="700" fill="#012169">Published Benchmark &amp; Real-Robot Results</text>
+
+      <!-- x: 190..465 -> 275px = 100% -> 2.75px per % -->
+      <line x1="190" y1="42" x2="190" y2="278" stroke="#94A3B8" stroke-width="1.5"/>
+      <line x1="327.5" y1="42" x2="327.5" y2="278" stroke="#E5ECF5" stroke-dasharray="4 4"/>
+      <line x1="465" y1="42" x2="465" y2="278" stroke="#E5ECF5" stroke-dasharray="4 4"/>
+
+      <!-- 1. 9x training data: 75.54% -> 207.7px -->
+      <text x="180" y="74" text-anchor="end" font-size="15" font-weight="700" fill="#012169">RoboMME (9x data)</text>
+      <rect x="190" y="54" width="275" height="28" rx="6" fill="#F1F5F9"/>
+      <rect class="bar-h r1" x="190" y="54" width="207.7" height="28" rx="6" fill="#012169"/>
+      <text class="val-fade" x="406" y="74" font-size="15.5" font-weight="700" fill="#012169">75.54%</text>
+
+      <!-- 2. Real robot avg: 60.98% vs 40.67% -->
+      <text x="180" y="128" text-anchor="end" font-size="15" font-weight="700" fill="#012169">Real robot (4 tasks)</text>
+      <rect x="190" y="108" width="275" height="28" rx="6" fill="#F1F5F9"/>
+      <rect class="bar-h r2" x="190" y="108" width="167.7" height="28" rx="6" fill="#2B509A"/>
+      <text class="val-fade" x="366" y="128" font-size="15.5" font-weight="700" fill="#2B509A">60.98%</text>
+      <text x="192" y="152" font-size="12.5" font-weight="600" fill="#64748B">vs FrameSamp+Modul baseline: 40.67% (+20.3 pp)</text>
+
+      <!-- 3. Base RoboMME (Sep 2026 #1): 60.83% -> 167.3px -->
+      <text x="180" y="192" text-anchor="end" font-size="15" font-weight="700" fill="#8A6A2E">Base (Sep 2026 #1)</text>
+      <rect x="190" y="172" width="275" height="28" rx="6" fill="#FBF5E4"/>
+      <rect class="bar-h r3" x="190" y="172" width="167.3" height="28" rx="6" fill="#B9975B"/>
+      <text class="val-fade" x="366" y="192" font-size="15.5" font-weight="700" fill="#8A6A2E">60.83%</text>
+
+      <!-- 4. History ablated: 26.21% -> 72.1px -->
+      <text x="180" y="246" text-anchor="end" font-size="15" font-weight="600" fill="#B91C1C">History ablated</text>
+      <rect x="190" y="226" width="275" height="28" rx="6" fill="#FEF2F2"/>
+      <rect class="bar-h r4" x="190" y="226" width="72.1" height="28" rx="6" fill="#B91C1C"/>
+      <text class="val-fade" x="270" y="246" font-size="15.5" font-weight="700" fill="#B91C1C">26.21%</text>
+      <text x="192" y="270" font-size="12.5" font-weight="600" fill="#B91C1C">Memory matters more than raw parameter count</text>
+
+      <text x="190" y="298" text-anchor="middle" font-size="12" fill="#64748B">0%</text>
+      <text x="327.5" y="298" text-anchor="middle" font-size="12" fill="#64748B">50%</text>
+      <text x="465" y="298" text-anchor="middle" font-size="12" fill="#64748B">100%</text>
+    </svg>
+  </div>
+</div>
+```
 
 
 ## Field case 2: task success is not unit economics
 
-![](../../Figures/lectures/assist-2026f-lab/chart-costnav-economics.svg){fig-alt="CostNav SLA compliance versus contribution margin per delivery run" width="96%"}
+{{< inline-svg ../../Figures/lectures/assist-2026f-lab/chart-costnav-economics.svg width="96%" >}}
 
 
 ## Hackathon workshop: scope your half-page plan
 
-- **Schedule:** 16:20 to 17:00; submit 1 half-page plan by 17:00
-- **Fill in:** field problem, Physical AI fit, Dec 11 demo, top risk
-- **Rubric:** Idea **50%** · Tech **30%** · Working demo **20%**
-- **Feedback:** written notes by **Mon Dec 7**; demos **Fri Dec 11**
+```{=html}
+<div class="alab-hack-top">
+  <div><strong>Schedule:</strong> 16:20 to 17:00 · Submit 1 half-page plan by <strong>17:00</strong></div>
+  <div><strong>Feedback:</strong> written notes by <strong>Mon Dec 7</strong> · demos <strong>Fri Dec 11</strong></div>
+</div>
+
+<div class="alab-template-card">
+  <div class="alab-template-hdr">
+    <div class="assist-eyebrow" style="margin:0;">Half-Page Plan Template (Fill in 4 Blocks)</div>
+  </div>
+  <div class="alab-quad-grid assist-stagger">
+    <div class="alab-quad">
+      <div class="alab-quad-num">Block 01</div>
+      <div class="alab-quad-title">Field problem</div>
+    </div>
+    <div class="alab-quad">
+      <div class="alab-quad-num">Block 02</div>
+      <div class="alab-quad-title">Physical AI fit</div>
+    </div>
+    <div class="alab-quad">
+      <div class="alab-quad-num">Block 03</div>
+      <div class="alab-quad-title">Dec 11 demo</div>
+    </div>
+    <div class="alab-quad">
+      <div class="alab-quad-num">Block 04</div>
+      <div class="alab-quad-title">Top risk</div>
+    </div>
+  </div>
+</div>
+
+<div class="alab-rubric-mini">
+  <div class="alab-rseg s50">50% Idea</div>
+  <div class="alab-rseg s30">30% Tech</div>
+  <div class="alab-rseg s20">20% Working demo</div>
+</div>
+```
 
 ::: {.keybox}
 **Tip:** an agentic code harness or working simulation slice beats an unbuilt grand vision
@@ -168,24 +479,40 @@ When history is ablated
 
 ## Three habits for your Dec 11 demo
 
-- **Diagnose first:** separate motor control from memory and reasoning gaps
-- **Measure cost:** check latency, compute, and recovery beside success rate
-- **Ship a slice:** prove one repeatable end-to-end loop before scaling up
+```{=html}
+<div class="alab-habit-grid assist-stagger">
+  <div class="alab-habit-card">
+    <div class="assist-eyebrow">Habit 01</div>
+    <div class="alab-habit-title">Diagnose first</div>
+    <div class="alab-habit-body">Separate motor control from memory and reasoning gaps</div>
+  </div>
+  <div class="alab-habit-card">
+    <div class="assist-eyebrow">Habit 02</div>
+    <div class="alab-habit-title">Measure cost</div>
+    <div class="alab-habit-body">Check latency, compute, and recovery beside success rate</div>
+  </div>
+  <div class="alab-habit-card is-gold">
+    <div class="assist-eyebrow">Habit 03</div>
+    <div class="alab-habit-title">Ship a slice</div>
+    <div class="alab-habit-body">Prove one repeatable end-to-end loop before scaling up</div>
+  </div>
+</div>
 
-::: {.chips}
-::: {.chip-light}
-<b>Today 17:00</b>
-Submit half-page plan
-:::
-::: {.chip-gold}
-<b>Mon Dec 7</b>
-Written feedback
-:::
-::: {.chip-light}
-<b>Fri Dec 11 · 18:30</b>
-5 team demos + Q&amp;A
-:::
-:::
+<div class="alab-mile-strip assist-stagger">
+  <div class="alab-mile-node">
+    <div class="alab-mile-date">Today 17:00</div>
+    <div class="alab-mile-desc">Submit half-page plan</div>
+  </div>
+  <div class="alab-mile-node is-gold">
+    <div class="alab-mile-date">Mon Dec 7</div>
+    <div class="alab-mile-desc">Written feedback</div>
+  </div>
+  <div class="alab-mile-node">
+    <div class="alab-mile-date">Fri Dec 11 · 18:30</div>
+    <div class="alab-mile-desc">5 team demos + Q&amp;A</div>
+  </div>
+</div>
+```
 
 
 ## Sources, datasets, and open licenses

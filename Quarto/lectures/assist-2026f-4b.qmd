@@ -9,16 +9,42 @@ title-slide-attributes:
 format:
   revealjs:
     theme: [default, ../clean-academic.scss]
-    css: assist-2026f-4b.css
+    css: [assist-motion.css, assist-2026f-4b.css]
 bibliography: ../../Bibliography_base.bib
 ---
 
 ## Recap: from VLA black boxes to what comes next
 
-- **Deck 4 recap:** VLAs map vision and language to actions
-- **Part 1 (8 min):** what geometric map lives *inside* a VLA?
-- **Part 2 (20 min):** after GPT-6 Astra, can agents run robots?
-- **Bridge:** how agentic tools fit your Dec 11 hackathon
+```{=html}
+<div class="a4b-recap-wrap assist-stagger">
+  <div class="a4b-recap-banner">
+    <span class="a4b-recap-tag">Deck 4 Recap</span>
+    <div class="a4b-recap-line">VLAs map vision and language to actions</div>
+  </div>
+  <div class="a4b-parts-grid">
+    <div class="a4b-part-card">
+      <div class="a4b-part-head">
+        <span class="a4b-part-kicker">Part 1 · Inside the VLA</span>
+        <span class="a4b-part-time">8 min</span>
+      </div>
+      <div class="a4b-part-title">Neural Geometry</div>
+      <div class="a4b-part-body">What geometric map lives <em>inside</em> a VLA?</div>
+    </div>
+    <div class="a4b-part-card is-gold">
+      <div class="a4b-part-head">
+        <span class="a4b-part-kicker">Part 2 · Beyond the VLA</span>
+        <span class="a4b-part-time">20 min</span>
+      </div>
+      <div class="a4b-part-title">After GPT-6 Astra</div>
+      <div class="a4b-part-body">After GPT-6 Astra, can agents run robots?</div>
+    </div>
+  </div>
+  <div class="a4b-recap-banner is-bridge">
+    <span class="a4b-recap-tag">Bridge</span>
+    <div class="a4b-recap-line">How agentic tools fit your Dec 11 hackathon</div>
+  </div>
+</div>
+```
 
 
 ## {.divider}
@@ -63,7 +89,7 @@ Sources: Bereska &amp; Gavves (TMLR 2024), Fig. 1; Jacobs et al. (Goodfire AI, 2
 
 ## Seven control concepts inside MolmoBot
 
-![](../../Figures/papers/VLAGeometry/variables.png){width="84%"}
+![](../../Figures/papers/VLAGeometry/variables.png){width="80%"}
 
 - **Spatial (1-3):** hand, target, and distance (in the VLM)
 - **Task (4-5):** contact and phase (VLM + Action Expert)
@@ -112,9 +138,25 @@ Source: Jacobs et al. (Goodfire AI, Oct 2026), [arXiv:2610.20840](https://arxiv.
 
 ## Takeaway: internal shape explains why VLAs fail
 
-- **Curved internals:** physical limits bend concepts into arcs and L-curves
-- **Real sight, fragile state:** VLAs see contact well, yet lack episode memory
-- **Design lever:** missing action history directly creates pause failures
+```{=html}
+<div class="a4b-diag-grid assist-stagger">
+  <div class="a4b-diag-card">
+    <div class="assist-eyebrow">01 · Curved internals</div>
+    <div class="a4b-diag-title">Physical limits bend space</div>
+    <div class="a4b-diag-body">Physical limits bend concepts into arcs and L-curves</div>
+  </div>
+  <div class="a4b-diag-card">
+    <div class="assist-eyebrow">02 · Real sight, fragile state</div>
+    <div class="a4b-diag-title">Strong pixels, weak memory</div>
+    <div class="a4b-diag-body">VLAs see contact well, yet lack episode memory</div>
+  </div>
+  <div class="a4b-diag-card is-gold">
+    <div class="assist-eyebrow">03 · Design lever</div>
+    <div class="a4b-diag-title">History prevents stalls</div>
+    <div class="a4b-diag-body">Missing action history directly creates pause failures</div>
+  </div>
+</div>
+```
 
 ::: {.keybox}
 If single-frame VLAs are brittle on reasoning and recovery, what happens when a frontier reasoning model takes control?
@@ -179,28 +221,41 @@ Source: NVIDIA SRL, *Astranomy* (Oct 14, 2026), Table 3 &amp; §7, [project repo
 ## What "agentic robotics" actually means
 
 ```{=html}
-<div class="pillar-grid">
+<div class="pillar-grid assist-stagger">
   <div class="pillar-card">
-    <div class="pillar-title">1. Model (5)</div>
+    <div class="pillar-head">
+      <div class="pillar-title">1. Model</div>
+      <span class="pillar-count">5 areas</span>
+    </div>
     <div class="pillar-items">Training · Perception · Planning · Control · Adaptation</div>
   </div>
   <div class="pillar-card">
-    <div class="pillar-title">2. Data (3)</div>
+    <div class="pillar-head">
+      <div class="pillar-title">2. Data</div>
+      <span class="pillar-count">3 areas</span>
+    </div>
     <div class="pillar-items">Collection · Annotation · Refinement</div>
   </div>
   <div class="pillar-card">
-    <div class="pillar-title">3. Environment (3)</div>
+    <div class="pillar-head">
+      <div class="pillar-title">3. Environment</div>
+      <span class="pillar-count">3 areas</span>
+    </div>
     <div class="pillar-items">Reconstruction · Task Generation · Benchmarking</div>
   </div>
   <div class="pillar-card gold">
-    <div class="pillar-title">4. Harness (6)</div>
+    <div class="pillar-head">
+      <div class="pillar-title">4. Harness</div>
+      <span class="pillar-count">6 · Core</span>
+    </div>
     <div class="pillar-items">Orchestration · Memory · Monitoring &amp; Recovery · Skills · Infra · Layered Systems</div>
   </div>
 </div>
+<div class="a4b-pillar-summary assist-stagger">
+  <div class="a4b-summary-pill">Shift from one policy to a <strong>goal-directed agent + harness</strong></div>
+  <div class="a4b-summary-pill is-gold">Calls perception, skills, and code; checks results; retries</div>
+</div>
 ```
-
-- Shift from one policy to a **goal-directed agent + harness**
-- Calls perception, skills, and code; checks results; retries
 
 ::: {.footnote}
 Source: Qin et al. (CUHK MMLab et al., Oct 14, 2026), *Towards Agentic Robots*, [arXiv:2610.20442](https://arxiv.org/abs/2610.20442), Table 1.
@@ -234,16 +289,60 @@ Source: Chen et al. (Nov 6, 2026), [arXiv:2611.09030](https://arxiv.org/abs/2611
 ## PhysicalRSI: evolving the control harness
 
 ```{=html}
-<div class="chips">
-  <div class="chip-gold"><b>36.27 / 31.4%</b>RoboDojo-Sim #1 (Oct 8, 2026)</div>
-  <div class="chip-light"><b>Dual-loop</b>System 2 rewrites System 1 harness</div>
-  <div class="chip-light"><b>Evolution</b>vary &rarr; evaluate &rarr; select &rarr; inherit</div>
+<div class="a4b-rsi-wrap">
+  <div class="a4b-rsi-diagram">
+    <svg id="a4b-physicalrsi-loop" viewBox="0 0 1080 286" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="PhysicalRSI dual evolution loop between System 2 Agent and System 1 Harness">
+      <defs>
+        <marker id="rsi-ar-g" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+          <path d="M0,0 L8,4.5 L0,9 z" fill="#B9975B"/>
+        </marker>
+        <marker id="rsi-ar-n" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+          <path d="M0,0 L8,4.5 L0,9 z" fill="#012169"/>
+        </marker>
+      </defs>
+
+      <!-- Top Gold Evolution Arc -->
+      <path class="flow-dash" d="M 326 88 C 430 16, 650 16, 750 88" fill="none" stroke="#B9975B" stroke-width="3" marker-end="url(#rsi-ar-g)"/>
+      <!-- 4 Evolution Step Pills along top arc -->
+      <rect x="358" y="20" width="76" height="30" rx="15" fill="#FBF5E4" stroke="#B9975B" stroke-width="1.5"/>
+      <text x="396" y="40" text-anchor="middle" font-size="14.5" font-weight="700" fill="#8A6A2E">1. vary</text>
+      <rect x="448" y="10" width="96" height="30" rx="15" fill="#FBF5E4" stroke="#B9975B" stroke-width="1.5"/>
+      <text x="496" y="30" text-anchor="middle" font-size="14.5" font-weight="700" fill="#8A6A2E">2. evaluate</text>
+      <rect x="558" y="10" width="84" height="30" rx="15" fill="#FBF5E4" stroke="#B9975B" stroke-width="1.5"/>
+      <text x="600" y="30" text-anchor="middle" font-size="14.5" font-weight="700" fill="#8A6A2E">3. select</text>
+      <rect x="656" y="20" width="84" height="30" rx="15" fill="#B9975B"/>
+      <text x="698" y="40" text-anchor="middle" font-size="14.5" font-weight="700" fill="#FFFFFF">4. inherit</text>
+
+      <!-- Left Node: System 2 -->
+      <rect x="24" y="88" width="310" height="122" rx="14" fill="#012169"/>
+      <text x="179" y="122" text-anchor="middle" font-size="13.5" font-weight="700" letter-spacing="1.6" fill="#FFD960">SYSTEM 2 · OUTER LOOP</text>
+      <text x="179" y="156" text-anchor="middle" font-size="22" font-weight="700" fill="#FFFFFF">Self-Harness Agent</text>
+      <text x="179" y="186" text-anchor="middle" font-size="14.5" fill="#CBD5E1">Edits routing, code, and memory</text>
+
+      <!-- Center KPI Badge -->
+      <rect x="404" y="102" width="272" height="94" rx="12" fill="#FBF8F1" stroke="#DFC793" stroke-width="1.8"/>
+      <text x="540" y="129" text-anchor="middle" font-size="13" font-weight="700" letter-spacing="1.2" fill="#9A7B3F">ROBODOJO-SIM #1 (OCT 8, 2026)</text>
+      <text x="540" y="167" text-anchor="middle" font-size="30" font-weight="700" fill="#012169">36.27 / 31.4%</text>
+      <text x="540" y="187" text-anchor="middle" font-size="13.5" fill="#475569">Darwinian dual-loop evolution</text>
+
+      <!-- Right Node: System 1 Harness -->
+      <rect x="746" y="88" width="310" height="122" rx="14" fill="#F4F7FC" stroke="#012169" stroke-width="2.2"/>
+      <text x="901" y="122" text-anchor="middle" font-size="13.5" font-weight="700" letter-spacing="1.6" fill="#9A7B3F">SYSTEM 1 · INNER LOOP</text>
+      <text x="901" y="156" text-anchor="middle" font-size="22" font-weight="700" fill="#012169">Control Harness</text>
+      <text x="901" y="186" text-anchor="middle" font-size="14.5" fill="#334155">Skills · Routing · Code · Memory</text>
+
+      <!-- Bottom Return Feedback Arc -->
+      <path class="flow-dash-slow" d="M 754 210 C 650 274, 430 274, 330 210" fill="none" stroke="#012169" stroke-width="2.4" marker-end="url(#rsi-ar-n)"/>
+      <rect x="394" y="242" width="292" height="28" rx="14" fill="#E8EDF5"/>
+      <text x="540" y="261" text-anchor="middle" font-size="14" font-weight="600" fill="#012169">Sim rollouts &amp; failure traces return</text>
+    </svg>
+  </div>
+  <div class="a4b-rsi-notes assist-stagger">
+    <div class="a4b-rsi-note"><strong>Oct 8 snapshot:</strong> #1 on RoboDojo; later passed by VPP2/GR00T 2</div>
+    <div class="a4b-rsi-note is-gold"><strong>Reality check:</strong> evolves harnesses, not yet L5 meta-learning</div>
+  </div>
 </div>
 ```
-
-- **Self-Harness:** System 2 edits routing, code, and memory
-- **Oct 8 snapshot:** #1 on RoboDojo; later passed by VPP2/GR00T 2
-- **Reality check:** evolves harnesses, not yet L5 meta-learning
 
 ::: {.footnote}
 Sources: HKU MMLab &amp; KAI, [PhysicalRSI 1.0](https://mmlab.hk/research/PhysicalRSI) (Oct 2026, Apache-2.0) · Survey check: Zhou et al., [arXiv:2610.18842](https://arxiv.org/abs/2610.18842).
@@ -252,10 +351,38 @@ Sources: HKU MMLab &amp; KAI, [PhysicalRSI 1.0](https://mmlab.hk/research/Physic
 
 ## Where agentic robotics still hits a wall
 
-- **Latency & cost:** 13-19 s/call and up to \$36/ep (Astranomy)
-- **Contact & collision:** tight clearance & cables break (`2611.09030`)
-- **Real safety:** unsafe actions halted real Astra runs (`2609.24170`)
-- **Feedback gap:** agents see symptoms but miss physical causes
+```{=html}
+<div class="a4b-wall-grid assist-stagger">
+  <div class="a4b-wall-card">
+    <div class="a4b-wall-head">
+      <div class="a4b-wall-title">Latency &amp; cost</div>
+      <span class="a4b-wall-badge">13-19s / &#36;36</span>
+    </div>
+    <div class="a4b-wall-desc">13-19 s/call and up to &#36;36/ep (Astranomy)</div>
+  </div>
+  <div class="a4b-wall-card">
+    <div class="a4b-wall-head">
+      <div class="a4b-wall-title">Contact &amp; collision</div>
+      <span class="a4b-wall-badge">55mm gap</span>
+    </div>
+    <div class="a4b-wall-desc">Tight clearance &amp; cables break (<code>2611.09030</code>)</div>
+  </div>
+  <div class="a4b-wall-card">
+    <div class="a4b-wall-head">
+      <div class="a4b-wall-title">Real safety</div>
+      <span class="a4b-wall-badge">Real halt</span>
+    </div>
+    <div class="a4b-wall-desc">Unsafe actions halted real Astra runs (<code>2609.24170</code>)</div>
+  </div>
+  <div class="a4b-wall-card">
+    <div class="a4b-wall-head">
+      <div class="a4b-wall-title">Feedback gap</div>
+      <span class="a4b-wall-badge">Symptom &ne; Cause</span>
+    </div>
+    <div class="a4b-wall-desc">Agents see symptoms but miss physical causes</div>
+  </div>
+</div>
+```
 
 ::: {.footnote}
 Sources: [NVIDIA Astranomy](https://research.nvidia.com/labs/srl/projects/astranomy/) · [arXiv:2609.24170](https://arxiv.org/abs/2609.24170) · [arXiv:2611.09030](https://arxiv.org/abs/2611.09030) · [arXiv:2611.34778](https://arxiv.org/abs/2611.34778).
@@ -264,10 +391,55 @@ Sources: [NVIDIA Astranomy](https://research.nvidia.com/labs/srl/projects/astran
 
 ## What stays: the dual-system architecture
 
-| Layer | Role | Rate | Best engine |
-|:---|:---|:---:|:---|
-| **System 2** | Plan, memory, harness, recovery | 0.1-1 Hz | MLLM / Code agent |
-| **System 1** | Contact-rich continuous physics | 10-50 Hz | VLA / WAM (GR00T 2) |
+```{=html}
+<div class="a4b-dual-wrap">
+  <svg id="a4b-dual-arch" viewBox="0 0 1080 318" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two-layer Dual-System architecture: System 2 at 0.1 to 1 Hz and System 1 at 10 to 50 Hz">
+    <defs>
+      <marker id="dual-ar-g" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+        <path d="M0,0 L8,4.5 L0,9 z" fill="#B9975B"/>
+      </marker>
+      <marker id="dual-ar-n" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+        <path d="M0,0 L8,4.5 L0,9 z" fill="#012169"/>
+      </marker>
+    </defs>
+
+    <!-- Top Layer: System 2 -->
+    <rect x="20" y="10" width="1040" height="106" rx="14" fill="#FBF8F1" stroke="#B9975B" stroke-width="2.2"/>
+    <rect x="20" y="10" width="214" height="106" rx="14" fill="#B9975B"/>
+    <rect x="218" y="10" width="16" height="106" fill="#B9975B"/>
+    <text x="127" y="55" text-anchor="middle" font-size="25" font-weight="700" fill="#FFFFFF">System 2</text>
+    <rect x="66" y="69" width="122" height="28" rx="14" fill="rgba(255,255,255,0.22)"/>
+    <text x="127" y="88" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">0.1-1 Hz</text>
+    <text x="268" y="45" font-size="13.5" font-weight="700" letter-spacing="1.4" fill="#9A7B3F">ROLE</text>
+    <text x="268" y="80" font-size="23" font-weight="700" fill="#012169">Plan, memory, harness, recovery</text>
+    <rect x="774" y="34" width="260" height="58" rx="10" fill="#FFFFFF" stroke="#E3D2AE" stroke-width="1.5"/>
+    <text x="904" y="56" text-anchor="middle" font-size="12.5" font-weight="700" letter-spacing="1.2" fill="#9A7B3F">BEST ENGINE</text>
+    <text x="904" y="80" text-anchor="middle" font-size="18.5" font-weight="700" fill="#012169">MLLM / Code agent</text>
+
+    <!-- Bidirectional Flow Bridge -->
+    <line class="flow-dash" x1="395" y1="118" x2="395" y2="192" stroke="#B9975B" stroke-width="3" marker-end="url(#dual-ar-g)"/>
+    <rect x="196" y="140" width="184" height="32" rx="16" fill="#FBF5E4" stroke="#E5D1A1"/>
+    <text x="288" y="161" text-anchor="middle" font-size="14.5" font-weight="700" fill="#8A6A2E">subgoals &amp; skills</text>
+
+    <line class="flow-dash-slow" x1="685" y1="196" x2="685" y2="122" stroke="#012169" stroke-width="3" marker-end="url(#dual-ar-n)"/>
+    <rect x="700" y="140" width="212" height="32" rx="16" fill="#E8EDF5" stroke="#CBD7E8"/>
+    <text x="806" y="161" text-anchor="middle" font-size="14.5" font-weight="700" fill="#012169">state &amp; failure signals</text>
+
+    <!-- Bottom Layer: System 1 -->
+    <rect x="20" y="200" width="1040" height="106" rx="14" fill="#F4F7FC" stroke="#012169" stroke-width="2.2"/>
+    <rect x="20" y="200" width="214" height="106" rx="14" fill="#012169"/>
+    <rect x="218" y="200" width="16" height="106" fill="#012169"/>
+    <text x="127" y="245" text-anchor="middle" font-size="25" font-weight="700" fill="#FFFFFF">System 1</text>
+    <rect x="66" y="259" width="122" height="28" rx="14" fill="rgba(255,217,96,0.22)"/>
+    <text x="127" y="278" text-anchor="middle" font-size="16" font-weight="700" fill="#FFD960">10-50 Hz</text>
+    <text x="268" y="235" font-size="13.5" font-weight="700" letter-spacing="1.4" fill="#526073">ROLE</text>
+    <text x="268" y="270" font-size="23" font-weight="700" fill="#012169">Contact-rich continuous physics</text>
+    <rect x="774" y="224" width="260" height="58" rx="10" fill="#FFFFFF" stroke="#CBD7E8" stroke-width="1.5"/>
+    <text x="904" y="246" text-anchor="middle" font-size="12.5" font-weight="700" letter-spacing="1.2" fill="#526073">BEST ENGINE</text>
+    <text x="904" y="270" text-anchor="middle" font-size="18.5" font-weight="700" fill="#012169">VLA / WAM (GR00T 2)</text>
+  </svg>
+</div>
+```
 
 ::: {.keybox}
 **System 2** decides *what* and recovers; **System 1** handles *physics* fast.
@@ -280,10 +452,26 @@ Sources: [NVIDIA GR00T 2](https://research.nvidia.com/labs/gear/gr00t-2/) · [ar
 
 ## Bridge to your Dec 11 hackathon
 
-- You do **not** need a humanoid or GPU cluster to build Physical AI
-- Coding agent + perception/sim + policy API **is** a robot harness
-- **13:30 lab:** test memory on **RoboMME** and control on **PushT**
-- **11:00 next:** deep dive into System 1 **World Models & WAMs**
+```{=html}
+<div class="a4b-bridge-banner">You do <strong>not</strong> need a humanoid or GPU cluster to build Physical AI</div>
+<div class="a4b-bridge-grid assist-stagger">
+  <div class="a4b-bridge-card">
+    <div class="assist-eyebrow">01 · Your Harness</div>
+    <div class="a4b-bridge-title">Build with agentic tools</div>
+    <div class="a4b-bridge-body">Coding agent + perception/sim + policy API <strong>is</strong> a robot harness</div>
+  </div>
+  <div class="a4b-bridge-card is-gold">
+    <div class="assist-eyebrow">02 · 13:30 Lab</div>
+    <div class="a4b-bridge-title">Test memory &amp; control</div>
+    <div class="a4b-bridge-body">Test memory on <strong>RoboMME</strong> and control on <strong>PushT</strong></div>
+  </div>
+  <div class="a4b-bridge-card">
+    <div class="assist-eyebrow">03 · 11:00 Next</div>
+    <div class="a4b-bridge-title">Enter System 1</div>
+    <div class="a4b-bridge-body">Deep dive into System 1 <strong>World Models &amp; WAMs</strong></div>
+  </div>
+</div>
+```
 
 ::: {.footnote}
 Break after Q&amp;A · Period 3 (Deck 5: World Models and WAM) starts at 11:00.

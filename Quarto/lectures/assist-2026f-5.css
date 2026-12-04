@@ -1,29 +1,1025 @@
-/* Extracted from tta-2026.qmd for assist-2026f-5 */
-.vf-panel { position: absolute; left: 56px; top: 48px; z-index: 2; max-width: 74%; text-align: left; background: rgba(1,33,105,0.62); border-left: 3px solid #FFD960; padding: 0.28em 0.6em; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
-.vf-head { font-size: 1.02em; font-weight: 650; line-height: 1.22; color: #fff; text-shadow: 0 2px 18px rgba(0,0,0,0.65), 0 0 4px rgba(0,0,0,0.4); letter-spacing: -0.01em; }
+/* ============================================================================
+ * assist-2026f-5.css — Deck 5 World Models & WAMs Editorial Visuals & Motion
+ * Paired with assist-motion.css. Root font size: 40px on 1280x720 canvas.
+ * ============================================================================ */
+
+/* ---------- Preserved Full-Bleed Video & Chip Primitives (Polished) ---------- */
+
+.vf-panel {
+  position: absolute;
+  left: 56px;
+  top: 48px;
+  z-index: 2;
+  max-width: 74%;
+  text-align: left;
+  background: rgba(1, 33, 105, 0.70);
+  border-left: 4px solid #FFD960;
+  border-radius: 0 10px 10px 0;
+  padding: 0.30em 0.68em;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.vf-head {
+  font-size: 1.02em;
+  font-weight: 650;
+  line-height: 1.22;
+  color: #FFFFFF;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.65), 0 0 4px rgba(0, 0, 0, 0.4);
+  letter-spacing: -0.01em;
+}
+
 .vf-head p { margin: 0; text-align: left; }
-.vf-chips { position: absolute; left: 56px; bottom: 68px; z-index: 2; display: flex; gap: 0.5em; text-align: left; }
+
+.vf-chips {
+  position: absolute;
+  left: 56px;
+  bottom: 68px;
+  z-index: 2;
+  display: flex;
+  gap: 0.5em;
+  text-align: left;
+}
+
 .vf-chips p { margin: 0; display: flex; gap: 0.5em; }
-.chip { background: rgba(1,33,105,0.78); border-left: 3px solid #FFD960; color: #fff; padding: 0.32em 0.72em; font-size: 0.42em; font-weight: 300; text-align: left; line-height: 1.3; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
-.chip b { display: block; font-size: 1.75em; font-weight: 700; letter-spacing: -0.02em; }
-.chips { display: flex; gap: 0.55em; justify-content: center; margin-top: 0.55em; }
-.chips p { margin: 0; display: flex; gap: 0.55em; justify-content: center; }
-.chip-light { background: #F2F5FA; border-left: 3px solid #012169; color: #1a1a1a; padding: 0.32em 0.72em; font-size: 0.42em; font-weight: 300; text-align: left; line-height: 1.3; }
-.chip-light b { display: block; font-size: 1.75em; font-weight: 700; color: #012169; letter-spacing: -0.02em; }
-.cosmos3-layout { display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr); gap: 0.8em; align-items: center; width: 100%; min-width: 0; }
+
+.chip {
+  background: rgba(1, 33, 105, 0.80);
+  border-left: 3px solid #FFD960;
+  border-radius: 0 8px 8px 0;
+  color: #FFFFFF;
+  padding: 0.34em 0.74em;
+  font-size: 0.42em;
+  font-weight: 300;
+  text-align: left;
+  line-height: 1.3;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+}
+
+.chip b {
+  display: block;
+  font-size: 1.75em;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.chips {
+  display: flex;
+  gap: 0.52em;
+  justify-content: center;
+  margin-top: 0.36em;
+}
+
+.chips p { margin: 0; display: flex; gap: 0.52em; justify-content: center; }
+
+.chip-light {
+  background: #F4F7FC;
+  border: 1px solid #DCE4F0;
+  border-left: 4px solid #012169;
+  border-radius: 10px;
+  color: #1A1A1A;
+  padding: 0.26em 0.68em;
+  font-size: 0.42em;
+  font-weight: 400;
+  text-align: left;
+  line-height: 1.28;
+  box-shadow: 0 4px 12px rgba(1, 33, 105, 0.055);
+}
+
+.chip-light b {
+  display: block;
+  font-size: 1.72em;
+  font-weight: 700;
+  color: #012169;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.cosmos3-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+  gap: 0.8em;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+}
+
 .cosmos3-copy, .cosmos3-media { min-width: 0; }
 .cosmos3-copy .chips { flex-direction: column; align-items: stretch; gap: 0.28em; margin: 0 0 0.45em; }
 .cosmos3-copy .chip-light { width: 100%; padding: 0.28em 0.62em; }
 .cosmos3-copy > ul { margin: 0.3em 0 0; padding-left: 1.4em; }
 .cosmos3-media figure.video-card { width: 100%; max-width: 440px; margin: 0 auto; }
 .cosmos3-media figure.video-card video.video-inline,
-.cosmos3-media figure.video-card img.video-poster-print { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; background: #000; }
+.cosmos3-media figure.video-card img.video-poster-print {
+  width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; background: #000;
+}
+
 .k { color: #012169; font-weight: 650; }
-mark { background: rgba(242,169,0,0.30); color: inherit; padding: 0 0.12em; font-weight: 600; }
-.diagram { display: flex; justify-content: center; }
-.diagram svg { max-width: 100%; height: auto; }
-.diagram text { font-family: inherit; }
+mark { background: rgba(185, 151, 91, 0.24); color: inherit; padding: 0.04em 0.22em; border-radius: 4px; font-weight: 650; }
+.diagram { display: flex; justify-content: center; width: 100%; }
+.diagram svg { max-width: 100%; height: auto; display: block; }
+.diagram text { font-family: "Source Sans Pro", "Pretendard", sans-serif; }
 .footnote { padding-right: 80px; }
 .footnote p { overflow: hidden; text-overflow: ellipsis; }
+
 .reveal .slides section.video-full.bobcat-full .vf-panel { top: 28px; max-width: 88%; }
-.reveal .slides section.video-full.bobcat-full .video-caption { top: 102px; bottom: auto; left: 56px; right: auto; width: auto; height: auto; border-top: none; border-left: 3px solid #FFD960; background: rgba(1,33,105,0.68); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); padding: 0.24em 0.65em; gap: 1.1em; }
+.reveal .slides section.video-full.bobcat-full .video-caption {
+  top: 102px; bottom: auto; left: 56px; right: auto; width: auto; height: auto;
+  border-top: none; border-left: 3px solid #FFD960;
+  background: rgba(1, 33, 105, 0.68);
+  backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+  padding: 0.24em 0.65em; gap: 1.1em;
+}
+
+/* ---------- S09: Higgsfield Seedance 2.5 Ambient Divider ---------- */
+
+.reveal .slides section.divider.video-full.a5-ambient-divider {
+  background: transparent !important;
+  padding: 52px 56px 56px 56px;
+}
+
+.reveal .backgrounds .slide-background-content > video {
+  margin: 0 !important;
+  max-height: none !important;
+  max-width: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+}
+
+.reveal .slides section.divider.a5-ambient-divider .divider-number {
+  color: #FFD960;
+  text-shadow: 0 6px 28px rgba(1, 17, 56, 0.65);
+}
+
+.reveal .slides section.divider.a5-ambient-divider .divider-title {
+  text-shadow: 0 4px 22px rgba(1, 17, 56, 0.72);
+}
+
+.reveal .slides section.divider.a5-ambient-divider .divider-sub {
+  color: rgba(255, 255, 255, 0.88);
+  text-shadow: 0 2px 14px rgba(1, 17, 56, 0.75);
+}
+
+.reveal .a5-ambient-credit {
+  position: absolute;
+  right: 92px;
+  bottom: 24px;
+  font-size: 0.36em;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  color: rgba(255, 255, 255, 0.58);
+  background: rgba(1, 23, 74, 0.42);
+  border: 1px solid rgba(255, 217, 96, 0.24);
+  border-radius: 999px;
+  padding: 4px 12px;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+/* ---------- Upgraded Editorial Tables (Remaining 7 Data/Reference Tables) ---------- */
+
+.reveal .slides section table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #DCE4F0;
+  box-shadow: 0 6px 20px rgba(1, 33, 105, 0.06);
+  background: #FFFFFF;
+  font-variant-numeric: tabular-nums;
+}
+
+.reveal .slides section table thead th {
+  background: #012169;
+  color: #FFFFFF;
+  font-weight: 700;
+  padding: 0.34em 0.52em;
+  border-bottom: 3px solid #B9975B;
+  letter-spacing: 0.01em;
+}
+
+.reveal .slides section table tbody td {
+  padding: 0.34em 0.52em;
+  border-bottom: 1px solid #E5ECF5;
+  color: #1A1A1A;
+  vertical-align: middle;
+}
+
+.reveal .slides section table tbody tr:nth-child(even) td {
+  background: #F8FAFC;
+}
+
+.reveal .slides section table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.reveal .slides section table tbody td:first-child {
+  font-weight: 600;
+  color: #012169;
+}
+
+/* Compact tables inside two-column splits (S25, S41) */
+.reveal .slides section .column table {
+  font-size: 0.64em;
+}
+
+.reveal .slides section .column table thead th,
+.reveal .slides section .column table tbody td {
+  padding: 0.32em 0.38em;
+}
+
+/* ---------- S02: Recap 3-Period Strip + Key Question ---------- */
+
+.reveal .a5-recap-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  width: 100%;
+  margin-bottom: 22px;
+}
+
+.reveal .a5-recap-card {
+  background: #F8FAFC;
+  border: 1px solid #DCE4F0;
+  border-top: 4px solid #012169;
+  border-radius: 12px;
+  padding: 20px 22px 22px;
+  text-align: left;
+  box-shadow: 0 6px 18px rgba(1, 33, 105, 0.055);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.reveal .a5-recap-card.is-now {
+  background: #FBF8F1;
+  border-color: #DFC793;
+  border-top: 5px solid #B9975B;
+  box-shadow: 0 10px 26px rgba(185, 151, 91, 0.16);
+}
+
+.reveal .a5-recap-title {
+  font-size: 0.74em;
+  font-weight: 700;
+  color: #012169;
+  line-height: 1.2;
+}
+
+.reveal .a5-recap-desc {
+  font-size: 0.62em;
+  color: #2A3544;
+  line-height: 1.36;
+}
+
+.reveal .a5-recap-q {
+  background: linear-gradient(90deg, #012169 0%, #1E3A7A 100%);
+  color: #FFFFFF;
+  border-radius: 12px;
+  padding: 16px 26px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  text-align: left;
+  box-shadow: 0 8px 22px rgba(1, 33, 105, 0.14);
+}
+
+.reveal .a5-recap-q-tag {
+  font-size: 0.44em;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #B9975B;
+  color: #012169;
+  white-space: nowrap;
+}
+
+.reveal .a5-recap-q-text {
+  font-size: 0.68em;
+  font-weight: 600;
+  color: #FFFFFF;
+  line-height: 1.28;
+}
+
+/* ---------- S05: 8-Milestone Timeline Card Polish ---------- */
+
+.reveal .a5-timeline {
+  gap: 16px 14px;
+}
+
+.reveal .a5-timeline .tl-item {
+  background: #F8FAFC;
+  border: 1px solid #DCE4F0;
+  border-radius: 12px;
+  padding: 14px 12px 16px;
+  box-shadow: 0 4px 14px rgba(1, 33, 105, 0.05);
+}
+
+.reveal .a5-timeline .tl-item:last-child {
+  background: #FBF8F1;
+  border-color: #DFC793;
+}
+
+.reveal .a5-timeline .tl-date {
+  width: 100%;
+  margin: 0 0 8px;
+  padding-top: 12px;
+  border-top: 2px solid rgba(185, 151, 91, 0.72);
+  font-size: 0.50em;
+  font-weight: 700;
+  color: #9A7B3F;
+}
+
+.reveal .a5-timeline .tl-name {
+  font-size: 0.72em;
+  font-weight: 700;
+  color: #012169;
+}
+
+/* ---------- S11: Three Families of World Models (3-Col Cards) ---------- */
+
+.reveal .a5-fam-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  width: 100%;
+}
+
+.reveal .a5-fam-card {
+  background: #F8FAFC;
+  border: 1px solid #DCE4F0;
+  border-top: 5px solid #012169;
+  border-radius: 14px;
+  padding: 24px 24px 26px;
+  text-align: left;
+  box-shadow: 0 8px 22px rgba(1, 33, 105, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.reveal .a5-fam-card.is-hero {
+  background: linear-gradient(180deg, #FBF8F1 0%, #F5ECDA 100%);
+  border-color: #DFC793;
+  border-top-color: #B9975B;
+  box-shadow: 0 12px 28px rgba(185, 151, 91, 0.18);
+}
+
+.reveal .a5-fam-title {
+  font-size: 0.80em;
+  font-weight: 700;
+  color: #012169;
+  line-height: 1.2;
+}
+
+.reveal .a5-fam-ex {
+  display: inline-flex;
+  width: fit-content;
+  font-size: 0.48em;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #E8EDF5;
+  color: #012169;
+}
+
+.reveal .a5-fam-card.is-hero .a5-fam-ex {
+  background: #012169;
+  color: #FFD960;
+}
+
+.reveal .a5-fam-desc {
+  font-size: 0.66em;
+  color: #2A3544;
+  line-height: 1.38;
+}
+
+/* ---------- S20: Two Paradigms, One Team (Side-by-Side Cards) ---------- */
+
+.reveal .a5-duo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 26px;
+  width: 100%;
+}
+
+.reveal .a5-duo-card {
+  background: #F8FAFC;
+  border: 1px solid #DCE4F0;
+  border-top: 5px solid #012169;
+  border-radius: 14px;
+  padding: 20px 24px 22px;
+  text-align: left;
+  box-shadow: 0 8px 22px rgba(1, 33, 105, 0.065);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.reveal .a5-duo-card.is-gold {
+  background: #FBF8F1;
+  border-color: #E3D2AE;
+  border-top-color: #B9975B;
+}
+
+.reveal .a5-duo-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(1, 33, 105, 0.12);
+}
+
+.reveal .a5-duo-name {
+  font-size: 0.88em;
+  font-weight: 700;
+  color: #012169;
+}
+
+.reveal .a5-duo-job {
+  font-size: 0.46em;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: #012169;
+  color: #FFFFFF;
+}
+
+.reveal .a5-duo-card.is-gold .a5-duo-job {
+  background: #B9975B;
+  color: #FFFFFF;
+}
+
+.reveal .a5-duo-row {
+  display: grid;
+  grid-template-columns: 148px 1fr;
+  gap: 12px;
+  align-items: baseline;
+  padding: 7px 0;
+  border-bottom: 1px solid rgba(1, 33, 105, 0.07);
+}
+
+.reveal .a5-duo-row:last-child { border-bottom: none; padding-bottom: 0; }
+
+.reveal .a5-duo-lbl {
+  font-size: 0.48em;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #64748B;
+}
+
+.reveal .a5-duo-val {
+  font-size: 0.62em;
+  font-weight: 500;
+  color: #1A1A1A;
+  line-height: 1.3;
+}
+
+/* ---------- S26: VLA vs WAM Contrast Matrix ---------- */
+
+.reveal .a5-cmp-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+.reveal .a5-cmp-head {
+  display: grid;
+  grid-template-columns: 220px 1fr 1fr;
+  gap: 14px;
+  padding: 0 4px;
+}
+
+.reveal .a5-cmp-colhdr {
+  font-size: 0.48em;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 8px 16px;
+  border-radius: 8px;
+  text-align: left;
+}
+
+.reveal .a5-cmp-colhdr.is-dim { color: #64748B; padding-left: 8px; }
+.reveal .a5-cmp-colhdr.is-vla { background: #F1F5F9; color: #475569; border-left: 4px solid #94A3B8; }
+.reveal .a5-cmp-colhdr.is-wam { background: #012169; color: #FFD960; border-left: 4px solid #B9975B; }
+
+.reveal .a5-cmp-row {
+  display: grid;
+  grid-template-columns: 220px 1fr 1fr;
+  gap: 14px;
+  align-items: stretch;
+}
+
+.reveal .a5-cmp-dim {
+  background: #F4F7FC;
+  border: 1px solid #DCE4F0;
+  border-radius: 10px;
+  padding: 13px 16px;
+  font-size: 0.56em;
+  font-weight: 700;
+  color: #012169;
+  display: flex;
+  align-items: center;
+  text-align: left;
+}
+
+.reveal .a5-cmp-cell {
+  background: #FFFFFF;
+  border: 1px solid #DCE4F0;
+  border-radius: 10px;
+  padding: 14px 18px;
+  font-size: 0.58em;
+  color: #1A1A1A;
+  display: block;
+  text-align: left;
+  line-height: 1.32;
+}
+
+.reveal .a5-cmp-cell.is-wam {
+  background: #FBF8F1;
+  border-color: #E3D2AE;
+  border-left: 4px solid #B9975B;
+  font-weight: 600;
+}
+
+.reveal .a5-red { color: #B91C1C; font-weight: 700; }
+.reveal .a5-green { color: #15803D; font-weight: 700; }
+
+/* ---------- S34: The Race for Hours (Horizontal Scale Bars) ---------- */
+
+.reveal .a5-race-board {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  width: 100%;
+}
+
+.reveal .a5-race-row {
+  display: grid;
+  grid-template-columns: 248px 1fr 370px;
+  gap: 16px;
+  align-items: center;
+  background: #F8FAFC;
+  border: 1px solid #DCE4F0;
+  border-radius: 10px;
+  padding: 11px 18px;
+  text-align: left;
+}
+
+.reveal .a5-race-row.is-top {
+  background: #FBF8F1;
+  border-color: #DFC793;
+  box-shadow: 0 6px 18px rgba(185, 151, 91, 0.14);
+}
+
+.reveal .a5-race-who {
+  font-size: 0.60em;
+  font-weight: 700;
+  color: #012169;
+  line-height: 1.2;
+}
+
+.reveal .a5-race-track {
+  position: relative;
+  height: 30px;
+  background: #E8EDF5;
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.reveal .a5-race-bar {
+  height: 100%;
+  border-radius: 8px;
+  background: #012169;
+  transform-origin: left center;
+}
+
+.reveal .a5-race-row.is-top .a5-race-bar {
+  background: linear-gradient(90deg, #012169 0%, #B9975B 100%);
+}
+
+.reveal .a5-race-bar.w-100 { width: 100%; }
+.reveal .a5-race-bar.w-62  { width: 62%; background: #1E3A7A; }
+.reveal .a5-race-bar.w-34  { width: 34%; background: #3B5998; }
+.reveal .a5-race-bar.w-10  { width: 10%; background: #64748B; }
+
+.reveal .a5-race-val {
+  position: absolute;
+  right: 10px;
+  font-size: 0.48em;
+  font-weight: 700;
+  color: #012169;
+  font-variant-numeric: tabular-nums;
+}
+
+.reveal .a5-race-row.is-top .a5-race-val { color: #FFFFFF; }
+
+.reveal .a5-race-what {
+  font-size: 0.50em;
+  color: #334155;
+  line-height: 1.28;
+}
+
+.reveal .a5-race-china {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: #012169;
+  color: #FFFFFF;
+  border-radius: 10px;
+  padding: 12px 22px;
+  margin-top: 2px;
+}
+
+.reveal .a5-race-china-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.reveal .a5-race-china-num {
+  font-size: 0.68em;
+  font-weight: 700;
+  color: #FFD960;
+  white-space: nowrap;
+}
+
+.reveal .a5-race-china-txt {
+  font-size: 0.54em;
+  color: #E2E8F0;
+}
+
+/* ---------- S37: Four One-Shot Announcements in Six Weeks ---------- */
+
+.reveal .a5-sixwk-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  width: 100%;
+}
+
+.reveal .a5-sixwk-card {
+  background: #F8FAFC;
+  border: 1px solid #DCE4F0;
+  border-top: 4px solid #012169;
+  border-radius: 12px;
+  padding: 18px 18px 20px;
+  text-align: left;
+  box-shadow: 0 6px 18px rgba(1, 33, 105, 0.055);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.reveal .a5-sixwk-card.is-gold {
+  background: #FBF8F1;
+  border-color: #DFC793;
+  border-top-color: #B9975B;
+}
+
+.reveal .a5-sixwk-date {
+  display: inline-flex;
+  width: fit-content;
+  font-size: 0.44em;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: #012169;
+  color: #FFFFFF;
+}
+
+.reveal .a5-sixwk-card.is-gold .a5-sixwk-date {
+  background: #B9975B;
+  color: #FFFFFF;
+}
+
+.reveal .a5-sixwk-who {
+  font-size: 0.64em;
+  font-weight: 700;
+  color: #012169;
+  line-height: 1.2;
+  margin-top: 10px;
+}
+
+.reveal .a5-sixwk-metric {
+  font-size: 0.92em;
+  font-weight: 700;
+  color: #9A7B3F;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.reveal .a5-sixwk-claim {
+  font-size: 0.50em;
+  color: #2A3544;
+  line-height: 1.36;
+}
+
+/* ---------- S40: Why Robot Policies Need Memory ---------- */
+
+.reveal .a5-mem-diagram {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto 14px;
+}
+
+.reveal .a5-mem-diagram svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.reveal .a5-mem-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  width: 100%;
+  margin-bottom: 14px;
+}
+
+.reveal .a5-mem-card {
+  background: #F8FAFC;
+  border: 1px solid #DCE4F0;
+  border-left: 4px solid #012169;
+  border-radius: 10px;
+  padding: 12px 18px;
+  font-size: 0.56em;
+  color: #1A1A1A;
+  text-align: left;
+  line-height: 1.32;
+}
+
+.reveal .a5-mem-card.is-warn {
+  border-left-color: #B91C1C;
+  background: #FFF9F9;
+}
+
+/* ---------- S42: DAgger Distillation Comparison Bars ---------- */
+
+.reveal .a5-dagger-diagram {
+  width: 100%;
+  max-width: 1060px;
+  margin: 0 auto 14px;
+}
+
+.reveal .a5-dagger-diagram svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ---------- S50: Five Architectures Scoreboard ---------- */
+
+.reveal .a5-score-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+.reveal .a5-score-hdr,
+.reveal .a5-score-row {
+  display: grid;
+  grid-template-columns: 196px 190px 1fr 1.15fr;
+  gap: 14px;
+  align-items: center;
+  text-align: left;
+}
+
+.reveal .a5-score-hdr {
+  padding: 0 16px;
+  font-size: 0.42em;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #64748B;
+}
+
+.reveal .a5-score-row {
+  background: #F8FAFC;
+  border: 1px solid #DCE4F0;
+  border-radius: 10px;
+  padding: 11px 16px;
+  font-size: 0.54em;
+  color: #1A1A1A;
+  line-height: 1.25;
+}
+
+.reveal .a5-score-row.is-wam {
+  background: #FBF8F1;
+  border-color: #DFC793;
+  border-left: 5px solid #B9975B;
+}
+
+.reveal .a5-score-row.is-hybrid {
+  background: #012169;
+  border-color: #012169;
+  color: #FFFFFF;
+  box-shadow: 0 8px 20px rgba(1, 33, 105, 0.16);
+}
+
+.reveal .a5-arch-badge {
+  display: inline-flex;
+  width: fit-content;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #E8EDF5;
+  color: #012169;
+  font-weight: 700;
+  font-size: 0.92em;
+}
+
+.reveal .a5-score-row.is-wam .a5-arch-badge {
+  background: #B9975B;
+  color: #FFFFFF;
+}
+
+.reveal .a5-score-row.is-hybrid .a5-arch-badge {
+  background: #FFD960;
+  color: #012169;
+}
+
+/* ---------- S51: If You Remember One Slide (3-Col Executive Matrix) ---------- */
+
+.reveal .a5-one-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  width: 100%;
+}
+
+.reveal .a5-one-card {
+  background: #F8FAFC;
+  border: 1px solid #DCE4F0;
+  border-top: 5px solid #012169;
+  border-radius: 14px;
+  padding: 20px 22px 22px;
+  text-align: left;
+  box-shadow: 0 8px 22px rgba(1, 33, 105, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.reveal .a5-one-card.is-hero {
+  background: linear-gradient(180deg, #FBF8F1 0%, #F5ECDA 100%);
+  border-color: #DFC793;
+  border-top-color: #B9975B;
+  box-shadow: 0 12px 28px rgba(185, 151, 91, 0.18);
+}
+
+.reveal .a5-one-name {
+  font-size: 0.86em;
+  font-weight: 700;
+  color: #012169;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(1, 33, 105, 0.12);
+}
+
+.reveal .a5-one-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.reveal .a5-one-k {
+  font-size: 0.42em;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #9A7B3F;
+}
+
+.reveal .a5-one-v {
+  font-size: 0.62em;
+  font-weight: 500;
+  color: #1A1A1A;
+  line-height: 1.32;
+}
+
+/* ---------- S54: Questions & Afternoon Lab Preview ---------- */
+
+.reveal .a5-qa-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 24px;
+  width: 100%;
+}
+
+.reveal .a5-qa-card {
+  background: #F8FAFC;
+  border: 1px solid #DCE4F0;
+  border-top: 4px solid #012169;
+  border-radius: 12px;
+  padding: 20px 24px;
+  text-align: left;
+  box-shadow: 0 6px 18px rgba(1, 33, 105, 0.055);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.reveal .a5-qa-card.is-gold {
+  background: #FBF8F1;
+  border-color: #E3D2AE;
+  border-top-color: #B9975B;
+}
+
+.reveal .a5-qa-title {
+  font-size: 0.74em;
+  font-weight: 700;
+  color: #012169;
+}
+
+.reveal .a5-qa-body {
+  font-size: 0.62em;
+  color: #2A3544;
+  line-height: 1.35;
+}
+
+/* ---------- Motion Triggers (.present) ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal .slides section.present svg .flow-dash {
+    stroke-dasharray: 7 5;
+    animation: assistDashFlow 1.2s linear infinite;
+  }
+
+  .reveal .slides section.present svg .flow-dash-slow {
+    stroke-dasharray: 8 6;
+    animation: assistDashFlow 1.75s linear infinite;
+  }
+
+  .reveal .slides section.present svg .draw-curve {
+    --assist-dash-len: 760;
+    stroke-dasharray: 760;
+    animation: assistDrawLine 0.85s var(--assist-ease) 0.12s both;
+  }
+
+  .reveal .slides section.present svg .zone-fade {
+    animation: assistFadeIn 0.65s var(--assist-ease) 0.35s both;
+  }
+
+  .reveal .slides section.present svg .dot-pop {
+    animation: assistFadeIn 0.45s var(--assist-ease) 0.52s both;
+  }
+
+  .reveal .slides section.present svg .bar-h {
+    transform-box: fill-box;
+    transform-origin: left center;
+    animation: assistGrowX 0.58s var(--assist-ease) both;
+  }
+  .reveal .slides section.present svg .bar-h.r1 { animation-delay: 0.08s; }
+  .reveal .slides section.present svg .bar-h.r2 { animation-delay: 0.18s; }
+  .reveal .slides section.present svg .bar-h.r3 { animation-delay: 0.28s; }
+  .reveal .slides section.present svg .bar-h.r4 { animation-delay: 0.38s; }
+
+  .reveal .slides section.present .a5-race-bar {
+    animation: assistGrowX 0.62s var(--assist-ease) 0.16s both;
+  }
+
+  .reveal .slides section.present .a5-recap-q,
+  .reveal .slides section.present .a5-race-china {
+    animation: assistFadeUp 0.44s var(--assist-ease) 0.32s both;
+  }
+}
+
+@media print, (prefers-reduced-motion: reduce) {
+  .reveal .slides section svg .flow-dash,
+  .reveal .slides section svg .flow-dash-slow,
+  .reveal .slides section svg .draw-curve,
+  .reveal .slides section svg .zone-fade,
+  .reveal .slides section svg .dot-pop,
+  .reveal .slides section svg .bar-h,
+  .reveal .slides section .a5-race-bar,
+  .reveal .slides section .a5-recap-q,
+  .reveal .slides section .a5-race-china {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+}

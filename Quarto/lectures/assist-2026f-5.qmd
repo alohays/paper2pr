@@ -9,16 +9,35 @@ title-slide-attributes:
 format:
   revealjs:
     theme: [default, ../clean-academic.scss]
-    css: assist-2026f-5.css
+    css: [assist-motion.css, assist-2026f-5.css]
 bibliography: ../../Bibliography_base.bib
 ---
 
 ## Recap: from VLA internals and agents to world models
 
-- **Period 1:** BC, RL, ACT, and Diffusion Policy from demos
-- **Period 2:** VLA internals and post-Astra agentic robotics
-- **Period 3 (Now):** World Models and World-Action Models (WAM)
-- **Key question:** can world prediction beat teleop-only scaling?
+```{=html}
+<div class="a5-recap-grid assist-stagger">
+  <div class="a5-recap-card">
+    <div class="assist-eyebrow">Period 1 · Done</div>
+    <div class="a5-recap-title">From Demos to Actions</div>
+    <div class="a5-recap-desc">BC, RL, ACT, and Diffusion Policy from demos</div>
+  </div>
+  <div class="a5-recap-card">
+    <div class="assist-eyebrow">Period 2 · Done</div>
+    <div class="a5-recap-title">Inside &amp; Beyond VLA</div>
+    <div class="a5-recap-desc">VLA internals and post-Astra agentic robotics</div>
+  </div>
+  <div class="a5-recap-card is-now">
+    <div class="assist-eyebrow">Period 3 · Now</div>
+    <div class="a5-recap-title">World Models &amp; WAM</div>
+    <div class="a5-recap-desc">World Models and World-Action Models (WAM)</div>
+  </div>
+</div>
+<div class="a5-recap-q">
+  <span class="a5-recap-q-tag">Key Question</span>
+  <div class="a5-recap-q-text">Can world prediction beat teleop-only scaling?</div>
+</div>
+```
 
 
 ## {.divider}
@@ -38,27 +57,52 @@ The VLA recipe, and where it strains
 
 ```{=html}
 <div class="diagram">
-<svg width="790" height="230" viewBox="0 0 790 230" xmlns="http://www.w3.org/2000/svg">
+<svg id="a5-vla-pipe" width="960" height="270" viewBox="0 0 960 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="VLA architecture diagram: camera pixels and language instruction enter one network outputting motor commands, trained by imitation on human teleop demonstrations">
   <defs>
     <marker id="arN" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L8,4.5 L0,9 z" fill="#012169"/></marker>
-    <marker id="arG" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L8,4.5 L0,9 z" fill="#9A7B3F"/></marker>
+    <marker id="arG" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L8,4.5 L0,9 z" fill="#B9975B"/></marker>
+    <linearGradient id="vlaHero" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#012169"/>
+      <stop offset="100%" stop-color="#1E3A7A"/>
+    </linearGradient>
   </defs>
-  <rect x="10" y="28" width="182" height="46" rx="6" fill="#F2F5FA" stroke="#012169" stroke-width="1.4"/>
-  <text x="101" y="56" text-anchor="middle" font-size="17" fill="#1a1a1a">camera pixels</text>
-  <rect x="10" y="92" width="182" height="46" rx="6" fill="#F2F5FA" stroke="#012169" stroke-width="1.4"/>
-  <text x="101" y="120" text-anchor="middle" font-size="17" fill="#1a1a1a">language instruction</text>
-  <line x1="196" y1="51" x2="272" y2="76" stroke="#012169" stroke-width="1.6" marker-end="url(#arN)"/>
-  <line x1="196" y1="115" x2="272" y2="91" stroke="#012169" stroke-width="1.6" marker-end="url(#arN)"/>
-  <rect x="280" y="45" width="228" height="76" rx="8" fill="#012169"/>
-  <text x="394" y="78" text-anchor="middle" font-size="19" font-weight="600" fill="#ffffff">one network</text>
-  <text x="394" y="103" text-anchor="middle" font-size="15" fill="#FFD960">the VLA</text>
-  <line x1="514" y1="83" x2="590" y2="83" stroke="#012169" stroke-width="1.6" marker-end="url(#arN)"/>
-  <rect x="598" y="60" width="182" height="46" rx="6" fill="#F2F5FA" stroke="#012169" stroke-width="1.4"/>
-  <text x="689" y="88" text-anchor="middle" font-size="17" fill="#1a1a1a">motor commands</text>
-  <rect x="280" y="176" width="228" height="42" rx="6" fill="none" stroke="#9A7B3F" stroke-width="1.4" stroke-dasharray="5 4"/>
-  <text x="394" y="202" text-anchor="middle" font-size="15" fill="#9A7B3F">human teleop demonstrations</text>
-  <line x1="394" y1="174" x2="394" y2="129" stroke="#9A7B3F" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#arG)"/>
-  <text x="404" y="156" font-size="13.5" fill="#9A7B3F">imitation</text>
+  <!-- Input cards -->
+  <rect x="18" y="22" width="236" height="58" rx="10" fill="#F4F7FC" stroke="#012169" stroke-width="1.8"/>
+  <rect x="18" y="22" width="6" height="58" rx="3" fill="#012169"/>
+  <text x="140" y="47" text-anchor="middle" font-size="12" font-weight="700" letter-spacing="1.2" fill="#526073">VISION INPUT</text>
+  <text x="140" y="68" text-anchor="middle" font-size="19" font-weight="600" fill="#012169">camera pixels</text>
+
+  <rect x="18" y="96" width="236" height="58" rx="10" fill="#F4F7FC" stroke="#012169" stroke-width="1.8"/>
+  <rect x="18" y="96" width="6" height="58" rx="3" fill="#2B4C8C"/>
+  <text x="140" y="121" text-anchor="middle" font-size="12" font-weight="700" letter-spacing="1.2" fill="#526073">TEXT INPUT</text>
+  <text x="140" y="142" text-anchor="middle" font-size="19" font-weight="600" fill="#012169">language instruction</text>
+
+  <!-- Flowing input connectors -->
+  <path class="flow-dash" d="M 258 51 C 296 51, 304 78, 344 82" fill="none" stroke="#012169" stroke-width="2.4" marker-end="url(#arN)"/>
+  <path class="flow-dash" d="M 258 125 C 296 125, 304 98, 344 94" fill="none" stroke="#012169" stroke-width="2.4" marker-end="url(#arN)"/>
+
+  <!-- Central VLA Hero -->
+  <rect x="352" y="34" width="256" height="108" rx="14" fill="url(#vlaHero)"/>
+  <rect x="352" y="34" width="256" height="108" rx="14" fill="none" stroke="#B9975B" stroke-width="2"/>
+  <text x="480" y="66" text-anchor="middle" font-size="12.5" font-weight="700" letter-spacing="1.5" fill="#FFD960">VISION-LANGUAGE-ACTION</text>
+  <text x="480" y="99" text-anchor="middle" font-size="24" font-weight="700" fill="#FFFFFF">one network</text>
+  <text x="480" y="125" text-anchor="middle" font-size="16" font-weight="600" fill="#E2E8F0">the VLA</text>
+
+  <!-- Flowing output connector -->
+  <line class="flow-dash" x1="612" y1="88" x2="696" y2="88" stroke="#012169" stroke-width="2.6" marker-end="url(#arN)"/>
+
+  <!-- Output card -->
+  <rect x="706" y="54" width="236" height="68" rx="10" fill="#FBF8F1" stroke="#B9975B" stroke-width="2"/>
+  <rect x="706" y="54" width="6" height="68" rx="3" fill="#B9975B"/>
+  <text x="828" y="81" text-anchor="middle" font-size="12" font-weight="700" letter-spacing="1.2" fill="#9A7B3F">ACTION OUTPUT</text>
+  <text x="828" y="105" text-anchor="middle" font-size="19.5" font-weight="700" fill="#012169">motor commands</text>
+
+  <!-- Supervision node -->
+  <rect x="342" y="206" width="276" height="50" rx="10" fill="#FBF8F1" stroke="#B9975B" stroke-width="1.8" stroke-dasharray="6 4"/>
+  <text x="480" y="237" text-anchor="middle" font-size="17" font-weight="700" fill="#8A6A2E">human teleop demonstrations</text>
+  <line class="flow-dash-slow" x1="480" y1="204" x2="480" y2="148" stroke="#B9975B" stroke-width="2.4" marker-end="url(#arG)"/>
+  <rect x="494" y="162" width="102" height="24" rx="12" fill="#FBF5E4" stroke="#E5D1A1"/>
+  <text x="545" y="179" text-anchor="middle" font-size="13.5" font-weight="700" fill="#8A6A2E">imitation</text>
 </svg>
 </div>
 ```
@@ -70,7 +114,7 @@ The VLA recipe, and where it strains
 ## Three years of the same recipe, scaled
 
 ```{=html}
-<div class="timeline">
+<div class="timeline a5-timeline assist-stagger">
   <div class="tl-item"><div class="tl-date">Apr 2023</div><div class="tl-name">ALOHA</div></div>
   <div class="tl-item"><div class="tl-date">Jul 2023</div><div class="tl-name">RT-2</div></div>
   <div class="tl-item"><div class="tl-date">Jun 2024</div><div class="tl-name">OpenVLA</div></div>
@@ -128,7 +172,7 @@ Teleoperation rigs and handheld grippers feed every VLA. The strain: an hour of 
 {{< video-caption pi07-shirt-folding >}}
 
 
-## {.divider}
+## {.divider .video-full .a5-ambient-divider video="@world-models-ambient"}
 
 ::: {.divider-number}
 02
@@ -140,30 +184,59 @@ World Models
 Learning the environment itself
 :::
 
+```{=html}
+<div class="a5-ambient-credit">Conceptual illustration · Higgsfield Seedance 2.5</div>
+```
+
 
 ## A world model learns what happens next
 
 ```{=html}
 <div class="diagram">
-<svg width="790" height="230" viewBox="0 0 790 230" xmlns="http://www.w3.org/2000/svg">
+<svg id="a5-wm-loop" width="960" height="275" viewBox="0 0 960 275" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="World model dynamics diagram with imagination rollout feedback loop">
   <defs>
     <marker id="arN2" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L8,4.5 L0,9 z" fill="#012169"/></marker>
-    <marker id="arG2" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L8,4.5 L0,9 z" fill="#9A7B3F"/></marker>
+    <marker id="arG2" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L8,4.5 L0,9 z" fill="#B9975B"/></marker>
+    <linearGradient id="wmHero" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#012169"/>
+      <stop offset="100%" stop-color="#1E3A7A"/>
+    </linearGradient>
   </defs>
-  <rect x="10" y="28" width="182" height="46" rx="6" fill="#F2F5FA" stroke="#012169" stroke-width="1.4"/>
-  <text x="101" y="56" text-anchor="middle" font-size="17" fill="#1a1a1a">current state</text>
-  <rect x="10" y="92" width="182" height="46" rx="6" fill="#F2F5FA" stroke="#012169" stroke-width="1.4"/>
-  <text x="101" y="120" text-anchor="middle" font-size="17" fill="#1a1a1a">an action</text>
-  <line x1="196" y1="51" x2="272" y2="76" stroke="#012169" stroke-width="1.6" marker-end="url(#arN2)"/>
-  <line x1="196" y1="115" x2="272" y2="91" stroke="#012169" stroke-width="1.6" marker-end="url(#arN2)"/>
-  <rect x="280" y="45" width="228" height="76" rx="8" fill="#012169"/>
-  <text x="394" y="78" text-anchor="middle" font-size="19" font-weight="600" fill="#ffffff">world model</text>
-  <text x="394" y="103" text-anchor="middle" font-size="15" fill="#FFD960">learned dynamics</text>
-  <line x1="514" y1="83" x2="590" y2="83" stroke="#012169" stroke-width="1.6" marker-end="url(#arN2)"/>
-  <rect x="598" y="60" width="182" height="46" rx="6" fill="#F2F5FA" stroke="#012169" stroke-width="1.4"/>
-  <text x="689" y="88" text-anchor="middle" font-size="17" fill="#1a1a1a">what happens next</text>
-  <path d="M 689 110 C 689 190, 200 200, 108 144" fill="none" stroke="#9A7B3F" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#arG2)"/>
-  <text x="400" y="205" text-anchor="middle" font-size="13.5" fill="#9A7B3F">imagine rollouts, then pick an action before moving</text>
+  <!-- Left inputs -->
+  <rect x="18" y="22" width="236" height="58" rx="10" fill="#F4F7FC" stroke="#012169" stroke-width="1.8"/>
+  <rect x="18" y="22" width="6" height="58" rx="3" fill="#012169"/>
+  <text x="140" y="47" text-anchor="middle" font-size="12" font-weight="700" letter-spacing="1.2" fill="#526073">OBSERVATION</text>
+  <text x="140" y="68" text-anchor="middle" font-size="19" font-weight="600" fill="#012169">current state</text>
+
+  <rect x="18" y="96" width="236" height="58" rx="10" fill="#FBF8F1" stroke="#B9975B" stroke-width="1.8"/>
+  <rect x="18" y="96" width="6" height="58" rx="3" fill="#B9975B"/>
+  <text x="140" y="121" text-anchor="middle" font-size="12" font-weight="700" letter-spacing="1.2" fill="#9A7B3F">CANDIDATE INPUT</text>
+  <text x="140" y="142" text-anchor="middle" font-size="19" font-weight="600" fill="#012169">an action</text>
+
+  <!-- Input connectors -->
+  <path class="flow-dash" d="M 258 51 C 296 51, 304 78, 344 82" fill="none" stroke="#012169" stroke-width="2.4" marker-end="url(#arN2)"/>
+  <path class="flow-dash" d="M 258 125 C 296 125, 304 98, 344 94" fill="none" stroke="#012169" stroke-width="2.4" marker-end="url(#arN2)"/>
+
+  <!-- Central World Model -->
+  <rect x="352" y="34" width="256" height="108" rx="14" fill="url(#wmHero)"/>
+  <rect x="352" y="34" width="256" height="108" rx="14" fill="none" stroke="#B9975B" stroke-width="2"/>
+  <text x="480" y="66" text-anchor="middle" font-size="12.5" font-weight="700" letter-spacing="1.5" fill="#FFD960">FORWARD PREDICTOR</text>
+  <text x="480" y="99" text-anchor="middle" font-size="24" font-weight="700" fill="#FFFFFF">world model</text>
+  <text x="480" y="125" text-anchor="middle" font-size="16" font-weight="600" fill="#E2E8F0">learned dynamics</text>
+
+  <!-- Output connector -->
+  <line class="flow-dash" x1="612" y1="88" x2="696" y2="88" stroke="#012169" stroke-width="2.6" marker-end="url(#arN2)"/>
+
+  <!-- Output card -->
+  <rect x="706" y="54" width="236" height="68" rx="10" fill="#F4F7FC" stroke="#012169" stroke-width="2"/>
+  <rect x="706" y="54" width="6" height="68" rx="3" fill="#012169"/>
+  <text x="828" y="81" text-anchor="middle" font-size="12" font-weight="700" letter-spacing="1.2" fill="#526073">PREDICTED FUTURE</text>
+  <text x="828" y="105" text-anchor="middle" font-size="19.5" font-weight="700" fill="#012169">what happens next</text>
+
+  <!-- Gold imagination rollout loop -->
+  <path class="flow-dash-slow" d="M 824 126 C 824 236, 200 244, 140 160" fill="none" stroke="#B9975B" stroke-width="2.8" marker-end="url(#arG2)"/>
+  <rect x="236" y="218" width="488" height="34" rx="17" fill="#FBF5E4" stroke="#DFC793" stroke-width="1.5"/>
+  <text x="480" y="240" text-anchor="middle" font-size="15.5" font-weight="700" fill="#8A6A2E">imagine rollouts, then pick an action before moving</text>
 </svg>
 </div>
 ```
@@ -174,13 +247,28 @@ Learning the environment itself
 
 ## Three families of world models
 
-| Family | Exemplars | What it gives you |
-|:-------|:---------:|:------------------|
-| Latent dynamics | Dreamer | imagination for planning and RL |
-| Video generation | Genie, Cosmos | promptable, general visual worlds |
-| [Neural simulators]{.k} | DreamDojo, GE-Sim | [action-conditioned rollouts]{.k} for robots |
-
-: {tbl-colwidths="[26,26,48]"}
+```{=html}
+<div class="a5-fam-grid assist-stagger">
+  <div class="a5-fam-card">
+    <div class="assist-eyebrow">Family 01</div>
+    <div class="a5-fam-title">Latent dynamics</div>
+    <span class="a5-fam-ex">Dreamer</span>
+    <div class="a5-fam-desc">Imagination for planning and RL</div>
+  </div>
+  <div class="a5-fam-card">
+    <div class="assist-eyebrow">Family 02</div>
+    <div class="a5-fam-title">Video generation</div>
+    <span class="a5-fam-ex">Genie · Cosmos</span>
+    <div class="a5-fam-desc">Promptable, general visual worlds</div>
+  </div>
+  <div class="a5-fam-card is-hero">
+    <div class="assist-eyebrow">Family 03 · Robotics Focus</div>
+    <div class="a5-fam-title">Neural simulators</div>
+    <span class="a5-fam-ex">DreamDojo · GE-Sim</span>
+    <div class="a5-fam-desc"><span class="k">Action-conditioned rollouts</span> for robots</div>
+  </div>
+</div>
+```
 
 
 ## {.video-full video="@genie-3-environmental-consistency"}
@@ -321,14 +409,30 @@ Source: DreamDojo (Gao et al., NVIDIA, 2026), arXiv:2602.06949.
 
 ## Two paradigms, one team
 
-|  | DreamZero | DreamDojo |
-|:--|:---------:|:---------:|
-| Direction | joint: video + action | forward: action to video |
-| The product | a zero-shot policy | a neural simulator |
-| Training data | 500 h of robot data | [44,000 h of human video]{.mark} |
-| Its job | [acts]{.k} | [imagines]{.k} |
-
-: {tbl-colwidths="[20,40,40]"}
+```{=html}
+<div class="a5-duo-grid assist-stagger">
+  <div class="a5-duo-card">
+    <div class="a5-duo-head">
+      <div class="a5-duo-name">DreamZero</div>
+      <span class="a5-duo-job">Acts</span>
+    </div>
+    <div class="a5-duo-row"><div class="a5-duo-lbl">Direction</div><div class="a5-duo-val">Joint: video + action</div></div>
+    <div class="a5-duo-row"><div class="a5-duo-lbl">The product</div><div class="a5-duo-val">A zero-shot policy</div></div>
+    <div class="a5-duo-row"><div class="a5-duo-lbl">Training data</div><div class="a5-duo-val">500 h of robot data</div></div>
+    <div class="a5-duo-row"><div class="a5-duo-lbl">Its job</div><div class="a5-duo-val"><span class="k">Acts</span> directly via joint prediction</div></div>
+  </div>
+  <div class="a5-duo-card is-gold">
+    <div class="a5-duo-head">
+      <div class="a5-duo-name">DreamDojo</div>
+      <span class="a5-duo-job">Imagines</span>
+    </div>
+    <div class="a5-duo-row"><div class="a5-duo-lbl">Direction</div><div class="a5-duo-val">Forward: action to video</div></div>
+    <div class="a5-duo-row"><div class="a5-duo-lbl">The product</div><div class="a5-duo-val">A neural simulator</div></div>
+    <div class="a5-duo-row"><div class="a5-duo-lbl">Training data</div><div class="a5-duo-val"><mark>44,000 h of human video</mark></div></div>
+    <div class="a5-duo-row"><div class="a5-duo-lbl">Its job</div><div class="a5-duo-val"><span class="k">Imagines</span> futures &amp; evaluates policies</div></div>
+  </div>
+</div>
+```
 
 ::: {.footnote}
 Both were released by NVIDIA in February 2026: two halves of one loop.
@@ -353,27 +457,52 @@ One model that imagines and acts
 
 ```{=html}
 <div class="diagram">
-<svg width="790" height="230" viewBox="0 0 790 230" xmlns="http://www.w3.org/2000/svg">
+<svg id="a5-joint-wam" width="960" height="270" viewBox="0 0 960 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Joint-prediction WAM diagram denoising noise into future frames and future actions simultaneously">
   <defs>
     <marker id="arN3" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L8,4.5 L0,9 z" fill="#012169"/></marker>
-    <marker id="arG3" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L8,4.5 L0,9 z" fill="#9A7B3F"/></marker>
+    <marker id="arG3" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L8,4.5 L0,9 z" fill="#B9975B"/></marker>
+    <linearGradient id="wamHero" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#012169"/>
+      <stop offset="100%" stop-color="#1E3A7A"/>
+    </linearGradient>
   </defs>
-  <rect x="10" y="60" width="182" height="46" rx="6" fill="#F2F5FA" stroke="#012169" stroke-width="1.4"/>
-  <text x="101" y="88" text-anchor="middle" font-size="17" fill="#1a1a1a">noise</text>
-  <line x1="196" y1="83" x2="272" y2="83" stroke="#012169" stroke-width="1.6" marker-end="url(#arN3)"/>
-  <rect x="280" y="45" width="228" height="76" rx="8" fill="#012169"/>
-  <text x="394" y="78" text-anchor="middle" font-size="19" font-weight="600" fill="#ffffff">one joint model</text>
-  <text x="394" y="103" text-anchor="middle" font-size="15" fill="#FFD960">DreamZero-style WAM</text>
-  <line x1="514" y1="70" x2="590" y2="52" stroke="#012169" stroke-width="1.6" marker-end="url(#arN3)"/>
-  <line x1="514" y1="96" x2="590" y2="114" stroke="#012169" stroke-width="1.6" marker-end="url(#arN3)"/>
-  <rect x="598" y="28" width="182" height="46" rx="6" fill="#F2F5FA" stroke="#012169" stroke-width="1.4"/>
-  <text x="689" y="56" text-anchor="middle" font-size="17" fill="#1a1a1a">future frames</text>
-  <rect x="598" y="92" width="182" height="46" rx="6" fill="#F2F5FA" stroke="#012169" stroke-width="1.4"/>
-  <text x="689" y="120" text-anchor="middle" font-size="17" fill="#1a1a1a">future actions</text>
-  <rect x="280" y="176" width="228" height="42" rx="6" fill="none" stroke="#9A7B3F" stroke-width="1.4" stroke-dasharray="5 4"/>
-  <text x="394" y="202" text-anchor="middle" font-size="15" fill="#9A7B3F">human egocentric video</text>
-  <line x1="394" y1="174" x2="394" y2="129" stroke="#9A7B3F" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#arG3)"/>
-  <text x="404" y="156" font-size="13.5" fill="#9A7B3F">video prediction = world-dynamics supervision</text>
+  <!-- Left Noise Card with subtle dot motif -->
+  <rect x="24" y="52" width="224" height="72" rx="12" fill="#F4F7FC" stroke="#012169" stroke-width="1.8"/>
+  <circle cx="54" cy="74" r="3" fill="#94A3B8"/><circle cx="68" cy="84" r="2.5" fill="#012169"/><circle cx="58" cy="98" r="2.5" fill="#B9975B"/><circle cx="74" cy="104" r="3" fill="#64748B"/><circle cx="48" cy="88" r="2" fill="#012169"/>
+  <text x="150" y="81" text-anchor="middle" font-size="12" font-weight="700" letter-spacing="1.2" fill="#526073">DIFFUSION INPUT</text>
+  <text x="150" y="106" text-anchor="middle" font-size="21" font-weight="700" fill="#012169">noise</text>
+
+  <!-- Input flow -->
+  <line class="flow-dash" x1="252" y1="88" x2="342" y2="88" stroke="#012169" stroke-width="2.6" marker-end="url(#arN3)"/>
+
+  <!-- Central Joint Model -->
+  <rect x="352" y="34" width="256" height="108" rx="14" fill="url(#wamHero)"/>
+  <rect x="352" y="34" width="256" height="108" rx="14" fill="none" stroke="#B9975B" stroke-width="2"/>
+  <text x="480" y="66" text-anchor="middle" font-size="12.5" font-weight="700" letter-spacing="1.5" fill="#FFD960">JOINT DENOISING</text>
+  <text x="480" y="99" text-anchor="middle" font-size="23" font-weight="700" fill="#FFFFFF">one joint model</text>
+  <text x="480" y="125" text-anchor="middle" font-size="15.5" font-weight="600" fill="#E2E8F0">DreamZero-style WAM</text>
+
+  <!-- Dual output flows -->
+  <path class="flow-dash" d="M 612 72 C 652 72, 660 51, 698 51" fill="none" stroke="#012169" stroke-width="2.5" marker-end="url(#arN3)"/>
+  <path class="flow-dash" d="M 612 104 C 652 104, 660 125, 698 125" fill="none" stroke="#B9975B" stroke-width="2.5" marker-end="url(#arG3)"/>
+
+  <!-- Output cards -->
+  <rect x="708" y="22" width="234" height="58" rx="10" fill="#F4F7FC" stroke="#012169" stroke-width="1.8"/>
+  <rect x="708" y="22" width="6" height="58" rx="3" fill="#012169"/>
+  <text x="828" y="47" text-anchor="middle" font-size="12" font-weight="700" letter-spacing="1.2" fill="#526073">WORLD ROLLOUT</text>
+  <text x="828" y="68" text-anchor="middle" font-size="19" font-weight="700" fill="#012169">future frames</text>
+
+  <rect x="708" y="96" width="234" height="58" rx="10" fill="#FBF8F1" stroke="#B9975B" stroke-width="2"/>
+  <rect x="708" y="96" width="6" height="58" rx="3" fill="#B9975B"/>
+  <text x="828" y="121" text-anchor="middle" font-size="12" font-weight="700" letter-spacing="1.2" fill="#9A7B3F">CONTROL OUTPUT</text>
+  <text x="828" y="142" text-anchor="middle" font-size="19" font-weight="700" fill="#012169">future actions</text>
+
+  <!-- Bottom supervision -->
+  <rect x="342" y="206" width="276" height="50" rx="10" fill="#FBF8F1" stroke="#B9975B" stroke-width="1.8" stroke-dasharray="6 4"/>
+  <text x="480" y="237" text-anchor="middle" font-size="17" font-weight="700" fill="#8A6A2E">human egocentric video</text>
+  <line class="flow-dash-slow" x1="480" y1="204" x2="480" y2="148" stroke="#B9975B" stroke-width="2.4" marker-end="url(#arG3)"/>
+  <rect x="494" y="162" width="336" height="25" rx="12.5" fill="#FBF5E4" stroke="#E5D1A1"/>
+  <text x="662" y="179" text-anchor="middle" font-size="13.5" font-weight="700" fill="#8A6A2E">video prediction = world-dynamics supervision</text>
 </svg>
 </div>
 ```
@@ -438,11 +567,30 @@ Source: DreamZero (Ye et al., NVIDIA, 2026), arXiv:2602.15922.
 
 ## Why VLAs struggle where WAMs generalize
 
-| Dimension | VLA (VLM backbone) | WAM (Video backbone) |
-|:---|:---|:---|
-| **Pretraining prior** | Static images (weak physics) | Video (dense physical dynamics) |
-| **Scaling 5B to 14B** | Near [0%]{.hi-red} on novel tasks | Better video $\rightarrow$ [better actions]{.hi-green} |
-| **Data regime** | Repetitive teleop overfits | Diverse tasks drive generalization |
+```{=html}
+<div class="a5-cmp-grid assist-stagger">
+  <div class="a5-cmp-head">
+    <div class="a5-cmp-colhdr is-dim">Dimension</div>
+    <div class="a5-cmp-colhdr is-vla">VLA (VLM backbone)</div>
+    <div class="a5-cmp-colhdr is-wam">WAM (Video backbone)</div>
+  </div>
+  <div class="a5-cmp-row">
+    <div class="a5-cmp-dim">Pretraining prior</div>
+    <div class="a5-cmp-cell">Static images (weak physics)</div>
+    <div class="a5-cmp-cell is-wam">Video (dense physical dynamics)</div>
+  </div>
+  <div class="a5-cmp-row">
+    <div class="a5-cmp-dim">Scaling 5B to 14B</div>
+    <div class="a5-cmp-cell">Near <span class="a5-red">0%</span> on novel tasks</div>
+    <div class="a5-cmp-cell is-wam">Better video &rarr; <span class="a5-green">better actions</span></div>
+  </div>
+  <div class="a5-cmp-row">
+    <div class="a5-cmp-dim">Data regime</div>
+    <div class="a5-cmp-cell">Repetitive teleop overfits</div>
+    <div class="a5-cmp-cell is-wam">Diverse tasks drive generalization</div>
+  </div>
+</div>
+```
 
 ::: {.keybox}
 VLMs encode **semantics**; video models encode **physics**. Robotics needs both.
@@ -465,31 +613,59 @@ Source: DreamZero analysis (Ye et al., NVIDIA, 2026), arXiv:2602.15922.
 
 ```{=html}
 <div class="diagram">
-<svg width="820" height="240" viewBox="0 0 820 240" xmlns="http://www.w3.org/2000/svg">
+<svg id="a5-two-to-one" width="980" height="282" viewBox="0 0 980 282" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Architecture evolution from 2024 two-stage video model plus action decoder to 2026 one joint transformer">
   <defs>
     <marker id="arN4" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L8,4.5 L0,9 z" fill="#012169"/></marker>
+    <marker id="arG4" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L8,4.5 L0,9 z" fill="#B9975B"/></marker>
+    <linearGradient id="oneTrans" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#012169"/>
+      <stop offset="100%" stop-color="#1E3A7A"/>
+    </linearGradient>
   </defs>
-  <text x="185" y="26" text-anchor="middle" font-size="16" font-weight="600" fill="#9A7B3F">2024: two stages, trained apart</text>
-  <rect x="60" y="48" width="250" height="52" rx="6" fill="#F2F5FA" stroke="#012169" stroke-width="1.4"/>
-  <text x="185" y="80" text-anchor="middle" font-size="17" fill="#1a1a1a">video model</text>
-  <line x1="185" y1="102" x2="185" y2="132" stroke="#012169" stroke-width="1.6" marker-end="url(#arN4)"/>
-  <rect x="60" y="138" width="250" height="52" rx="6" fill="#F2F5FA" stroke="#012169" stroke-width="1.4" stroke-dasharray="6 4"/>
-  <text x="185" y="170" text-anchor="middle" font-size="17" fill="#1a1a1a">separate action decoder</text>
-  <text x="185" y="220" text-anchor="middle" font-size="14" fill="#777777">two models, two training runs</text>
-  <line x1="385" y1="120" x2="445" y2="120" stroke="#012169" stroke-width="2" marker-end="url(#arN4)"/>
-  <text x="635" y="26" text-anchor="middle" font-size="16" font-weight="600" fill="#012169">2026: one joint model</text>
-  <rect x="510" y="48" width="250" height="76" rx="8" fill="#012169"/>
-  <text x="635" y="82" text-anchor="middle" font-size="18" font-weight="600" fill="#ffffff">one transformer</text>
-  <text x="635" y="107" text-anchor="middle" font-size="15" fill="#FFD960">frames + actions, denoised jointly</text>
-  <line x1="580" y1="126" x2="580" y2="156" stroke="#012169" stroke-width="1.6" marker-end="url(#arN4)"/>
-  <line x1="690" y1="126" x2="690" y2="156" stroke="#012169" stroke-width="1.6" marker-end="url(#arN4)"/>
-  <text x="580" y="180" text-anchor="middle" font-size="15" fill="#1a1a1a">video</text>
-  <text x="690" y="180" text-anchor="middle" font-size="15" fill="#1a1a1a">actions</text>
-  <text x="635" y="220" text-anchor="middle" font-size="14" fill="#777777">at inference, run the action pathway alone</text>
+
+  <!-- Left Panel: 2024 Two Stages -->
+  <rect x="20" y="10" width="380" height="262" rx="14" fill="#F8FAFC" stroke="#DCE4F0" stroke-width="1.6"/>
+  <rect x="20" y="10" width="380" height="5" rx="2.5" fill="#94A3B8"/>
+  <text x="210" y="42" text-anchor="middle" font-size="16" font-weight="700" fill="#8A6A2E">2024 · two stages, trained apart</text>
+
+  <rect x="74" y="60" width="272" height="54" rx="10" fill="#FFFFFF" stroke="#012169" stroke-width="1.8"/>
+  <text x="210" y="93" text-anchor="middle" font-size="19" font-weight="600" fill="#012169">video model</text>
+
+  <line class="flow-dash-slow" x1="210" y1="116" x2="210" y2="152" stroke="#64748B" stroke-width="2.2" marker-end="url(#arN4)"/>
+
+  <rect x="74" y="160" width="272" height="54" rx="10" fill="#FFFFFF" stroke="#012169" stroke-width="1.8" stroke-dasharray="6 4"/>
+  <text x="210" y="193" text-anchor="middle" font-size="18.5" font-weight="600" fill="#334155">separate action decoder</text>
+
+  <text x="210" y="248" text-anchor="middle" font-size="14.5" font-weight="600" fill="#64748B">two models, two training runs</text>
+
+  <!-- Center Evolution Arrow -->
+  <line class="flow-dash" x1="416" y1="142" x2="544" y2="142" stroke="#B9975B" stroke-width="3.2" marker-end="url(#arG4)"/>
+  <rect x="434" y="106" width="100" height="26" rx="13" fill="#FBF5E4" stroke="#E5D1A1"/>
+  <text x="484" y="124" text-anchor="middle" font-size="13.5" font-weight="700" fill="#8A6A2E">unified</text>
+
+  <!-- Right Panel: 2026 One Joint Model -->
+  <rect x="564" y="10" width="396" height="262" rx="14" fill="#FBF8F1" stroke="#DFC793" stroke-width="1.8"/>
+  <rect x="564" y="10" width="396" height="5" rx="2.5" fill="#B9975B"/>
+  <text x="762" y="42" text-anchor="middle" font-size="16" font-weight="700" fill="#012169">2026 · one joint model</text>
+
+  <rect x="604" y="58" width="316" height="86" rx="12" fill="url(#oneTrans)"/>
+  <rect x="604" y="58" width="316" height="86" rx="12" fill="none" stroke="#B9975B" stroke-width="1.8"/>
+  <text x="762" y="95" text-anchor="middle" font-size="21" font-weight="700" fill="#FFFFFF">one transformer</text>
+  <text x="762" y="122" text-anchor="middle" font-size="15.5" font-weight="600" fill="#FFD960">frames + actions, denoised jointly</text>
+
+  <line class="flow-dash-slow" x1="686" y1="146" x2="686" y2="180" stroke="#64748B" stroke-width="2.2" marker-end="url(#arN4)"/>
+  <line class="flow-dash" x1="838" y1="146" x2="838" y2="180" stroke="#B9975B" stroke-width="2.6" marker-end="url(#arG4)"/>
+
+  <rect x="614" y="188" width="144" height="40" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <text x="686" y="213" text-anchor="middle" font-size="16" font-weight="600" fill="#64748B">video (opt.)</text>
+
+  <rect x="772" y="188" width="144" height="40" rx="8" fill="#012169"/>
+  <text x="844" y="213" text-anchor="middle" font-size="16.5" font-weight="700" fill="#FFD960">actions</text>
+
+  <text x="762" y="254" text-anchor="middle" font-size="14" font-weight="600" fill="#8A6A2E">at inference, run the action pathway alone</text>
 </svg>
 </div>
 ```
-
 
 - Imagination becomes optional at inference: run the [action pathway]{.k} alone
 
@@ -543,31 +719,63 @@ Named customer: Din Tai Fung. The fleet collects about 1 TB per day.
 
 ```{=html}
 <div class="diagram">
-<svg width="900" height="312" viewBox="0 0 780 270" xmlns="http://www.w3.org/2000/svg">
-  <rect x="300" y="30" width="200" height="190" fill="rgba(185,151,91,0.10)"/>
-  <text x="400" y="24" text-anchor="middle" font-size="15" fill="#9A7B3F">cross-embodiment transfer emerges</text>
-  <line x1="80" y1="220" x2="740" y2="220" stroke="#999999" stroke-width="1.2"/>
-  <line x1="80" y1="220" x2="80" y2="26" stroke="#999999" stroke-width="1.2"/>
-  <line x1="80" y1="160" x2="740" y2="160" stroke="#e5e5e5" stroke-width="1"/>
-  <line x1="80" y1="100" x2="740" y2="100" stroke="#e5e5e5" stroke-width="1"/>
-  <line x1="80" y1="40" x2="740" y2="40" stroke="#e5e5e5" stroke-width="1"/>
-  <text x="70" y="224" text-anchor="end" font-size="15" fill="#777777">0</text>
-  <text x="70" y="164" text-anchor="end" font-size="15" fill="#777777">20</text>
-  <text x="70" y="104" text-anchor="end" font-size="15" fill="#777777">40</text>
-  <text x="70" y="44" text-anchor="end" font-size="15" fill="#777777">60</text>
-  <text x="36" y="130" text-anchor="middle" font-size="15" fill="#555555" transform="rotate(-90 36 130)">14-task mean normalized score, %</text>
-  <polyline points="140,160 340,136 540,85 720,61" fill="none" stroke="#012169" stroke-width="2.4"/>
-  <circle cx="140" cy="160" r="5" fill="#012169"/><circle cx="340" cy="136" r="5" fill="#012169"/>
-  <circle cx="540" cy="85" r="5" fill="#012169"/><circle cx="720" cy="61" r="5" fill="#012169"/>
-  <text x="140" y="146" text-anchor="middle" font-size="16" font-weight="600" fill="#012169">20%</text>
-  <text x="340" y="122" text-anchor="middle" font-size="16" font-weight="600" fill="#012169">28%</text>
-  <text x="540" y="71" text-anchor="middle" font-size="16" font-weight="600" fill="#012169">45%</text>
-  <text x="720" y="47" text-anchor="middle" font-size="16" font-weight="600" fill="#012169">53%</text>
-  <text x="140" y="242" text-anchor="middle" font-size="15" fill="#555555">1k h</text>
-  <text x="340" y="242" text-anchor="middle" font-size="15" fill="#555555">10k h</text>
-  <text x="540" y="242" text-anchor="middle" font-size="15" fill="#555555">100k h</text>
-  <text x="720" y="242" text-anchor="middle" font-size="15" fill="#555555">1M h</text>
-  <text x="410" y="266" text-anchor="middle" font-size="15" fill="#555555">human video hours, log scale, nested subsets</text>
+<svg id="a5-dyna2-scaling" width="960" height="330" viewBox="0 0 840 288" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dyna-2 scaling law curve from 1k to 1M hours of human video rising monotonically from 20% to 53%">
+  <defs>
+    <linearGradient id="dynaGoldZone" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#B9975B" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#B9975B" stop-opacity="0.04"/>
+    </linearGradient>
+    <linearGradient id="dynaArea" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#012169" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#012169" stop-opacity="0.01"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="836" height="284" rx="12" fill="#FFFFFF" stroke="#DCE4F0" stroke-width="1.4"/>
+
+  <!-- Gold cross-embodiment emergence band (10k h to 100k h) -->
+  <rect class="zone-fade" x="355" y="42" width="215" height="186" rx="6" fill="url(#dynaGoldZone)"/>
+  <rect class="zone-fade" x="332" y="14" width="260" height="24" rx="12" fill="#FBF5E4" stroke="#E5D1A1"/>
+  <text class="zone-fade" x="462" y="31" text-anchor="middle" font-size="13.5" font-weight="700" fill="#8A6A2E">cross-embodiment transfer emerges</text>
+
+  <!-- Gridlines -->
+  <line x1="94" y1="168" x2="790" y2="168" stroke="#E5ECF5" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="94" y1="108" x2="790" y2="108" stroke="#E5ECF5" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="94" y1="48" x2="790" y2="48" stroke="#E5ECF5" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="94" y1="228" x2="790" y2="228" stroke="#94A3B8" stroke-width="1.5"/>
+  <line x1="94" y1="228" x2="94" y2="38" stroke="#94A3B8" stroke-width="1.5"/>
+
+  <!-- Y axis ticks & label -->
+  <text x="82" y="233" text-anchor="end" font-size="14" fill="#64748B">0%</text>
+  <text x="82" y="173" text-anchor="end" font-size="14" fill="#64748B">20%</text>
+  <text x="82" y="113" text-anchor="end" font-size="14" fill="#64748B">40%</text>
+  <text x="82" y="53" text-anchor="end" font-size="14" fill="#64748B">60%</text>
+  <text x="34" y="136" text-anchor="middle" font-size="14" font-weight="600" fill="#475569" transform="rotate(-90 34 136)">14-task mean normalized score (%)</text>
+
+  <!-- Area fill under curve -->
+  <polygon class="zone-fade" points="160,228 160,168 355,144 570,93 755,69 755,228" fill="url(#dynaArea)"/>
+
+  <!-- Scaling Curve (draws left-to-right on .present) -->
+  <polyline class="draw-curve" points="160,168 355,144 570,93 755,69" fill="none" stroke="#012169" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Milestone Nodes & Values -->
+  <circle class="dot-pop" cx="160" cy="168" r="6.5" fill="#012169" stroke="#FFFFFF" stroke-width="2.2"/>
+  <text class="dot-pop" x="160" y="152" text-anchor="middle" font-size="16" font-weight="700" fill="#012169">20%</text>
+
+  <circle class="dot-pop" cx="355" cy="144" r="6.5" fill="#012169" stroke="#FFFFFF" stroke-width="2.2"/>
+  <text class="dot-pop" x="355" y="128" text-anchor="middle" font-size="16" font-weight="700" fill="#012169">28%</text>
+
+  <circle class="dot-pop" cx="570" cy="93" r="6.5" fill="#B9975B" stroke="#FFFFFF" stroke-width="2.2"/>
+  <text class="dot-pop" x="570" y="77" text-anchor="middle" font-size="16.5" font-weight="700" fill="#8A6A2E">45%</text>
+
+  <circle class="dot-pop" cx="755" cy="69" r="7.5" fill="#012169" stroke="#FFD960" stroke-width="2.8"/>
+  <text class="dot-pop" x="755" y="51" text-anchor="middle" font-size="17" font-weight="700" fill="#012169">53%</text>
+
+  <!-- X axis labels -->
+  <text x="160" y="250" text-anchor="middle" font-size="15" font-weight="600" fill="#334155">1k h</text>
+  <text x="355" y="250" text-anchor="middle" font-size="15" font-weight="600" fill="#334155">10k h</text>
+  <text x="570" y="250" text-anchor="middle" font-size="15" font-weight="600" fill="#334155">100k h</text>
+  <text x="755" y="250" text-anchor="middle" font-size="15" font-weight="700" fill="#012169">1M h</text>
+  <text x="456" y="274" text-anchor="middle" font-size="13.5" fill="#64748B">human video hours, log scale, nested subsets</text>
 </svg>
 </div>
 ```
@@ -591,15 +799,48 @@ Named customer: Din Tai Fung. The fleet collects about 1 TB per day.
 
 ## The race is for hours, not parameters
 
-| Who | Scale | What |
-|:----|:-----:|:-----|
-| Dyna Robotics | [1,000,000 h]{.mark} | egocentric human video, no robot data in pretraining |
-| Generalist AI | 500,000+ h | manipulation data, about 9,000 end-effectors |
-| Lightwheel EgoSuite | 100,000 h, open | egocentric video, commercial training allowed |
-| Amazon ABC-130K | 3,553 h, open | 134,806 bimanual teleop episodes |
-| China | [90+]{.k} data factories | operating or under construction |
-
-: {tbl-colwidths="[26,24,50]"}
+```{=html}
+<div class="a5-race-board assist-stagger">
+  <div class="a5-race-row is-top">
+    <div class="a5-race-who">Dyna Robotics</div>
+    <div class="a5-race-track">
+      <div class="a5-race-bar w-100"></div>
+      <span class="a5-race-val">1,000,000 h</span>
+    </div>
+    <div class="a5-race-what">Egocentric human video, no robot data in pretraining</div>
+  </div>
+  <div class="a5-race-row">
+    <div class="a5-race-who">Generalist AI</div>
+    <div class="a5-race-track">
+      <div class="a5-race-bar w-62"></div>
+      <span class="a5-race-val">500,000+ h</span>
+    </div>
+    <div class="a5-race-what">Manipulation data, about 9,000 end-effectors</div>
+  </div>
+  <div class="a5-race-row">
+    <div class="a5-race-who">Lightwheel EgoSuite</div>
+    <div class="a5-race-track">
+      <div class="a5-race-bar w-34"></div>
+      <span class="a5-race-val">100,000 h · open</span>
+    </div>
+    <div class="a5-race-what">Egocentric video, commercial training allowed</div>
+  </div>
+  <div class="a5-race-row">
+    <div class="a5-race-who">Amazon ABC-130K</div>
+    <div class="a5-race-track">
+      <div class="a5-race-bar w-10"></div>
+      <span class="a5-race-val">3,553 h · open</span>
+    </div>
+    <div class="a5-race-what">134,806 bimanual teleop episodes</div>
+  </div>
+  <div class="a5-race-china">
+    <div class="a5-race-china-left">
+      <span class="a5-race-china-num">China · 90+ data factories</span>
+      <span class="a5-race-china-txt">Operating or under construction across dedicated collection hubs</span>
+    </div>
+  </div>
+</div>
+```
 
 ::: {.footnote}
 China: Interact Analysis, Aug 2026. Curse of Precision, Jul 2026: data needs grow super-exponentially near the system limit.
@@ -631,12 +872,42 @@ Six weeks in summer 2026: the in-context learning wave
 
 ## Four one-shot announcements in six weeks
 
-| Date | Who | Claim |
-|:----:|:----|:------|
-| Jul 16 | RoboTTT, NVIDIA | context length as a new scaling axis; one-shot [6/10]{.k} from a human video |
-| Aug 18 | Skild S1 | one human video runs an unseen 10-minute task; [66% vs 9%]{.k} |
-| Aug 19 | GEN-1.5, Generalist AI | physical prompting: one-shot [59%]{.k}, no gradient updates |
-| Aug 26 | Zero-WAM, Robbyant | in-context WAM: [+29.5 pp]{.k} over the best baseline |
+```{=html}
+<div class="a5-sixwk-grid assist-stagger">
+  <div class="a5-sixwk-card">
+    <div>
+      <span class="a5-sixwk-date">Jul 16</span>
+      <div class="a5-sixwk-who">RoboTTT, NVIDIA</div>
+    </div>
+    <div class="a5-sixwk-metric">6 / 10</div>
+    <div class="a5-sixwk-claim">Context length as a new scaling axis; one-shot from a human video</div>
+  </div>
+  <div class="a5-sixwk-card">
+    <div>
+      <span class="a5-sixwk-date">Aug 18</span>
+      <div class="a5-sixwk-who">Skild S1</div>
+    </div>
+    <div class="a5-sixwk-metric">66% vs 9%</div>
+    <div class="a5-sixwk-claim">One human video runs an unseen 10-minute task</div>
+  </div>
+  <div class="a5-sixwk-card">
+    <div>
+      <span class="a5-sixwk-date">Aug 19</span>
+      <div class="a5-sixwk-who">GEN-1.5, Generalist AI</div>
+    </div>
+    <div class="a5-sixwk-metric">59%</div>
+    <div class="a5-sixwk-claim">Physical prompting: one-shot, no gradient updates</div>
+  </div>
+  <div class="a5-sixwk-card is-gold">
+    <div>
+      <span class="a5-sixwk-date">Aug 26</span>
+      <div class="a5-sixwk-who">Zero-WAM, Robbyant</div>
+    </div>
+    <div class="a5-sixwk-metric">+29.5 pp</div>
+    <div class="a5-sixwk-claim">In-context WAM over the best baseline</div>
+  </div>
+</div>
+```
 
 
 ## RoboTTT: context became a scaling axis
@@ -672,9 +943,38 @@ Figure: NVIDIA GEAR, RoboTTT, arXiv:2607.15275.
 
 ## Why robot policies need memory
 
-- A 5-min task at 30 Hz needs [**9,000 steps**]{.hi}; most VLAs see [**1 frame**]{.hi-red}
-- Subgoal text says *what next*, not what happened two minutes ago
-- Naively appending history can [**hurt**]{.hi-red} via past-action leakage
+```{=html}
+<div class="a5-mem-diagram">
+  <svg id="a5-memory-gap" viewBox="0 0 1060 156" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="9,000 steps of a 5-minute 30 Hz robot episode versus only 1 frame visible to most VLAs">
+    <rect x="10" y="10" width="1040" height="136" rx="12" fill="#F8FAFC" stroke="#DCE4F0" stroke-width="1.4"/>
+    <text x="32" y="40" font-size="15.5" font-weight="700" fill="#012169">5-minute task at 30 Hz = 9,000 control steps</text>
+    <text x="1028" y="40" text-anchor="end" font-size="15.5" font-weight="700" fill="#B91C1C">Most VLAs see 1 frame</text>
+
+    <!-- 8,999 dark / unseen history bar -->
+    <rect x="32" y="56" width="978" height="44" rx="8" fill="#1E293B"/>
+    <line x1="226" y1="56" x2="226" y2="100" stroke="#334155" stroke-width="1.2" stroke-dasharray="4 4"/>
+    <line x1="422" y1="56" x2="422" y2="100" stroke="#334155" stroke-width="1.2" stroke-dasharray="4 4"/>
+    <line x1="618" y1="56" x2="618" y2="100" stroke="#334155" stroke-width="1.2" stroke-dasharray="4 4"/>
+    <line x1="814" y1="56" x2="814" y2="100" stroke="#334155" stroke-width="1.2" stroke-dasharray="4 4"/>
+    <text x="515" y="84" text-anchor="middle" font-size="16" font-weight="600" fill="#94A3B8">Steps 1 to 8,999 · Unseen history (dark to single-frame VLA)</text>
+
+    <!-- Single lit frame on far right -->
+    <rect x="1014" y="52" width="14" height="52" rx="4" fill="#B91C1C" stroke="#FFD960" stroke-width="2"/>
+
+    <!-- Bottom time ticks -->
+    <text x="32" y="126" font-size="13.5" fill="#64748B">0:00</text>
+    <text x="226" y="126" text-anchor="middle" font-size="13.5" fill="#64748B">1:00</text>
+    <text x="422" y="126" text-anchor="middle" font-size="13.5" fill="#64748B">2:00</text>
+    <text x="618" y="126" text-anchor="middle" font-size="13.5" fill="#64748B">3:00</text>
+    <text x="814" y="126" text-anchor="middle" font-size="13.5" fill="#64748B">4:00</text>
+    <text x="1021" y="126" text-anchor="end" font-size="14" font-weight="700" fill="#B91C1C">Now (1 frame)</text>
+  </svg>
+</div>
+<div class="a5-mem-cards assist-stagger">
+  <div class="a5-mem-card"><strong>Subgoal text</strong> says <em>what next</em>, not what happened two minutes ago</div>
+  <div class="a5-mem-card is-warn"><strong>Naively appending history</strong> can <span class="a5-red">hurt</span> via past-action leakage</div>
+</div>
+```
 
 ::: {.keybox}
 LLMs scaled **context length** years ago; robot policies still default to **1 frame**.
@@ -710,9 +1010,45 @@ Source: RoboTTT (Jiang, Zheng et al., 2026), Fig. 7 &amp; Table 1, arXiv:2607.15
 
 ## DAgger Distillation: failures are valuable as context
 
-- Same 100 DAgger trajectories across all models
-- Corrections only: [+13%]{.neutral} · Distillation: [**+36%**]{.hi-green} (RoboTTT), [+29%]{.hi-green} (GDN)
-- Full-trajectory SFT on GR00T stays flat at 57%
+```{=html}
+<div class="a5-dagger-diagram">
+  <svg id="a5-dagger-bars" viewBox="0 0 1060 264" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Horizontal comparison bar chart of gains from 100 DAgger trajectories: GR00T SFT flat at 57%, Corrections only +13%, GDN +29%, RoboTTT +36%">
+    <rect x="6" y="6" width="1048" height="252" rx="12" fill="#FFFFFF" stroke="#DCE4F0" stroke-width="1.4"/>
+    <text x="30" y="38" font-size="16" font-weight="700" fill="#012169">Gain from the exact same 100 DAgger trajectories</text>
+
+    <!-- Grid -->
+    <line x1="360" y1="54" x2="360" y2="232" stroke="#94A3B8" stroke-width="1.5"/>
+    <line x1="510" y1="54" x2="510" y2="232" stroke="#E5ECF5" stroke-dasharray="4 4"/>
+    <line x1="660" y1="54" x2="660" y2="232" stroke="#E5ECF5" stroke-dasharray="4 4"/>
+    <line x1="810" y1="54" x2="810" y2="232" stroke="#E5ECF5" stroke-dasharray="4 4"/>
+    <line x1="960" y1="54" x2="960" y2="232" stroke="#E5ECF5" stroke-dasharray="4 4"/>
+
+    <!-- Row 1: RoboTTT +36% (540px) -->
+    <text x="346" y="88" text-anchor="end" font-size="18" font-weight="700" fill="#012169">Distillation · RoboTTT</text>
+    <rect x="360" y="65" width="600" height="32" rx="6" fill="#F8FAFC"/>
+    <rect class="bar-h r1" x="360" y="65" width="540" height="32" rx="6" fill="#B9975B"/>
+    <text x="912" y="87" font-size="19" font-weight="700" fill="#8A6A2E">+36%</text>
+
+    <!-- Row 2: GDN +29% (435px) -->
+    <text x="346" y="132" text-anchor="end" font-size="17.5" font-weight="600" fill="#1E293B">Distillation · GDN</text>
+    <rect x="360" y="109" width="600" height="32" rx="6" fill="#F8FAFC"/>
+    <rect class="bar-h r2" x="360" y="109" width="435" height="32" rx="6" fill="#012169"/>
+    <text x="807" y="131" font-size="18.5" font-weight="700" fill="#012169">+29%</text>
+
+    <!-- Row 3: Corrections only +13% (195px) -->
+    <text x="346" y="176" text-anchor="end" font-size="17.5" font-weight="600" fill="#475569">Corrections only</text>
+    <rect x="360" y="153" width="600" height="32" rx="6" fill="#F8FAFC"/>
+    <rect class="bar-h r3" x="360" y="153" width="195" height="32" rx="6" fill="#64748B"/>
+    <text x="567" y="175" font-size="18" font-weight="700" fill="#475569">+13%</text>
+
+    <!-- Row 4: Full-trajectory SFT on GR00T (flat at 57%) -->
+    <text x="346" y="220" text-anchor="end" font-size="17" font-weight="600" fill="#64748B">Full-trajectory SFT (GR00T)</text>
+    <rect x="360" y="197" width="600" height="32" rx="6" fill="#F8FAFC"/>
+    <rect class="bar-h r4" x="360" y="197" width="10" height="32" rx="4" fill="#CBD5E1"/>
+    <text x="382" y="219" font-size="16.5" font-weight="700" fill="#B91C1C">0% gain (stays flat at 57%)</text>
+  </svg>
+</div>
+```
 
 ::: {.keybox}
 Robot failures are worthless as **action targets**, but priceless as **context** for learning recovery.
@@ -827,15 +1163,46 @@ VLA, world model, WAM, side by side
 
 ## Five architectures, one scoreboard
 
-| Architecture | Scales on | Actions come from | 2026 signal |
-|:-------------|:---------:|:-----------------:|:-------------------|
-| VLA | teleop demos | imitation head | &pi;<sub>0.5</sub>: RoboArena Elo [1609]{.k} |
-| VLA + WM | demos + video | imitation, WM-guided | &pi;<sub>0.7</sub> visual subgoals |
-| World model | video | none: it imagines | real-time neural simulators |
-| [WAM]{.k} | egocentric video | joint or video-conditioned action pathway | DreamZero: Elo [1736]{.mark} |
-| Hybrid | everything | both pathways | the predicted winner |
-
-: {tbl-colwidths="[15,20,27,38]"}
+```{=html}
+<div class="a5-score-list assist-stagger">
+  <div class="a5-score-hdr">
+    <div>Architecture</div>
+    <div>Scales on</div>
+    <div>Actions come from</div>
+    <div>2026 signal</div>
+  </div>
+  <div class="a5-score-row">
+    <div><span class="a5-arch-badge">VLA</span></div>
+    <div>teleop demos</div>
+    <div>imitation head</div>
+    <div>&pi;<sub>0.5</sub>: RoboArena Elo <span class="k">1609</span></div>
+  </div>
+  <div class="a5-score-row">
+    <div><span class="a5-arch-badge">VLA + WM</span></div>
+    <div>demos + video</div>
+    <div>imitation, WM-guided</div>
+    <div>&pi;<sub>0.7</sub> visual subgoals</div>
+  </div>
+  <div class="a5-score-row">
+    <div><span class="a5-arch-badge">World model</span></div>
+    <div>video</div>
+    <div>none: it imagines</div>
+    <div>real-time neural simulators</div>
+  </div>
+  <div class="a5-score-row is-wam">
+    <div><span class="a5-arch-badge">WAM</span></div>
+    <div>egocentric video</div>
+    <div>joint or video-conditioned action pathway</div>
+    <div>DreamZero: Elo <mark>1736</mark></div>
+  </div>
+  <div class="a5-score-row is-hybrid">
+    <div><span class="a5-arch-badge">Hybrid</span></div>
+    <div>everything</div>
+    <div>both pathways</div>
+    <div><strong>the predicted winner</strong></div>
+  </div>
+</div>
+```
 
 ::: {.footnote}
 NVIDIA, Jun 2026: action tuning uses 9 ZFLOPs; full video pretraining uses 50+ ZFLOPs; generative WAM inference takes 3 to 4 times as long as &pi;<sub>0.5</sub>.
@@ -844,13 +1211,55 @@ NVIDIA, Jun 2026: action tuning uses 9 ZFLOPs; full video pretraining uses 50+ Z
 
 ## If you remember one slide
 
-|  | VLA | World model | WAM |
-|:--|:---:|:-----------:|:---:|
-| Learns | behavior | dynamics | [dynamics + action coupling]{.k} |
-| Scales on | teleop hours | video | [video priors + robot trajectories]{.mark} |
-| The 2026 turn | absorbing world models | converging on robot training | one-shot via [in-context learning]{.k} |
-
-: {tbl-colwidths="[16,24,30,30]"}
+```{=html}
+<div class="a5-one-grid assist-stagger">
+  <div class="a5-one-card">
+    <div class="a5-one-name">VLA</div>
+    <div class="a5-one-item">
+      <div class="a5-one-k">Learns</div>
+      <div class="a5-one-v">Behavior</div>
+    </div>
+    <div class="a5-one-item">
+      <div class="a5-one-k">Scales on</div>
+      <div class="a5-one-v">Teleop hours</div>
+    </div>
+    <div class="a5-one-item">
+      <div class="a5-one-k">The 2026 turn</div>
+      <div class="a5-one-v">Absorbing world models</div>
+    </div>
+  </div>
+  <div class="a5-one-card">
+    <div class="a5-one-name">World model</div>
+    <div class="a5-one-item">
+      <div class="a5-one-k">Learns</div>
+      <div class="a5-one-v">Dynamics</div>
+    </div>
+    <div class="a5-one-item">
+      <div class="a5-one-k">Scales on</div>
+      <div class="a5-one-v">Video</div>
+    </div>
+    <div class="a5-one-item">
+      <div class="a5-one-k">The 2026 turn</div>
+      <div class="a5-one-v">Converging on robot training</div>
+    </div>
+  </div>
+  <div class="a5-one-card is-hero">
+    <div class="a5-one-name">WAM</div>
+    <div class="a5-one-item">
+      <div class="a5-one-k">Learns</div>
+      <div class="a5-one-v"><span class="k">Dynamics + action coupling</span></div>
+    </div>
+    <div class="a5-one-item">
+      <div class="a5-one-k">Scales on</div>
+      <div class="a5-one-v"><mark>Video priors + robot trajectories</mark></div>
+    </div>
+    <div class="a5-one-item">
+      <div class="a5-one-k">The 2026 turn</div>
+      <div class="a5-one-v">One-shot via <span class="k">in-context learning</span></div>
+    </div>
+  </div>
+</div>
+```
 
 
 ## {.video-full .bobcat-full video="@worv-bobcat-loader"}
@@ -872,10 +1281,30 @@ NVIDIA, Jun 2026: action tuning uses 9 ZFLOPs; full video pretraining uses 50+ Z
 
 ## Questions & afternoon lab preview
 
-- **Questions:** raise a hand in Room 201 or use Zoom chat
-- **Lunch break:** 12:15-13:30 (back at 13:30 sharp)
-- **Afternoon lab:** RoboMME memory benchmark + PushT Diffusion Policy Colab
-- **Prep:** have your laptop browser and Google account ready
+```{=html}
+<div class="a5-qa-grid assist-stagger">
+  <div class="a5-qa-card">
+    <div class="assist-eyebrow">Live Q&amp;A</div>
+    <div class="a5-qa-title">Questions</div>
+    <div class="a5-qa-body">Raise a hand in Room 201 or use Zoom chat</div>
+  </div>
+  <div class="a5-qa-card">
+    <div class="assist-eyebrow">Break</div>
+    <div class="a5-qa-title">Lunch break</div>
+    <div class="a5-qa-body">12:15-13:30 (back at 13:30 sharp)</div>
+  </div>
+  <div class="a5-qa-card is-gold">
+    <div class="assist-eyebrow">13:30 Hands-on</div>
+    <div class="a5-qa-title">Afternoon lab</div>
+    <div class="a5-qa-body">RoboMME memory benchmark + PushT Diffusion Policy Colab</div>
+  </div>
+  <div class="a5-qa-card is-gold">
+    <div class="assist-eyebrow">Before we start</div>
+    <div class="a5-qa-title">Prep</div>
+    <div class="a5-qa-body">Have your laptop browser and Google account ready</div>
+  </div>
+</div>
+```
 
 
 ## Selected reading list

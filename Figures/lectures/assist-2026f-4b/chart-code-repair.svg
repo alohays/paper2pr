@@ -2,13 +2,18 @@
 <title id="a4b-code-repair-t">Zero-shot policy generation vs two-round feedback repair on 5 VABAR tasks</title>
 <desc id="a4b-code-repair-d">Slope chart from Round 0 to Round 2 showing Opus 5 and Fable 5.1 climbing to 64-81 percent while GPT-6 Astra and Sonnet 5 stall at 46-48 percent.</desc>
 <style>
-  #a4b-code-repair text { font-family: "Source Sans Pro", "Pretendard", sans-serif; }
-  #a4b-code-repair .lbl { font-size: 19px; font-weight: 600; }
-  #a4b-code-repair .tick { font-size: 16px; fill: #64748B; }
-  #a4b-code-repair .grid { stroke: #E2E8F0; stroke-width: 1; }
-  #a4b-code-repair .hdr { font-size: 20px; fill: #012169; font-weight: 700; }
+  #a4b-code-repair text { font-family: "Source Sans Pro", "Pretendard", sans-serif; font-variant-numeric: tabular-nums; }
+  #a4b-code-repair .lbl { font-size: 18.5px; font-weight: 600; }
+  #a4b-code-repair .tick { font-size: 15.5px; fill: #64748B; }
+  #a4b-code-repair .grid { stroke: #E2E8F0; stroke-width: 1; stroke-dasharray: 4 4; }
+  #a4b-code-repair .hdr { font-size: 19.5px; fill: #012169; font-weight: 700; }
 </style>
-<rect width="1120" height="390" fill="#ffffff"/>
+<rect width="1120" height="390" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+
+<!-- Subtle vertical guide bands at @0, @1, @2 -->
+<line x1="240" y1="54" x2="240" y2="330" stroke="#EEF2F7" stroke-width="2"/>
+<line x1="500" y1="54" x2="500" y2="330" stroke="#EEF2F7" stroke-width="2"/>
+<line x1="760" y1="54" x2="760" y2="330" stroke="#EEF2F7" stroke-width="2"/>
 
 <!-- y: 30% at y=330, 90% at y=54 -> 4.6px per % -->
 <line x1="160" y1="330" x2="800" y2="330" stroke="#94A3B8" stroke-width="1.5"/>
@@ -37,31 +42,31 @@
 <text x="812" y="96" class="lbl" fill="#15803D">Human policy · 82%</text>
 
 <!-- Opus 5 (high): 41 -> 62 -> 81  (y: 279.4, 182.8, 95.4) -->
-<polyline points="240,279.4 500,182.8 760,95.4" fill="none" stroke="#012169" stroke-width="4"/>
-<circle cx="240" cy="279.4" r="6" fill="#012169"/><circle cx="500" cy="182.8" r="6" fill="#012169"/><circle cx="760" cy="95.4" r="7" fill="#012169"/>
-<text x="812" y="123" class="lbl" fill="#012169">Opus 5 (high) · 41% → 81%</text>
+<polyline class="slope-draw l1" points="240,279.4 500,182.8 760,95.4" fill="none" stroke="#012169" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle class="slope-dot" cx="240" cy="279.4" r="6" fill="#012169"/><circle class="slope-dot" cx="500" cy="182.8" r="6" fill="#012169"/><circle class="slope-dot" cx="760" cy="95.4" r="7.5" fill="#012169" stroke="#FFFFFF" stroke-width="2"/>
+<text class="lbl val-fade" x="812" y="123" fill="#012169">Opus 5 (high) · 41% → 81%</text>
 
 <!-- Opus 5 (xhigh): 45 -> 64 -> 74 (y: 261.0, 173.6, 127.6) -->
-<polyline points="240,261.0 500,173.6 760,127.6" fill="none" stroke="#3B82F6" stroke-width="3.5"/>
-<circle cx="240" cy="261.0" r="5" fill="#3B82F6"/><circle cx="500" cy="173.6" r="5" fill="#3B82F6"/><circle cx="760" cy="127.6" r="6" fill="#3B82F6"/>
-<text x="812" y="153" class="lbl" fill="#1D4ED8">Opus 5 (xhigh) · 45% → 74%</text>
+<polyline class="slope-draw l2" points="240,261.0 500,173.6 760,127.6" fill="none" stroke="#3B82F6" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle class="slope-dot" cx="240" cy="261.0" r="5" fill="#3B82F6"/><circle class="slope-dot" cx="500" cy="173.6" r="5" fill="#3B82F6"/><circle class="slope-dot" cx="760" cy="127.6" r="6" fill="#3B82F6"/>
+<text class="lbl val-fade" x="812" y="153" fill="#1D4ED8">Opus 5 (xhigh) · 45% → 74%</text>
 
 <!-- Fable 5.1: 44 -> 57 -> 64 (y: 265.6, 205.8, 173.6) -->
-<polyline points="240,265.6 500,205.8 760,173.6" fill="none" stroke="#B9975B" stroke-width="3.5"/>
-<circle cx="240" cy="265.6" r="5" fill="#B9975B"/><circle cx="500" cy="205.8" r="5" fill="#B9975B"/><circle cx="760" cy="173.6" r="6" fill="#B9975B"/>
-<text x="812" y="183" class="lbl" fill="#9A7B3F">Fable 5.1 · 44% → 64%</text>
+<polyline class="slope-draw l3" points="240,265.6 500,205.8 760,173.6" fill="none" stroke="#B9975B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle class="slope-dot" cx="240" cy="265.6" r="5" fill="#B9975B"/><circle class="slope-dot" cx="500" cy="205.8" r="5" fill="#B9975B"/><circle class="slope-dot" cx="760" cy="173.6" r="6" fill="#B9975B"/>
+<text class="lbl val-fade" x="812" y="183" fill="#9A7B3F">Fable 5.1 · 44% → 64%</text>
 
 <!-- GPT-6 Astra: 43 -> 47 -> 48 (y: 270.2, 251.8, 247.2) -->
-<polyline points="240,270.2 500,251.8 760,247.2" fill="none" stroke="#B91C1C" stroke-width="4"/>
-<circle cx="240" cy="270.2" r="6" fill="#B91C1C"/><circle cx="500" cy="251.8" r="6" fill="#B91C1C"/><circle cx="760" cy="247.2" r="7" fill="#B91C1C"/>
-<text x="812" y="253" class="lbl" fill="#B91C1C">GPT-6 Astra · 43% → 48%</text>
+<polyline class="slope-draw l4" points="240,270.2 500,251.8 760,247.2" fill="none" stroke="#B91C1C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle class="slope-dot" cx="240" cy="270.2" r="6" fill="#B91C1C"/><circle class="slope-dot" cx="500" cy="251.8" r="6" fill="#B91C1C"/><circle class="slope-dot" cx="760" cy="247.2" r="7" fill="#B91C1C" stroke="#FFFFFF" stroke-width="2"/>
+<text class="lbl val-fade" x="812" y="253" fill="#B91C1C">GPT-6 Astra · 43% → 48%</text>
 
 <!-- Sonnet 5: 45 -> 46 -> 46 (y: 261.0, 256.4, 256.4) -->
-<polyline points="240,261.0 500,256.4 760,256.4" fill="none" stroke="#64748B" stroke-width="3" stroke-dasharray="5 4"/>
-<circle cx="240" cy="261.0" r="5" fill="#64748B"/><circle cx="500" cy="256.4" r="5" fill="#64748B"/><circle cx="760" cy="256.4" r="5" fill="#64748B"/>
-<text x="812" y="281" class="lbl" fill="#475569">Sonnet 5 · 45% → 46%</text>
+<polyline class="slope-fade" points="240,261.0 500,256.4 760,256.4" fill="none" stroke="#64748B" stroke-width="3" stroke-dasharray="6 5"/>
+<circle class="slope-dot" cx="240" cy="261.0" r="5" fill="#64748B"/><circle class="slope-dot" cx="500" cy="256.4" r="5" fill="#64748B"/><circle class="slope-dot" cx="760" cy="256.4" r="5" fill="#64748B"/>
+<text class="lbl val-fade" x="812" y="281" fill="#475569">Sonnet 5 · 45% → 46%</text>
 
 <!-- Annotation box at @0 -->
-<rect x="178" y="294" width="236" height="28" rx="6" fill="#FEF3C7"/>
-<text x="296" y="313" text-anchor="middle" font-size="15" font-weight="600" fill="#9A7B3F">All start together at 41-45%</text>
+<rect x="176" y="294" width="240" height="28" rx="14" fill="#FBF5E4" stroke="#E5D1A1" stroke-width="1"/>
+<text x="296" y="313" text-anchor="middle" font-size="14.5" font-weight="700" fill="#9A7B3F">All start together at 41-45%</text>
 </svg>

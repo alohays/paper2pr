@@ -785,6 +785,28 @@
       "release_url": "https://github.com/alohays/paper2pr/releases/download/media-tta-2026/worv-costnav-teaser.mp4",
       "poster_url": "https://github.com/alohays/paper2pr/releases/download/media-tta-2026/worv-costnav-teaser-poster.jpg",
       "local_only": true
+    },
+    {
+      "slug": "world-models-ambient",
+      "title": "World Models ambient trajectory loop (conceptual illustration)",
+      "publisher": "Own work (Higgsfield Seedance 2.5)",
+      "source_url": "https://higgsfield.ai/",
+      "published": "2026-12",
+      "autonomy": "unknown",
+      "speed": "1x",
+      "segment": null,
+      "source": null,
+      "keep_audio": false,
+      "caption": "none",
+      "licence_note": "Generated ambient divider backdrop (conceptual illustration)",
+      "file": "world-models-ambient.mp4",
+      "poster_file": "world-models-ambient-poster.jpg",
+      "size_mb": 0.35,
+      "duration_s": 5.0,
+      "autonomy_label": "conceptual illustration",
+      "release_url": "https://github.com/alohays/paper2pr/releases/download/media-assist-2026f-5/world-models-ambient.mp4",
+      "poster_url": "https://github.com/alohays/paper2pr/releases/download/media-assist-2026f-5/world-models-ambient-poster.jpg",
+      "local_only": true
     }
   ]
 }

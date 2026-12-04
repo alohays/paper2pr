@@ -1,0 +1,317 @@
+/* ============================================================================
+ * assist-2026f-4.css — Deck 4 Roadmap & Editorial Card Polish
+ * Paired with dgist-2026f-w09.css, dgist-2026f-w06-fonts.css, and assist-motion.css.
+ * Does NOT modify shared dgist-2026f-w09.css or any stepped .mechanism/.r-stack rules.
+ * ============================================================================ */
+
+/* ---------- 6 Roadmap Slides (.roadmap-slide) Polish ---------- */
+
+.reveal .slides section.roadmap-slide .lecture-roadmap {
+  gap: 20px 32px;
+  margin: 22px auto 24px;
+}
+
+.reveal .slides section.roadmap-slide .roadmap-step {
+  background: #F8FAFC;
+  border: 1px solid #DCE4F0;
+  border-bottom: 3px solid #D3DBE6;
+  border-radius: 12px;
+  padding: 14px 20px;
+  box-shadow: 0 4px 14px rgba(1, 33, 105, 0.045);
+  color: #4A5B73;
+  transition: none;
+}
+
+.reveal .slides section.roadmap-slide .roadmap-step .roadmap-number {
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  border-radius: 50%;
+  background: #E8EDF5;
+  color: #526073;
+  font-size: 0.68em;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.reveal .slides section.roadmap-slide .roadmap-step.completed {
+  background: #F4F7FC;
+  border-color: #CBD7E8;
+  border-bottom-color: #93A7C4;
+  color: #2A3F5F;
+}
+
+.reveal .slides section.roadmap-slide .roadmap-step.completed .roadmap-number {
+  background: #012169;
+  color: #FFFFFF;
+}
+
+.reveal .slides section.roadmap-slide .roadmap-step.current {
+  background: linear-gradient(135deg, #FBF6EA 0%, #F5EBD4 100%);
+  border: 1.5px solid #D4B87A;
+  border-bottom: 4px solid #B9975B;
+  color: #012169;
+  font-weight: 700;
+  box-shadow: 0 8px 22px rgba(185, 151, 91, 0.22);
+}
+
+.reveal .slides section.roadmap-slide .roadmap-step.current .roadmap-number {
+  background: #B9975B;
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(185, 151, 91, 0.36);
+}
+
+.reveal .slides section.roadmap-slide .roadmap-question {
+  margin-top: 12px;
+  padding: 14px 28px;
+  background: #F4F7FC;
+  border: 1px solid #DCE4F0;
+  border-left: 4px solid #B9975B;
+  border-radius: 10px;
+  color: #012169;
+  font-weight: 600;
+  width: fit-content;
+  max-width: 96%;
+  margin-left: auto;
+  margin-right: auto;
+  box-shadow: 0 4px 14px rgba(1, 33, 105, 0.05);
+}
+
+.reveal .slides section.roadmap-slide .roadmap-question p {
+  margin: 0;
+}
+
+/* ---------- S11: Why manipulation, and why now? ---------- */
+
+.reveal .a4-manip-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  width: 100%;
+  margin: 10px 0 0;
+}
+
+.reveal .a4-manip-card {
+  background: #F8FAFC;
+  border: 1px solid #DCE4F0;
+  border-top: 5px solid #012169;
+  border-radius: 14px;
+  padding: 28px 30px 26px;
+  box-shadow: 0 8px 24px rgba(1, 33, 105, 0.065);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  box-sizing: border-box;
+}
+
+.reveal .a4-manip-card.is-gold {
+  background: #FBF8F1;
+  border-color: #E3D2AE;
+  border-top-color: #B9975B;
+}
+
+.reveal .a4-manip-title {
+  font-size: 0.86em;
+  font-weight: 700;
+  color: #012169;
+  line-height: 1.24;
+  margin: 0;
+}
+
+.reveal .a4-manip-body {
+  font-size: 0.72em;
+  font-weight: 400;
+  color: #2A3544;
+  line-height: 1.38;
+  margin: 0;
+}
+
+.reveal .a4-manip-chain {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-top: 14px;
+  border-top: 1px solid rgba(1, 33, 105, 0.12);
+}
+
+.reveal .a4-manip-pill {
+  font-size: 0.44em;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #E8EDF5;
+  color: #012169;
+  line-height: 1.1;
+}
+
+.reveal .a4-manip-card.is-gold .a4-manip-pill {
+  background: #F3E7CC;
+  color: #7D602B;
+}
+
+.reveal .a4-manip-pill.is-accent {
+  background: #012169;
+  color: #FFFFFF;
+}
+
+.reveal .a4-manip-card.is-gold .a4-manip-pill.is-accent {
+  background: #B9975B;
+  color: #FFFFFF;
+}
+
+.reveal .a4-manip-arrow {
+  font-size: 0.50em;
+  font-weight: 700;
+  color: #9A7B3F;
+}
+
+/* ---------- S75: Two modes of human thinking (System 1 vs System 2) ---------- */
+
+.reveal .a4-modes-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  width: 100%;
+  margin: 0 0 22px;
+}
+
+.reveal .a4-mode-card {
+  background: #F8FAFC;
+  border: 1px solid #DCE4F0;
+  border-top: 5px solid #012169;
+  border-radius: 14px;
+  padding: 26px 28px 24px;
+  box-shadow: 0 8px 24px rgba(1, 33, 105, 0.065);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-sizing: border-box;
+}
+
+.reveal .a4-mode-card.is-gold {
+  background: #FBF8F1;
+  border-color: #E3D2AE;
+  border-top-color: #B9975B;
+}
+
+.reveal .a4-mode-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.reveal .a4-mode-badge {
+  font-size: 0.44em;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #012169;
+  color: #FFFFFF;
+}
+
+.reveal .a4-mode-card.is-gold .a4-mode-badge {
+  background: #B9975B;
+  color: #FFFFFF;
+}
+
+.reveal .a4-mode-icon {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+}
+
+.reveal .a4-mode-title {
+  font-size: 1.02em;
+  font-weight: 700;
+  color: #012169;
+  line-height: 1.15;
+}
+
+.reveal .a4-mode-card.is-gold .a4-mode-title {
+  color: #7D602B;
+}
+
+.reveal .a4-mode-traits {
+  font-size: 0.76em;
+  font-weight: 600;
+  color: #334155;
+  line-height: 1.25;
+}
+
+.reveal .a4-mode-example {
+  margin-top: 6px;
+  padding: 14px 18px;
+  border-radius: 10px;
+  background: #FFFFFF;
+  border: 1px solid #DCE4F0;
+  border-left: 4px solid #012169;
+  font-size: 0.68em;
+  font-weight: 400;
+  color: #1A1A1A;
+  line-height: 1.32;
+}
+
+.reveal .a4-mode-card.is-gold .a4-mode-example {
+  border-color: #E3D2AE;
+  border-left-color: #B9975B;
+}
+
+.reveal .a4-modes-note {
+  background: #F4F7FC;
+  border: 1px solid #DCE4F0;
+  border-radius: 10px;
+  padding: 13px 24px;
+  font-size: 0.68em;
+  font-weight: 500;
+  color: #334155;
+  text-align: center;
+  width: fit-content;
+  margin: 0 auto;
+}
+
+/* ---------- Motion Triggers (prefers-reduced-motion: no-preference) ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal .slides section.roadmap-slide.present .roadmap-step {
+    animation: assistFadeUp 0.42s var(--assist-ease) both;
+  }
+  .reveal .slides section.roadmap-slide.present .roadmap-step:nth-child(1) { animation-delay: 0.04s; }
+  .reveal .slides section.roadmap-slide.present .roadmap-step:nth-child(2) { animation-delay: 0.09s; }
+  .reveal .slides section.roadmap-slide.present .roadmap-step:nth-child(3) { animation-delay: 0.14s; }
+  .reveal .slides section.roadmap-slide.present .roadmap-step:nth-child(4) { animation-delay: 0.19s; }
+  .reveal .slides section.roadmap-slide.present .roadmap-step:nth-child(5) { animation-delay: 0.24s; }
+  .reveal .slides section.roadmap-slide.present .roadmap-step:nth-child(6) { animation-delay: 0.29s; }
+
+  .reveal .slides section.roadmap-slide.present .roadmap-step.current .roadmap-number {
+    animation: assistGoldPulse 2.4s ease-out 0.45s infinite;
+  }
+
+  .reveal .slides section.roadmap-slide.present .roadmap-question {
+    animation: assistFadeUp 0.44s var(--assist-ease) 0.34s both;
+  }
+
+  .reveal .slides section.present .a4-modes-note {
+    animation: assistFadeUp 0.44s var(--assist-ease) 0.24s both;
+  }
+}
+
+@media print, (prefers-reduced-motion: reduce) {
+  .reveal .slides section.roadmap-slide .roadmap-step,
+  .reveal .slides section.roadmap-slide .roadmap-question,
+  .reveal .slides section .a4-modes-note {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

@@ -1,54 +1,61 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 400" width="1060" height="400" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif">
-  <rect width="1060" height="400" fill="#FFFFFF" rx="10"/>
+<svg xmlns="http://www.w3.org/2000/svg" id="alab-costnav" viewBox="0 0 1060 400" role="img" aria-labelledby="alab-costnav-t alab-costnav-d">
+  <title id="alab-costnav-t">CostNav SLA compliance versus contribution margin per delivery run</title>
+  <desc id="alab-costnav-d">Left panel compares CANVAS 70% vs Nav2 46% SLA compliance; right panel shows negative contribution margin -$28.40 vs -$37.34 below the $0 break-even line.</desc>
+  <style>
+    #alab-costnav text { font-family: "Source Sans Pro", "Pretendard", sans-serif; font-variant-numeric: tabular-nums; }
+  </style>
+  <rect width="1060" height="400" fill="#FFFFFF" rx="12"/>
 
   <!-- Left panel: SLA Compliance (%) -->
-  <rect x="20" y="16" width="490" height="340" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
-  <text x="42" y="50" font-size="20" font-weight="700" fill="#012169">SLA Compliance Rate (%)</text>
-  <text x="42" y="72" font-size="14" fill="#64748B">Higher is better (on-time, safe delivery)</text>
+  <rect x="20" y="12" width="490" height="346" rx="12" fill="#F8FAFC" stroke="#DCE4F0" stroke-width="1.5"/>
+  <rect x="20" y="12" width="490" height="5" rx="2.5" fill="#012169"/>
+  <text x="42" y="48" font-size="20" font-weight="700" fill="#012169">SLA Compliance Rate (%)</text>
+  <text x="42" y="70" font-size="14" fill="#64748B">Higher is better (on-time, safe delivery)</text>
 
   <!-- Gridlines left -->
+  <line x1="70" y1="210" x2="480" y2="210" stroke="#E2E8F0" stroke-dasharray="4 4"/>
+  <line x1="70" y1="110" x2="480" y2="110" stroke="#E2E8F0" stroke-dasharray="4 4"/>
   <line x1="70" y1="310" x2="480" y2="310" stroke="#94A3B8" stroke-width="1.5"/>
-  <line x1="70" y1="210" x2="480" y2="210" stroke="#E2E8F0" stroke-dasharray="4,4"/>
-  <line x1="70" y1="110" x2="480" y2="110" stroke="#E2E8F0" stroke-dasharray="4,4"/>
   <text x="60" y="315" font-size="13" fill="#64748B" text-anchor="end">0%</text>
   <text x="60" y="215" font-size="13" fill="#64748B" text-anchor="end">50%</text>
   <text x="60" y="115" font-size="13" fill="#64748B" text-anchor="end">100%</text>
 
   <!-- CANVAS 70% -->
-  <rect x="135" y="170" width="108" height="140" rx="6" fill="#012169"/>
-  <text x="189" y="158" font-size="22" font-weight="800" fill="#012169" text-anchor="middle">70%</text>
+  <rect class="bar-v g1" x="135" y="170" width="108" height="140" rx="6" fill="#012169"/>
+  <text class="val-fade" x="189" y="158" font-size="22" font-weight="800" fill="#012169" text-anchor="middle">70%</text>
   <text x="189" y="332" font-size="14.5" font-weight="700" fill="#1E293B" text-anchor="middle">CANVAS</text>
   <text x="189" y="349" font-size="12.5" fill="#475569" text-anchor="middle">RGB + GPS VLA</text>
 
   <!-- Nav2 46% -->
-  <rect x="305" y="218" width="108" height="92" rx="6" fill="#94A3B8"/>
-  <text x="359" y="206" font-size="22" font-weight="800" fill="#475569" text-anchor="middle">46%</text>
+  <rect class="bar-v g2" x="305" y="218" width="108" height="92" rx="6" fill="#94A3B8"/>
+  <text class="val-fade" x="359" y="206" font-size="22" font-weight="800" fill="#475569" text-anchor="middle">46%</text>
   <text x="359" y="332" font-size="14.5" font-weight="700" fill="#1E293B" text-anchor="middle">Nav2 w/ GPS</text>
   <text x="359" y="349" font-size="12.5" fill="#475569" text-anchor="middle">3D LiDAR stack</text>
 
   <!-- Right panel: Contribution Margin ($/run) -->
-  <rect x="550" y="16" width="490" height="340" rx="10" fill="#FDFBF5" stroke="#B9975B" stroke-width="1.5"/>
-  <text x="572" y="50" font-size="20" font-weight="700" fill="#9A7B3F">Contribution Margin ($ / run)</text>
-  <text x="572" y="72" font-size="14" fill="#64748B">Break-even requires &gt; $0 (after collision &amp; cargo risk)</text>
+  <rect x="550" y="12" width="490" height="346" rx="12" fill="#FBF8F1" stroke="#DFC793" stroke-width="1.5"/>
+  <rect x="550" y="12" width="490" height="5" rx="2.5" fill="#B9975B"/>
+  <text x="572" y="48" font-size="20" font-weight="700" fill="#8A6A2E">Contribution Margin ($ / run)</text>
+  <text x="572" y="70" font-size="14" fill="#64748B">Break-even requires &gt; $0 (after collision &amp; cargo risk)</text>
 
   <!-- Break-even line at y=130 -->
-  <line x1="600" y1="130" x2="1010" y2="130" stroke="#15803D" stroke-width="2.2" stroke-dasharray="6,4"/>
-  <text x="1008" y="122" font-size="13.5" font-weight="700" fill="#15803D" text-anchor="end">Break-even ($0)</text>
-  <text x="590" y="135" font-size="13" fill="#15803D" text-anchor="end">$0</text>
-  <line x1="600" y1="220" x2="1010" y2="220" stroke="#E2E8F0" stroke-dasharray="4,4"/>
+  <line x1="600" y1="220" x2="1010" y2="220" stroke="#E2E8F0" stroke-dasharray="4 4"/>
   <text x="590" y="225" font-size="13" fill="#64748B" text-anchor="end">-$20</text>
-  <line x1="600" y1="310" x2="1010" y2="310" stroke="#E2E8F0" stroke-dasharray="4,4"/>
+  <line x1="600" y1="310" x2="1010" y2="310" stroke="#E2E8F0" stroke-dasharray="4 4"/>
   <text x="590" y="315" font-size="13" fill="#64748B" text-anchor="end">-$40</text>
+  <line x1="600" y1="130" x2="1010" y2="130" stroke="#15803D" stroke-width="2.2" stroke-dasharray="6 4"/>
+  <text x="1008" y="121" font-size="13.5" font-weight="700" fill="#15803D" text-anchor="end">Break-even ($0)</text>
+  <text x="590" y="135" font-size="13" fill="#15803D" text-anchor="end">$0</text>
 
-  <!-- CANVAS -$28.40 (scale: 4.5 px per $) -> height 127.8 -->
-  <rect x="665" y="130" width="108" height="127.8" rx="6" fill="#B9975B"/>
-  <text x="719" y="280" font-size="21" font-weight="800" fill="#9A7B3F" text-anchor="middle">-$28.40</text>
+  <!-- CANVAS -$28.40 (grows downward from $0!) -->
+  <rect class="bar-down g1" x="665" y="130" width="108" height="127.8" rx="6" fill="#B9975B"/>
+  <text class="val-fade" x="719" y="280" font-size="21" font-weight="800" fill="#8A6A2E" text-anchor="middle">-$28.40</text>
   <text x="719" y="332" font-size="14.5" font-weight="700" fill="#1E293B" text-anchor="middle">CANVAS</text>
   <text x="719" y="349" font-size="12.5" fill="#475569" text-anchor="middle">Least negative (&gt;0 SLA)</text>
 
-  <!-- Nav2 -$37.34 -> height 168.0 -->
-  <rect x="835" y="130" width="108" height="168.0" rx="6" fill="#B91C1C"/>
-  <text x="889" y="318" font-size="21" font-weight="800" fill="#B91C1C" text-anchor="middle">-$37.34</text>
+  <!-- Nav2 -$37.34 -->
+  <rect class="bar-down g2" x="835" y="130" width="108" height="168.0" rx="6" fill="#B91C1C"/>
+  <text class="val-fade" x="889" y="318" font-size="21" font-weight="800" fill="#B91C1C" text-anchor="middle">-$37.34</text>
   <text x="889" y="338" font-size="14.5" font-weight="700" fill="#1E293B" text-anchor="middle">Nav2 w/ GPS</text>
 
   <!-- Footer -->

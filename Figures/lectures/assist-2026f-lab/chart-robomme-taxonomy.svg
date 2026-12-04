@@ -1,80 +1,93 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 440" width="1060" height="440" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif">
-  <rect width="1060" height="440" fill="#FFFFFF" rx="10"/>
+<svg xmlns="http://www.w3.org/2000/svg" id="alab-taxonomy" viewBox="0 0 1060 440" role="img" aria-labelledby="alab-taxonomy-t alab-taxonomy-d">
+  <title id="alab-taxonomy-t">Four RoboMME memory categories and sixteen manipulation tasks</title>
+  <desc id="alab-taxonomy-d">2x2 taxonomy grid showing Counting, Permanence, Reference, and Imitation tasks highlighted for Part A-1 and Part A-2.</desc>
+  <style>
+    #alab-taxonomy text { font-family: "Source Sans Pro", "Pretendard", sans-serif; font-variant-numeric: tabular-nums; }
+  </style>
+  <rect width="1060" height="440" fill="#FFFFFF" rx="12"/>
 
   <!-- Card 1: Counting -->
-  <rect x="20" y="16" width="500" height="182" rx="10" fill="#F4F7FB" stroke="#012169" stroke-width="2"/>
-  <rect x="20" y="16" width="500" height="42" rx="10" fill="#012169"/>
-  <rect x="20" y="42" width="500" height="16" fill="#012169"/>
-  <text x="38" y="44" font-size="20" font-weight="700" fill="#FFFFFF">1. Counting (Temporal Memory)</text>
-  <text x="502" y="43" font-size="14" font-weight="600" fill="#CBD5E1" text-anchor="end">4 tasks</text>
-  <text x="38" y="84" font-size="15.5" font-weight="600" fill="#334155">"How many repetitions or events have passed?"</text>
-  <g font-size="15" font-weight="600">
-    <rect x="38" y="102" width="110" height="34" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
-    <text x="93" y="124" text-anchor="middle" fill="#1E293B">BinFill</text>
-    <rect x="158" y="102" width="120" height="34" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
-    <text x="218" y="124" text-anchor="middle" fill="#1E293B">PickXtimes</text>
-    <rect x="288" y="102" width="132" height="34" rx="6" fill="#FEF3C7" stroke="#B9975B" stroke-width="1.8"/>
-    <text x="354" y="124" text-anchor="middle" fill="#78350F">SwingXtimes*</text>
-    <rect x="38" y="146" width="132" height="34" rx="6" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.8"/>
-    <text x="104" y="168" text-anchor="middle" fill="#1E3A8A">StopCube†</text>
-    <text x="184" y="168" font-size="13.5" font-weight="500" fill="#475569">π0.5: 28.8%  →  FrameSamp+Modul: 65.2%</text>
+  <g class="tax-card c1">
+    <rect x="20" y="16" width="500" height="182" rx="12" fill="#F4F7FB" stroke="#012169" stroke-width="2"/>
+    <rect x="20" y="16" width="500" height="42" rx="12" fill="#012169"/>
+    <rect x="20" y="42" width="500" height="16" fill="#012169"/>
+    <text x="38" y="44" font-size="20" font-weight="700" fill="#FFFFFF">1. Counting (Temporal Memory)</text>
+    <text x="502" y="43" font-size="14" font-weight="600" fill="#CBD5E1" text-anchor="end">4 tasks</text>
+    <text x="38" y="84" font-size="15.5" font-weight="600" fill="#334155">"How many repetitions or events have passed?"</text>
+    <g font-size="15" font-weight="600">
+      <rect x="38" y="102" width="110" height="34" rx="7" fill="#FFFFFF" stroke="#CBD5E1"/>
+      <text x="93" y="124" text-anchor="middle" fill="#1E293B">BinFill</text>
+      <rect x="158" y="102" width="120" height="34" rx="7" fill="#FFFFFF" stroke="#CBD5E1"/>
+      <text x="218" y="124" text-anchor="middle" fill="#1E293B">PickXtimes</text>
+      <rect x="288" y="102" width="132" height="34" rx="7" fill="#FEF3C7" stroke="#B9975B" stroke-width="1.8"/>
+      <text x="354" y="124" text-anchor="middle" fill="#78350F">SwingXtimes*</text>
+      <rect x="38" y="146" width="132" height="34" rx="7" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.8"/>
+      <text x="104" y="168" text-anchor="middle" fill="#1E3A8A">StopCube†</text>
+      <text x="184" y="168" font-size="13.5" font-weight="600" fill="#475569">π0.5: 28.8%  →  FrameSamp+Modul: 65.2%</text>
+    </g>
   </g>
 
   <!-- Card 2: Permanence -->
-  <rect x="540" y="16" width="500" height="182" rx="10" fill="#F4F7FB" stroke="#012169" stroke-width="2"/>
-  <rect x="540" y="16" width="500" height="42" rx="10" fill="#012169"/>
-  <rect x="540" y="42" width="500" height="16" fill="#012169"/>
-  <text x="558" y="44" font-size="20" font-weight="700" fill="#FFFFFF">2. Permanence (Spatial Memory)</text>
-  <text x="1022" y="43" font-size="14" font-weight="600" fill="#CBD5E1" text-anchor="end">4 tasks</text>
-  <text x="558" y="84" font-size="15.5" font-weight="600" fill="#334155">"Where is the hidden cube after occlusion or swap?"</text>
-  <g font-size="15" font-weight="600">
-    <rect x="558" y="102" width="152" height="34" rx="6" fill="#FEF3C7" stroke="#1D4ED8" stroke-width="2"/>
-    <text x="634" y="124" text-anchor="middle" fill="#1E3A8A">VideoUnmask*†</text>
-    <rect x="720" y="102" width="166" height="34" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
-    <text x="803" y="124" text-anchor="middle" fill="#1E293B">VideoUnmaskSwap</text>
-    <rect x="558" y="146" width="144" height="34" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
-    <text x="630" y="168" text-anchor="middle" fill="#1E293B">ButtonUnmask</text>
-    <rect x="712" y="146" width="174" height="34" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
-    <text x="799" y="168" text-anchor="middle" fill="#1E293B">ButtonUnmaskSwap</text>
-    <text x="1022" y="168" font-size="13" font-weight="500" fill="#475569" text-anchor="end">17.0% → 25.1%</text>
+  <g class="tax-card c2">
+    <rect x="540" y="16" width="500" height="182" rx="12" fill="#F4F7FB" stroke="#012169" stroke-width="2"/>
+    <rect x="540" y="16" width="500" height="42" rx="12" fill="#012169"/>
+    <rect x="540" y="42" width="500" height="16" fill="#012169"/>
+    <text x="558" y="44" font-size="20" font-weight="700" fill="#FFFFFF">2. Permanence (Spatial Memory)</text>
+    <text x="1022" y="43" font-size="14" font-weight="600" fill="#CBD5E1" text-anchor="end">4 tasks</text>
+    <text x="558" y="84" font-size="15.5" font-weight="600" fill="#334155">"Where is the hidden cube after occlusion or swap?"</text>
+    <g font-size="15" font-weight="600">
+      <rect x="558" y="102" width="152" height="34" rx="7" fill="#FEF3C7" stroke="#1D4ED8" stroke-width="2"/>
+      <text x="634" y="124" text-anchor="middle" fill="#1E3A8A">VideoUnmask*†</text>
+      <rect x="720" y="102" width="166" height="34" rx="7" fill="#FFFFFF" stroke="#CBD5E1"/>
+      <text x="803" y="124" text-anchor="middle" fill="#1E293B">VideoUnmaskSwap</text>
+      <rect x="558" y="146" width="144" height="34" rx="7" fill="#FFFFFF" stroke="#CBD5E1"/>
+      <text x="630" y="168" text-anchor="middle" fill="#1E293B">ButtonUnmask</text>
+      <rect x="712" y="146" width="174" height="34" rx="7" fill="#FFFFFF" stroke="#CBD5E1"/>
+      <text x="799" y="168" text-anchor="middle" fill="#1E293B">ButtonUnmaskSwap</text>
+      <text x="1022" y="168" font-size="13" font-weight="600" fill="#475569" text-anchor="end">17.0% → 25.1%</text>
+    </g>
   </g>
 
   <!-- Card 3: Reference -->
-  <rect x="20" y="214" width="500" height="182" rx="10" fill="#FDFBF5" stroke="#B9975B" stroke-width="2"/>
-  <rect x="20" y="214" width="500" height="42" rx="10" fill="#9A7B3F"/>
-  <rect x="20" y="240" width="500" height="16" fill="#9A7B3F"/>
-  <text x="38" y="242" font-size="20" font-weight="700" fill="#FFFFFF">3. Reference (Object Memory)</text>
-  <text x="502" y="241" font-size="14" font-weight="600" fill="#FEF3C7" text-anchor="end">4 tasks</text>
-  <text x="38" y="282" font-size="15.5" font-weight="600" fill="#334155">"Which identical block or earlier slot was referenced?"</text>
-  <g font-size="15" font-weight="600">
-    <rect x="38" y="300" width="138" height="34" rx="6" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.8"/>
-    <text x="107" y="322" text-anchor="middle" fill="#1E3A8A">PickHighlight†</text>
-    <rect x="186" y="300" width="136" height="34" rx="6" fill="#FEF3C7" stroke="#B9975B" stroke-width="1.8"/>
-    <text x="254" y="322" text-anchor="middle" fill="#78350F">VideoRepick*</text>
-    <rect x="332" y="300" width="170" height="34" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
-    <text x="417" y="322" text-anchor="middle" fill="#1E293B">VideoPlaceButton</text>
-    <rect x="38" y="344" width="160" height="34" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
-    <text x="118" y="366" text-anchor="middle" fill="#1E293B">VideoPlaceOrder</text>
-    <text x="212" y="366" font-size="13.5" font-weight="500" fill="#475569">π0.5: 17.2%  →  FrameSamp+Modul: 36.3%</text>
+  <g class="tax-card c3">
+    <rect x="20" y="214" width="500" height="182" rx="12" fill="#FDFBF5" stroke="#B9975B" stroke-width="2"/>
+    <rect x="20" y="214" width="500" height="42" rx="12" fill="#9A7B3F"/>
+    <rect x="20" y="240" width="500" height="16" fill="#9A7B3F"/>
+    <text x="38" y="242" font-size="20" font-weight="700" fill="#FFFFFF">3. Reference (Object Memory)</text>
+    <text x="502" y="241" font-size="14" font-weight="600" fill="#FEF3C7" text-anchor="end">4 tasks</text>
+    <text x="38" y="282" font-size="15.5" font-weight="600" fill="#334155">"Which identical block or earlier slot was referenced?"</text>
+    <g font-size="15" font-weight="600">
+      <rect x="38" y="300" width="138" height="34" rx="7" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.8"/>
+      <text x="107" y="322" text-anchor="middle" fill="#1E3A8A">PickHighlight†</text>
+      <rect x="186" y="300" width="136" height="34" rx="7" fill="#FEF3C7" stroke="#B9975B" stroke-width="1.8"/>
+      <text x="254" y="322" text-anchor="middle" fill="#78350F">VideoRepick*</text>
+      <rect x="332" y="300" width="170" height="34" rx="7" fill="#FFFFFF" stroke="#CBD5E1"/>
+      <text x="417" y="322" text-anchor="middle" fill="#1E293B">VideoPlaceButton</text>
+      <rect x="38" y="344" width="160" height="34" rx="7" fill="#FFFFFF" stroke="#CBD5E1"/>
+      <text x="118" y="366" text-anchor="middle" fill="#1E293B">VideoPlaceOrder</text>
+      <text x="212" y="366" font-size="13.5" font-weight="600" fill="#475569">π0.5: 17.2%  →  FrameSamp+Modul: 36.3%</text>
+    </g>
   </g>
 
   <!-- Card 4: Imitation -->
-  <rect x="540" y="214" width="500" height="182" rx="10" fill="#FDFBF5" stroke="#B9975B" stroke-width="2"/>
-  <rect x="540" y="214" width="500" height="42" rx="10" fill="#9A7B3F"/>
-  <rect x="540" y="240" width="500" height="16" fill="#9A7B3F"/>
-  <text x="558" y="242" font-size="20" font-weight="700" fill="#FFFFFF">4. Imitation (Procedural Memory)</text>
-  <text x="1022" y="241" font-size="14" font-weight="600" fill="#FEF3C7" text-anchor="end">4 tasks</text>
-  <text x="558" y="282" font-size="15.5" font-weight="600" fill="#334155">"Which demonstrated trajectory or motion must I repeat?"</text>
-  <g font-size="15" font-weight="600">
-    <rect x="558" y="300" width="118" height="34" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
-    <text x="617" y="322" text-anchor="middle" fill="#1E293B">MoveCube</text>
-    <rect x="686" y="300" width="112" height="34" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
-    <text x="742" y="322" text-anchor="middle" fill="#1E293B">InsertPeg</text>
-    <rect x="808" y="300" width="136" height="34" rx="6" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.8"/>
-    <text x="876" y="322" text-anchor="middle" fill="#1E3A8A">PatternLock†</text>
-    <rect x="558" y="344" width="132" height="34" rx="6" fill="#FEF3C7" stroke="#B9975B" stroke-width="1.8"/>
-    <text x="624" y="366" text-anchor="middle" fill="#78350F">RouteStick*</text>
-    <text x="704" y="366" font-size="13.5" font-weight="500" fill="#475569">π0.5: 8.8%  →  FrameSamp+Modul: 51.4%</text>
+  <g class="tax-card c4">
+    <rect x="540" y="214" width="500" height="182" rx="12" fill="#FDFBF5" stroke="#B9975B" stroke-width="2"/>
+    <rect x="540" y="214" width="500" height="42" rx="12" fill="#9A7B3F"/>
+    <rect x="540" y="240" width="500" height="16" fill="#9A7B3F"/>
+    <text x="558" y="242" font-size="20" font-weight="700" fill="#FFFFFF">4. Imitation (Procedural Memory)</text>
+    <text x="1022" y="241" font-size="14" font-weight="600" fill="#FEF3C7" text-anchor="end">4 tasks</text>
+    <text x="558" y="282" font-size="15.5" font-weight="600" fill="#334155">"Which demonstrated trajectory or motion must I repeat?"</text>
+    <g font-size="15" font-weight="600">
+      <rect x="558" y="300" width="118" height="34" rx="7" fill="#FFFFFF" stroke="#CBD5E1"/>
+      <text x="617" y="322" text-anchor="middle" fill="#1E293B">MoveCube</text>
+      <rect x="686" y="300" width="112" height="34" rx="7" fill="#FFFFFF" stroke="#CBD5E1"/>
+      <text x="742" y="322" text-anchor="middle" fill="#1E293B">InsertPeg</text>
+      <rect x="808" y="300" width="136" height="34" rx="7" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.8"/>
+      <text x="876" y="322" text-anchor="middle" fill="#1E3A8A">PatternLock†</text>
+      <rect x="558" y="344" width="132" height="34" rx="7" fill="#FEF3C7" stroke="#B9975B" stroke-width="1.8"/>
+      <text x="624" y="366" text-anchor="middle" fill="#78350F">RouteStick*</text>
+      <text x="704" y="366" font-size="13.5" font-weight="600" fill="#475569">π0.5: 8.8%  →  FrameSamp+Modul: 51.4%</text>
+    </g>
   </g>
 
   <!-- Legend -->

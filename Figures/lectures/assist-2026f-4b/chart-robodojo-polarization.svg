@@ -2,30 +2,36 @@
 <title id="a4b-robodojo-polar-t">RoboDojo-Sim zero-shot capability polarization: GPT-6 Astra vs specialized robot policies</title>
 <desc id="a4b-robodojo-polar-d">Grouped bar chart comparing Success Rate across five axes: Open, Generalization, Memory, Long-Horizon, and Precision.</desc>
 <style>
-  #a4b-robodojo-polar text { font-family: "Source Sans Pro", "Pretendard", sans-serif; }
+  #a4b-robodojo-polar text { font-family: "Source Sans Pro", "Pretendard", sans-serif; font-variant-numeric: tabular-nums; }
   #a4b-robodojo-polar .axis { stroke: #94A3B8; stroke-width: 1.5; }
-  #a4b-robodojo-polar .grid { stroke: #E2E8F0; stroke-width: 1; }
-  #a4b-robodojo-polar .lbl { font-size: 20px; fill: #1E293B; font-weight: 600; }
-  #a4b-robodojo-polar .tick { font-size: 16px; fill: #64748B; }
+  #a4b-robodojo-polar .grid { stroke: #E2E8F0; stroke-width: 1; stroke-dasharray: 4 4; }
+  #a4b-robodojo-polar .lbl { font-size: 19px; fill: #1E293B; font-weight: 600; }
+  #a4b-robodojo-polar .tick { font-size: 15px; fill: #64748B; }
   #a4b-robodojo-polar .val { font-size: 15px; font-weight: 700; }
-  #a4b-robodojo-polar .sub { font-size: 16px; fill: #475569; }
+  #a4b-robodojo-polar .sub { font-size: 15px; fill: #475569; }
 </style>
-<rect width="1120" height="420" fill="#ffffff"/>
+<rect width="1120" height="420" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
 <!-- Legend -->
-<rect x="260" y="14" width="18" height="18" rx="3" fill="#B9975B"/>
-<text x="286" y="30" class="lbl">GPT-6 Astra (zero-shot, 22.5% avg)</text>
-<rect x="615" y="14" width="18" height="18" rx="3" fill="#012169"/>
-<text x="641" y="30" class="lbl">DM0.5 (19.3%)</text>
-<rect x="795" y="14" width="18" height="18" rx="3" fill="#64748B"/>
-<text x="821" y="30" class="lbl">GalaxeaVLA G0.5 (14.9%)</text>
+<rect x="242" y="14" width="18" height="18" rx="4" fill="#B9975B"/>
+<text x="268" y="29" class="lbl">GPT-6 Astra (zero-shot, 22.5% avg)</text>
+<rect x="615" y="14" width="18" height="18" rx="4" fill="#012169"/>
+<text x="641" y="29" class="lbl">DM0.5 (19.3%)</text>
+<rect x="795" y="14" width="18" height="18" rx="4" fill="#64748B"/>
+<text x="821" y="29" class="lbl">GalaxeaVLA G0.5 (14.9%)</text>
+
+<!-- Zone tints: Astra wins left 2, Robot policies win right 2 -->
+<rect class="zone-tint" x="96" y="54" width="386" height="286" rx="10" fill="#FBF5E4" stroke="#EADAB2" stroke-width="1" opacity="0.88"/>
+<text class="zone-tint" x="289" y="77" text-anchor="middle" font-size="16" font-weight="700" fill="#9A7B3F">Semantic / Open Reasoning</text>
+<rect class="zone-tint" x="692" y="54" width="380" height="286" rx="10" fill="#F1F5FA" stroke="#D8E2F0" stroke-width="1" opacity="0.92"/>
+<text class="zone-tint" x="882" y="77" text-anchor="middle" font-size="16" font-weight="700" fill="#012169">Fine Control / Long Horizon</text>
 
 <!-- Grid lines (0% to 50%, y: 340 down to 70 -> 5.4px per %) -->
-<line x1="85" y1="340" x2="1080" y2="340" class="axis"/>
 <line x1="85" y1="286" x2="1080" y2="286" class="grid"/>
 <line x1="85" y1="232" x2="1080" y2="232" class="grid"/>
 <line x1="85" y1="178" x2="1080" y2="178" class="grid"/>
 <line x1="85" y1="124" x2="1080" y2="124" class="grid"/>
 <line x1="85" y1="70" x2="1080" y2="70" class="grid"/>
+<line x1="85" y1="340" x2="1080" y2="340" class="axis"/>
 <text x="74" y="346" text-anchor="end" class="tick">0%</text>
 <text x="74" y="292" text-anchor="end" class="tick">10%</text>
 <text x="74" y="238" text-anchor="end" class="tick">20%</text>
@@ -33,55 +39,49 @@
 <text x="74" y="130" text-anchor="end" class="tick">40%</text>
 <text x="74" y="76" text-anchor="end" class="tick">50%</text>
 
-<!-- Zone tint: Astra wins left 2, Robot policies win right 2 -->
-<rect x="96" y="54" width="385" height="286" rx="8" fill="#FEF9EB" opacity="0.75"/>
-<text x="288" y="76" text-anchor="middle" font-size="16" font-weight="700" fill="#9A7B3F">Semantic / Open Reasoning</text>
-<rect x="692" y="54" width="380" height="286" rx="8" fill="#F1F5F9" opacity="0.8"/>
-<text x="882" y="76" text-anchor="middle" font-size="16" font-weight="700" fill="#012169">Fine Control / Long Horizon</text>
-
 <!-- Group 1: Open (31.0, 2.1, 1.6) -->
-<rect x="120" y="172.6" width="44" height="167.4" rx="4" fill="#B9975B"/>
-<text x="142" y="165" text-anchor="middle" class="val" fill="#9A7B3F">31.0%</text>
-<rect x="168" y="328.7" width="44" height="11.3" rx="3" fill="#012169"/>
-<text x="190" y="321" text-anchor="middle" class="val" fill="#012169">2.1%</text>
-<rect x="216" y="331.4" width="44" height="8.6" rx="3" fill="#64748B"/>
-<text x="238" y="321" text-anchor="middle" class="val" fill="#64748B">1.6%</text>
+<rect class="bar-v g1" x="120" y="172.6" width="44" height="167.4" rx="4" fill="#B9975B"/>
+<text class="val val-fade" x="142" y="164" text-anchor="middle" fill="#9A7B3F">31.0%</text>
+<rect class="bar-v g1" x="168" y="328.7" width="44" height="11.3" rx="3" fill="#012169"/>
+<text class="val val-fade" x="190" y="320" text-anchor="middle" fill="#012169">2.1%</text>
+<rect class="bar-v g1" x="216" y="331.4" width="44" height="8.6" rx="3" fill="#64748B"/>
+<text class="val val-fade" x="238" y="320" text-anchor="middle" fill="#64748B">1.6%</text>
 <text x="190" y="370" text-anchor="middle" class="lbl">Open</text>
 
 <!-- Group 2: Generalization (30.5, 11.0, 12.8) -->
-<rect x="315" y="175.3" width="44" height="164.7" rx="4" fill="#B9975B"/>
-<text x="337" y="167" text-anchor="middle" class="val" fill="#9A7B3F">30.5%</text>
-<rect x="363" y="280.6" width="44" height="59.4" rx="4" fill="#012169"/>
-<text x="385" y="273" text-anchor="middle" class="val" fill="#012169">11.0%</text>
-<rect x="411" y="270.9" width="44" height="69.1" rx="4" fill="#64748B"/>
-<text x="433" y="263" text-anchor="middle" class="val" fill="#64748B">12.8%</text>
+<rect class="bar-v g2" x="315" y="175.3" width="44" height="164.7" rx="4" fill="#B9975B"/>
+<text class="val val-fade" x="337" y="167" text-anchor="middle" fill="#9A7B3F">30.5%</text>
+<rect class="bar-v g2" x="363" y="280.6" width="44" height="59.4" rx="4" fill="#012169"/>
+<text class="val val-fade" x="385" y="272" text-anchor="middle" fill="#012169">11.0%</text>
+<rect class="bar-v g2" x="411" y="270.9" width="44" height="69.1" rx="4" fill="#64748B"/>
+<text class="val val-fade" x="433" y="262" text-anchor="middle" fill="#64748B">12.8%</text>
 <text x="385" y="370" text-anchor="middle" class="lbl">Generalization</text>
 
 <!-- Group 3: Memory (38.7, 47.4, 7.3) -->
-<rect x="512" y="131.0" width="44" height="209.0" rx="4" fill="#B9975B"/>
-<text x="534" y="123" text-anchor="middle" class="val" fill="#9A7B3F">38.7%</text>
-<rect x="560" y="84.0" width="44" height="256.0" rx="4" fill="#012169"/>
-<text x="582" y="76" text-anchor="middle" class="val" fill="#012169">47.4%</text>
-<rect x="608" y="300.6" width="44" height="39.4" rx="4" fill="#64748B"/>
-<text x="630" y="293" text-anchor="middle" class="val" fill="#64748B">7.3%</text>
+<rect class="bar-v g3" x="512" y="131.0" width="44" height="209.0" rx="4" fill="#B9975B"/>
+<text class="val val-fade" x="534" y="122" text-anchor="middle" fill="#9A7B3F">38.7%</text>
+<rect class="bar-v g3" x="560" y="84.0" width="44" height="256.0" rx="4" fill="#012169"/>
+<text class="val val-fade" x="582" y="75" text-anchor="middle" fill="#012169">47.4%</text>
+<rect class="bar-v g3" x="608" y="300.6" width="44" height="39.4" rx="4" fill="#64748B"/>
+<text class="val val-fade" x="630" y="292" text-anchor="middle" fill="#64748B">7.3%</text>
 <text x="582" y="370" text-anchor="middle" class="lbl">Memory</text>
 
 <!-- Group 4: Long-Horizon (8.3, 19.5, 32.3) -->
-<rect x="712" y="295.2" width="44" height="44.8" rx="4" fill="#B9975B"/>
-<text x="734" y="287" text-anchor="middle" class="val" fill="#B91C1C">8.3%</text>
-<rect x="760" y="234.7" width="44" height="105.3" rx="4" fill="#012169"/>
-<text x="782" y="227" text-anchor="middle" class="val" fill="#012169">19.5%</text>
-<rect x="808" y="165.6" width="44" height="174.4" rx="4" fill="#64748B"/>
-<text x="830" y="158" text-anchor="middle" class="val" fill="#475569">32.3%</text>
+<rect class="bar-v g4" x="712" y="295.2" width="44" height="44.8" rx="4" fill="#B9975B"/>
+<text class="val val-fade" x="734" y="286" text-anchor="middle" fill="#B91C1C">8.3%</text>
+<rect class="bar-v g4" x="760" y="234.7" width="44" height="105.3" rx="4" fill="#012169"/>
+<text class="val val-fade" x="782" y="226" text-anchor="middle" fill="#012169">19.5%</text>
+<rect class="bar-v g4" x="808" y="165.6" width="44" height="174.4" rx="4" fill="#64748B"/>
+<text class="val val-fade" x="830" y="157" text-anchor="middle" fill="#475569">32.3%</text>
 <text x="782" y="370" text-anchor="middle" class="lbl">Long-Horizon</text>
 
 <!-- Group 5: Precision (4.0, 16.8, 20.4) -->
-<rect x="908" y="318.4" width="44" height="21.6" rx="3" fill="#B9975B"/>
-<text x="930" y="310" text-anchor="middle" class="val" fill="#B91C1C">4.0%</text>
-<rect x="956" y="249.3" width="44" height="90.7" rx="4" fill="#012169"/>
-<text x="978" y="241" text-anchor="middle" class="val" fill="#012169">16.8%</text>
-<rect x="1004" y="229.8" width="44" height="110.2" rx="4" fill="#64748B"/>
-<text x="1026" y="222" text-anchor="middle" class="val" fill="#475569">20.4%</text>
+<rect class="bar-v g5" x="908" y="318.4" width="44" height="21.6" rx="3" fill="#B9975B"/>
+<text class="val val-fade" x="930" y="309" text-anchor="middle" fill="#B91C1C">4.0%</text>
+<rect class="bar-v g5" x="956" y="249.3" width="44" height="90.7" rx="4" fill="#012169"/>
+<text class="val val-fade" x="978" y="240" text-anchor="middle" fill="#012169">16.8%</text>
+<rect class="bar-v g5" x="1004" y="229.8" width="44" height="110.2" rx="4" fill="#64748B"/>
+<text class="val val-fade" x="1026" y="221" text-anchor="middle" fill="#475569">20.4%</text>
 <text x="978" y="370" text-anchor="middle" class="lbl">Precision</text>
 
 <text x="580" y="405" text-anchor="middle" class="sub">RoboDojo-Sim (42 tasks, 2,100 trials, Sep 2026 snapshot) · GPT-5.5 avg: 0.88%, π0.5 avg: 6.91%</text>

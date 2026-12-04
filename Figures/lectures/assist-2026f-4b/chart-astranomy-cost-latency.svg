@@ -2,62 +2,65 @@
 <title id="a4b-astranomy-cost-t">Astranomy latency and API cost paradox</title>
 <desc id="a4b-astranomy-cost-d">Two-panel chart showing 400x latency gap on log scale and per-episode API cost up to $36.40.</desc>
 <style>
-  #a4b-astranomy-cost text { font-family: "Source Sans Pro", "Pretendard", sans-serif; }
-  #a4b-astranomy-cost .hdr { font-size: 23px; fill: #012169; font-weight: 700; }
-  #a4b-astranomy-cost .lbl { font-size: 19px; fill: #1E293B; font-weight: 600; }
+  #a4b-astranomy-cost text { font-family: "Source Sans Pro", "Pretendard", sans-serif; font-variant-numeric: tabular-nums; }
+  #a4b-astranomy-cost .hdr { font-size: 22px; fill: #012169; font-weight: 700; }
+  #a4b-astranomy-cost .lbl { font-size: 18.5px; fill: #1E293B; font-weight: 600; }
   #a4b-astranomy-cost .val { font-size: 19px; font-weight: 700; }
-  #a4b-astranomy-cost .sub { font-size: 16px; fill: #64748B; }
+  #a4b-astranomy-cost .sub { font-size: 15.5px; fill: #64748B; }
 </style>
-<rect width="1120" height="390" fill="#ffffff"/>
+<rect width="1120" height="390" fill="#FFFFFF"/>
 
 <!-- Left panel: Latency per call (log scale visual) -->
-<rect x="20" y="14" width="530" height="356" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
-<text x="285" y="50" text-anchor="middle" class="hdr">Latency per Action Call (log scale)</text>
+<rect x="16" y="10" width="534" height="368" rx="12" fill="#F8FAFC" stroke="#DCE4F0" stroke-width="1.5"/>
+<rect x="16" y="10" width="534" height="5" rx="2.5" fill="#012169"/>
+<text x="283" y="48" text-anchor="middle" class="hdr">Latency per Action Call (log scale)</text>
 
-<text x="44" y="106" class="lbl">π0.5 (VLA)</text>
-<rect x="195" y="84" width="44" height="32" rx="4" fill="#012169"/>
-<text x="250" y="107" class="val" fill="#012169">47 ms</text>
-<text x="330" y="107" class="sub">(4.6% walltime)</text>
+<text x="40" y="106" class="lbl">π0.5 (VLA)</text>
+<rect class="bar-h r1" x="192" y="84" width="44" height="32" rx="5" fill="#012169"/>
+<text class="val val-fade" x="247" y="107" fill="#012169">47 ms</text>
+<text class="sub val-fade" x="322" y="107">(4.6% walltime)</text>
 
-<text x="44" y="166" class="lbl">Cosmos3-Nano</text>
-<rect x="195" y="144" width="128" height="32" rx="4" fill="#3B5998"/>
-<text x="334" y="167" class="val" fill="#012169">714 ms</text>
-<text x="412" y="167" class="sub">(25.6%)</text>
+<text x="40" y="166" class="lbl">Cosmos3-Nano</text>
+<rect class="bar-h r2" x="192" y="144" width="128" height="32" rx="5" fill="#3B5998"/>
+<text class="val val-fade" x="331" y="167" fill="#012169">714 ms</text>
+<text class="sub val-fade" x="408" y="167">(25.6%)</text>
 
-<text x="44" y="226" class="lbl">Astra Agentic</text>
-<rect x="195" y="204" width="234" height="32" rx="4" fill="#B9975B"/>
-<text x="440" y="227" class="val" fill="#B91C1C">13.37 s</text>
+<text x="40" y="226" class="lbl">Astra Agentic</text>
+<rect class="bar-h r3" x="192" y="204" width="234" height="32" rx="5" fill="#B9975B"/>
+<text class="val val-fade" x="437" y="227" fill="#B91C1C">13.37 s</text>
 
-<text x="44" y="286" class="lbl">Astra Direct</text>
-<rect x="195" y="264" width="256" height="32" rx="4" fill="#B91C1C"/>
-<text x="462" y="287" class="val" fill="#B91C1C">18.56 s</text>
+<text x="40" y="286" class="lbl">Astra Direct</text>
+<rect class="bar-h r4" x="192" y="264" width="256" height="32" rx="5" fill="#B91C1C"/>
+<text class="val val-fade" x="459" y="287" fill="#B91C1C">18.56 s</text>
 
-<text x="285" y="338" text-anchor="middle" font-size="17" font-weight="600" fill="#B91C1C">~400x slower · 95-98% of episode spent waiting</text>
+<rect x="44" y="320" width="478" height="34" rx="8" fill="#FEF2F2" stroke="#FECACA" stroke-width="1"/>
+<text x="283" y="343" text-anchor="middle" font-size="16.5" font-weight="700" fill="#B91C1C">~400x slower · 95-98% of episode spent waiting</text>
 
 <!-- Right panel: Cost per successful episode -->
-<rect x="570" y="14" width="530" height="356" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
-<text x="835" y="50" text-anchor="middle" class="hdr">API Cost per Successful Episode</text>
+<rect x="570" y="10" width="534" height="368" rx="12" fill="#FBF8F1" stroke="#E3D2AE" stroke-width="1.5"/>
+<rect x="570" y="10" width="534" height="5" rx="2.5" fill="#B9975B"/>
+<text x="837" y="48" text-anchor="middle" class="hdr">API Cost per Successful Episode</text>
 
 <!-- 3 vertical bars (max $40 -> y: 292 down to 92 -> 5px/$) -->
-<line x1="620" y1="292" x2="1055" y2="292" stroke="#94A3B8" stroke-width="1.5"/>
+<line x1="618" y1="292" x2="1056" y2="292" stroke="#94A3B8" stroke-width="1.5"/>
 
 <!-- Direct: $1.96 (160k tokens) -->
-<rect x="655" y="282.2" width="90" height="9.8" rx="3" fill="#012169"/>
-<text x="700" y="270" text-anchor="middle" class="val" fill="#012169">$1.96</text>
-<text x="700" y="246" text-anchor="middle" class="sub">160k tok</text>
+<rect class="bar-v g1" x="655" y="282.2" width="90" height="9.8" rx="3" fill="#012169"/>
+<text class="val val-fade" x="700" y="270" text-anchor="middle" fill="#012169">$1.96</text>
+<text class="sub val-fade" x="700" y="246" text-anchor="middle">160k tok</text>
 <text x="700" y="318" text-anchor="middle" class="lbl">Direct</text>
 
 <!-- Orchestrated: $17.72 (11.0M tokens) -->
-<rect x="795" y="203.4" width="90" height="88.6" rx="4" fill="#B9975B"/>
-<text x="840" y="191" text-anchor="middle" class="val" fill="#9A7B3F">$17.72</text>
-<text x="840" y="168" text-anchor="middle" class="sub">11.0M tok</text>
+<rect class="bar-v g2" x="795" y="203.4" width="90" height="88.6" rx="5" fill="#B9975B"/>
+<text class="val val-fade" x="840" y="191" text-anchor="middle" fill="#9A7B3F">$17.72</text>
+<text class="sub val-fade" x="840" y="168" text-anchor="middle">11.0M tok</text>
 <text x="840" y="318" text-anchor="middle" class="lbl">Orchestrated</text>
 
 <!-- Agentic: $36.40 (30.9M tokens) -->
-<rect x="935" y="110.0" width="90" height="182.0" rx="4" fill="#B91C1C"/>
-<text x="980" y="98" text-anchor="middle" class="val" fill="#B91C1C">$36.40</text>
-<text x="980" y="76" text-anchor="middle" class="sub">30.9M tok</text>
+<rect class="bar-v g3" x="935" y="110.0" width="90" height="182.0" rx="5" fill="#B91C1C"/>
+<text class="val val-fade" x="980" y="98" text-anchor="middle" fill="#B91C1C">$36.40</text>
+<text class="sub val-fade" x="980" y="76" text-anchor="middle">30.9M tok</text>
 <text x="980" y="318" text-anchor="middle" class="lbl">Agentic</text>
 
-<text x="835" y="352" text-anchor="middle" class="sub">Yogurt pick-and-place: 5.2 s robot motion vs 3:57 min walltime</text>
+<text x="837" y="354" text-anchor="middle" class="sub">Yogurt pick-and-place: 5.2 s robot motion vs 3:57 min walltime</text>
 </svg>
