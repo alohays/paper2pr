@@ -20,3 +20,11 @@ figures:
     source: generated with qrencode for course Colab Lab 2 (2D Mini-RoboMME Memory Harness)
     licence: repo
     third_party: false
+  - file: robomme-leaderboard-sep2026.png
+    source: RoboMME
+    licence: public leaderboard screenshot, shown with attribution
+    third_party: true
+  - file: robomme-press-zdnet.png
+    source: ZDNet Korea
+    licence: press article excerpt, educational quotation
+    third_party: true

@@ -303,3 +303,76 @@
     transform: none !important;
   }
 }
+
+/* ---------- MaumAI RoboMME #1 Evidence Slide (Decks 4b, 5, Lab) ---------- */
+.reveal .slides section .robomme-proof-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 2px 0 12px;
+}
+.reveal .slides section .rp-kpi {
+  background: #F4F7FC;
+  border: 1.5px solid #D3DFEF;
+  border-radius: 10px;
+  padding: 8px 14px;
+  text-align: left;
+}
+.reveal .slides section .rp-kpi.is-gold {
+  background: #FBF8F1;
+  border-color: #D8B979;
+}
+.reveal .slides section .rp-kpi-val {
+  font-size: 0.66em;
+  font-weight: 800;
+  color: #012169;
+  line-height: 1.15;
+}
+.reveal .slides section .rp-kpi.is-gold .rp-kpi-val {
+  color: #8A6A2E;
+}
+.reveal .slides section .rp-kpi-label {
+  font-size: 0.35em;
+  font-weight: 600;
+  color: #475569;
+  margin-top: 2px;
+  line-height: 1.2;
+}
+.reveal .slides section .robomme-proof-grid {
+  display: grid;
+  grid-template-columns: 1.04fr 0.96fr;
+  gap: 16px;
+  align-items: stretch;
+}
+.reveal .slides section .rp-card {
+  background: #FFFFFF;
+  border: 1.5px solid #CBD7E8;
+  border-radius: 12px;
+  padding: 8px 10px;
+  box-shadow: 0 6px 18px rgba(1, 33, 105, 0.06);
+  display: flex;
+  flex-direction: column;
+}
+.reveal .slides section .rp-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 0.34em;
+  font-weight: 700;
+  color: #012169;
+  margin-bottom: 6px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid #E2E8F0;
+}
+.reveal .slides section .rp-card-head span:last-child {
+  font-weight: 600;
+  color: #64748B;
+}
+.reveal .slides section .rp-card img {
+  width: 100%;
+  height: 360px;
+  object-fit: contain;
+  margin: 0 auto;
+  border-radius: 5px;
+  display: block;
+}

@@ -1271,6 +1271,46 @@ NVIDIA, Jun 2026: action tuning uses 9 ZFLOPs; full video pretraining uses 50+ Z
 {{< video-caption worv-bobcat-loader >}}
 
 
+## MaumAI WoRV: RoboMME #1 & World-Model leap
+
+```{=html}
+<div class="robomme-proof-strip assist-stagger">
+  <div class="rp-kpi is-gold">
+    <div class="rp-kpi-val">60.83% (#1 · Sep 2026)</div>
+    <div class="rp-kpi-label">Official RoboMME leaderboard (22 ranked rows)</div>
+  </div>
+  <div class="rp-kpi">
+    <div class="rp-kpi-val">+16.32 pp vs. #2 · 3.4&times; &pi;0.5</div>
+    <div class="rp-kpi-label">1st in 3 of 4 suites: Counting · Permanence · Reference</div>
+  </div>
+  <div class="rp-kpi">
+    <div class="rp-kpi-val">67.42% / 67.44% (Oct 2026)</div>
+    <div class="rp-kpi-label">PonderPounce-WM: +World Model (sim / real robot)</div>
+  </div>
+</div>
+<div class="robomme-proof-grid assist-stagger">
+  <div class="rp-card">
+    <div class="rp-card-head">
+      <span>Official RoboMME Leaderboard</span>
+      <span>Snapshot · Sep 29, 2026</span>
+    </div>
+    <img src="../../Figures/lectures/assist-2026f-lab/robomme-leaderboard-sep2026.png" alt="Official RoboMME leaderboard snapshot from September 29 2026 showing PonderPounce-9B ranked first at 60.83 percent">
+  </div>
+  <div class="rp-card">
+    <div class="rp-card-head">
+      <span>Press Coverage · ZDNet Korea</span>
+      <span>Oct 29, 2026</span>
+    </div>
+    <img src="../../Figures/lectures/assist-2026f-lab/robomme-press-zdnet.png" alt="ZDNet Korea article from October 29 2026 covering MaumAI RoboMME first-place record and PonderPounce-WM world model upgrade">
+  </div>
+</div>
+```
+
+::: {.footnote}
+Sources: [RoboMME Leaderboard](https://robomme.github.io/leaderboard.html) (Sep 29, 2026) · [PonderPounce](https://arxiv.org/abs/2608.24115) · [ZDNet Korea](https://zdnet.co.kr/view/?no=20261029161540) (Oct 29, 2026). Surpassed Nov 2026.
+:::
+
+
 ## CostNav: navigation as unit economics
 
 {{< video-card worv-costnav-teaser >}}
