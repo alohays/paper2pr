@@ -1,0 +1,131 @@
+/* assist-2026f-hackathon.css — Editorial styles for Physical AI Hackathon Guide (FetchSpot edition) */
+
+/* Shared KPI & schedule chips */
+.chips { display: flex; gap: 0.50em; justify-content: center; margin-top: 0.38em; flex-wrap: wrap; }
+.chip-light { background: #F2F5FA; border-left: 4px solid #012169; border-radius: 0 8px 8px 0; color: #1E293B; padding: 0.30em 0.68em; font-size: 0.42em; font-weight: 400; text-align: left; line-height: 1.30; box-shadow: 0 2px 8px rgba(1,33,105,0.05); }
+.chip-light b { display: block; font-size: 1.48em; font-weight: 700; color: #012169; letter-spacing: -0.02em; }
+.chip-gold { background: #FAF6EC; border-left: 4px solid #B9975B; border-radius: 0 8px 8px 0; color: #1E293B; padding: 0.30em 0.68em; font-size: 0.42em; font-weight: 400; text-align: left; line-height: 1.30; box-shadow: 0 2px 8px rgba(185,151,91,0.08); }
+.chip-gold b { display: block; font-size: 1.48em; font-weight: 700; color: #8A6A2E; letter-spacing: -0.02em; }
+
+/* Slide 2: Permission / No-Pressure Contrast */
+.perm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.55em; width: 100%; margin: 0.22em 0 0.42em; }
+.perm-card { background: #F8FAFC; border: 1.5px solid #CBD5E1; border-top: 4px solid #94A3B8; border-radius: 12px; padding: 0.46em 0.56em; text-align: left; box-shadow: 0 6px 18px rgba(15,23,42,0.04); }
+.perm-card.is-yes { background: #FBF8F1; border-color: #DFC793; border-top-color: #B9975B; }
+.perm-k { font-size: 0.35em; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: #64748B; margin-bottom: 0.14em; }
+.perm-card.is-yes .perm-k { color: #8A6A2E; }
+.perm-h { font-size: 0.50em; font-weight: 700; color: #0F172A; margin-bottom: 0.24em; }
+.perm-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0.22em; }
+.perm-list li { font-size: 0.39em; color: #334155; line-height: 1.32; padding-left: 1.25em; position: relative; }
+.perm-list li::before { content: "\2715"; position: absolute; left: 0; font-weight: 800; color: #94A3B8; }
+.perm-card.is-yes .perm-list li::before { content: "\2713"; color: #15803D; }
+
+/* Slide 3: Proportional Rubric Bar + 3 Takeaways */
+.rubric-bar { display: flex; width: 100%; border-radius: 10px; overflow: hidden; margin: 0.16em 0 0.42em; font-size: 0.40em; font-weight: 700; color: #FFFFFF; box-shadow: 0 4px 14px rgba(15,23,42,0.09); }
+.rb-idea { width: 50%; background: #012169; padding: 0.38em 0.4em; text-align: center; }
+.rb-tech { width: 30%; background: #2B509A; padding: 0.38em 0.4em; text-align: center; }
+.rb-demo { width: 20%; background: #B9975B; padding: 0.38em 0.4em; text-align: center; color: #0F172A; }
+
+.three-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.46em; width: 100%; margin: 0.16em 0 0.34em; }
+.tc-card { background: #F8FAFC; border: 1px solid #CBD5E1; border-top: 4px solid #012169; border-radius: 11px; padding: 0.44em 0.50em; text-align: left; box-shadow: 0 4px 12px rgba(15,23,42,0.04); }
+.tc-card.is-gold { background: #FBF8F1; border-color: #DFC793; border-top-color: #B9975B; }
+.tc-tag { font-size: 0.33em; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #012169; }
+.tc-card.is-gold .tc-tag { color: #8A6A2E; }
+.tc-title { font-size: 0.47em; font-weight: 700; color: #0F172A; margin: 0.14em 0 0.14em; line-height: 1.2; }
+.tc-body { font-size: 0.37em; color: #334155; line-height: 1.34; }
+
+/* Slide 4: FetchSpot Service Framing */
+.case-hero { display: grid; grid-template-columns: 1.25fr 1fr; gap: 0.52em; align-items: stretch; width: 100%; margin: 0.18em 0 0.34em; }
+.case-story { background: #F8FAFC; border: 1.5px solid #CBD5E1; border-left: 5px solid #012169; border-radius: 0 12px 12px 0; padding: 0.46em 0.56em; text-align: left; display: flex; flex-direction: column; justify-content: space-between; gap: 0.28em; }
+.case-quote { font-size: 0.52em; font-weight: 800; color: #012169; line-height: 1.24; }
+.case-sub { font-size: 0.38em; color: #334155; line-height: 1.36; }
+.case-pill-row { display: flex; gap: 0.35em; flex-wrap: wrap; }
+.case-pill { background: #E8EDF5; color: #012169; font-size: 0.32em; font-weight: 700; padding: 0.18em 0.55em; border-radius: 99px; }
+.case-pill.gold { background: #F5E9D0; color: #7C5C20; }
+.case-stack { display: flex; flex-direction: column; gap: 0.28em; justify-content: center; }
+.cs-row { background: #FFFFFF; border: 1px solid #CBD5E1; border-left: 4px solid #B9975B; border-radius: 0 9px 9px 0; padding: 0.30em 0.48em; text-align: left; }
+.cs-row b { display: block; font-size: 0.40em; color: #012169; margin-bottom: 0.06em; }
+.cs-row span { font-size: 0.35em; color: #475569; line-height: 1.28; display: block; }
+
+/* Slide 5: Dual-Loop Architecture */
+.dual-loop { display: grid; grid-template-columns: 1fr auto 1fr; gap: 0.40em; align-items: stretch; width: 100%; margin: 0.16em 0 0.34em; }
+.dl-panel { background: #F4F7FB; border: 1.5px solid #012169; border-radius: 12px; padding: 0.44em 0.54em; text-align: left; display: flex; flex-direction: column; gap: 0.22em; }
+.dl-panel.is-gold { background: #FBF8F1; border-color: #B9975B; }
+.dl-badge { display: inline-block; align-self: flex-start; font-size: 0.32em; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; background: #012169; color: #FFFFFF; padding: 0.14em 0.56em; border-radius: 99px; }
+.dl-panel.is-gold .dl-badge { background: #9A7B3F; }
+.dl-head { font-size: 0.49em; font-weight: 700; color: #0F172A; }
+.dl-steps { display: flex; flex-direction: column; gap: 0.18em; }
+.dl-step { background: #FFFFFF; border: 1px solid #DCE4F0; border-radius: 7px; padding: 0.24em 0.38em; font-size: 0.36em; color: #1E293B; line-height: 1.3; }
+.dl-step strong { color: #012169; }
+.dl-panel.is-gold .dl-step strong { color: #8A6A2E; }
+.dl-hub { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.14em; background: #012169; color: #FFFFFF; border-radius: 12px; padding: 0.42em 0.36em; width: 4.0em; text-align: center; box-shadow: 0 6px 16px rgba(1,33,105,0.16); }
+.dl-hub-ico { font-size: 0.55em; color: #E4C27A; font-weight: 800; }
+.dl-hub-t { font-size: 0.35em; font-weight: 800; color: #FFFFFF; line-height: 1.22; }
+.dl-hub-s { font-size: 0.29em; color: #CBD5E1; line-height: 1.25; }
+
+/* Slide 6 & 7: Full-Focus Demo Video Stage (exact 16:9 fit for 438px height -> zero pillarbox) */
+.demo-video-frame { width: 780px; max-width: 86%; margin: 0.04em auto 0.16em; border-radius: 12px; overflow: hidden; border: 2px solid #012169; box-shadow: 0 12px 28px rgba(1,33,105,0.14); background: #0B1426; }
+.demo-video-frame.is-gold { border-color: #B9975B; }
+.demo-video-frame video { width: 100%; display: block; aspect-ratio: 16 / 9; object-fit: cover; }
+.demo-cap-strip { display: flex; justify-content: space-between; align-items: center; width: 780px; max-width: 86%; margin: 0 auto; font-size: 0.34em; color: #475569; gap: 0.5em; }
+.demo-cap-strip strong { color: #012169; }
+.demo-live-pill { background: #FBF6EA; border: 1px solid #DFC793; color: #8A6A2E; font-weight: 700; padding: 0.14em 0.56em; border-radius: 99px; white-space: nowrap; }
+
+/* Slide 8: Zero Hand-Coding Behind the Curtain */
+.behind-grid { display: grid; grid-template-columns: 1.05fr 1.25fr; gap: 0.48em; width: 100%; margin: 0.16em 0 0.30em; align-items: stretch; }
+.prompt-card { background: #0B1936; color: #F1F5F9; border-radius: 12px; padding: 0.44em 0.52em; text-align: left; border-top: 4px solid #B9975B; box-shadow: 0 8px 22px rgba(1,33,105,0.16); display: flex; flex-direction: column; justify-content: space-between; }
+.pc-label { font-size: 0.32em; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #E4C27A; margin-bottom: 0.16em; }
+.pc-lines { font-family: ui-monospace, Menlo, monospace; font-size: 0.33em; line-height: 1.44; color: #E2E8F0; background: rgba(255,255,255,0.06); border-radius: 8px; padding: 0.42em 0.48em; }
+.pc-lines b { color: #FDE68A; }
+.pc-meta { font-size: 0.32em; color: #94A3B8; margin-top: 0.22em; }
+.ai-did-card { background: #F8FAFC; border: 1.5px solid #CBD5E1; border-radius: 12px; padding: 0.42em 0.52em; text-align: left; display: flex; flex-direction: column; gap: 0.20em; justify-content: center; }
+.ad-head { font-size: 0.44em; font-weight: 700; color: #012169; margin-bottom: 0.04em; }
+.ad-row { display: grid; grid-template-columns: 3.1em 1fr; gap: 0.35em; align-items: center; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 7px; padding: 0.22em 0.36em; }
+.ad-badge { font-size: 0.30em; font-weight: 800; text-align: center; padding: 0.14em 0.28em; border-radius: 6px; background: #E8EDF5; color: #012169; }
+.ad-row.is-human .ad-badge { background: #F5E9D0; color: #8A6A2E; }
+.ad-text { font-size: 0.35em; color: #1E293B; line-height: 1.28; }
+
+/* Slide 9: 3-Tier Demo Menu */
+.tier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.45em; width: 100%; margin: 0.16em 0 0.32em; }
+.tier-card { background: #F8FAFC; border: 1.5px solid #CBD5E1; border-top: 4px solid #012169; border-radius: 12px; padding: 0.44em 0.48em; text-align: left; display: flex; flex-direction: column; gap: 0.16em; }
+.tier-card.is-gold { background: #FBF8F1; border-color: #DFC793; border-top-color: #B9975B; }
+.tier-lvl { font-size: 0.33em; font-weight: 800; color: #FFFFFF; background: #012169; align-self: flex-start; padding: 0.12em 0.52em; border-radius: 99px; }
+.tier-card.is-gold .tier-lvl { background: #9A7B3F; }
+.tier-name { font-size: 0.47em; font-weight: 700; color: #0F172A; line-height: 1.2; }
+.tier-who { font-size: 0.34em; font-weight: 700; color: #2B509A; }
+.tier-card.is-gold .tier-who { color: #8A6A2E; }
+.tier-desc { font-size: 0.35em; color: #334155; line-height: 1.34; }
+.tier-ex { font-size: 0.33em; color: #475569; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 6px; padding: 0.24em 0.34em; margin-top: auto; line-height: 1.3; }
+
+/* Slide 10: Copy-Paste Kickoff Prompt Template */
+.starter-box { background: #0B1936; color: #F8FAFC; border-radius: 12px; border-left: 6px solid #B9975B; padding: 0.46em 0.62em; text-align: left; width: 100%; box-sizing: border-box; margin: 0.14em 0 0.30em; box-shadow: 0 10px 24px rgba(1,33,105,0.15); }
+.sb-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.20em; }
+.sb-title { font-size: 0.36em; font-weight: 800; color: #E4C27A; letter-spacing: 0.05em; text-transform: uppercase; }
+.sb-tools { font-size: 0.31em; color: #94A3B8; }
+.sb-code { font-family: ui-monospace, Menlo, monospace; font-size: 0.36em; line-height: 1.48; color: #E2E8F0; }
+.sb-code b { color: #7DD3FC; }
+.sb-code em { color: #FDE68A; font-style: normal; font-weight: 700; }
+
+/* Slide 11: 5-Day Sprint Timeline */
+.sprint-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.42em; width: 100%; margin: 0.18em 0 0.36em; }
+.sp-card { background: #F8FAFC; border: 1px solid #CBD5E1; border-top: 4px solid #012169; border-radius: 10px; padding: 0.42em 0.46em; text-align: left; }
+.sp-card.is-gold { background: #FBF8F1; border-color: #DFC793; border-top-color: #B9975B; }
+.sp-day { font-size: 0.35em; font-weight: 800; color: #012169; }
+.sp-card.is-gold .sp-day { color: #8A6A2E; }
+.sp-title { font-size: 0.45em; font-weight: 700; color: #0F172A; margin: 0.14em 0 0.12em; line-height: 1.2; }
+.sp-desc { font-size: 0.35em; color: #475569; line-height: 1.32; }
+
+/* Stagger entrance animation synced with assist-motion.css */
+.reveal .slides section.present .perm-card,
+.reveal .slides section.present .tc-card,
+.reveal .slides section.present .tier-card,
+.reveal .slides section.present .sp-card {
+  animation: assistFadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.reveal .slides section.present .perm-card:nth-child(2),
+.reveal .slides section.present .tc-card:nth-child(2),
+.reveal .slides section.present .tier-card:nth-child(2),
+.reveal .slides section.present .sp-card:nth-child(2) { animation-delay: 0.08s; }
+.reveal .slides section.present .tc-card:nth-child(3),
+.reveal .slides section.present .tier-card:nth-child(3),
+.reveal .slides section.present .sp-card:nth-child(3) { animation-delay: 0.16s; }
+.reveal .slides section.present .sp-card:nth-child(4) { animation-delay: 0.24s; }

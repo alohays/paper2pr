@@ -1,0 +1,10 @@
+# Figure provenance manifest for assist-2026f-hackathon
+figures:
+  - file: fetchspot-patrol-poster.jpg
+    source: own work rendered in MuJoCo using mujoco_menagerie Spot Arm (BSD-3-Clause) and RoboCasa textures (MIT)
+    licence: repo
+    third_party: false
+  - file: fetchspot-fetch-poster.jpg
+    source: own work rendered in MuJoCo using mujoco_menagerie Spot Arm (BSD-3-Clause) and RoboCasa textures (MIT)
+    licence: repo
+    third_party: false

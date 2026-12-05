@@ -1,0 +1,293 @@
+---
+title: "Physical AI Hackathon Guide"
+subtitle: "aSSIST MBA · Build with AI Agents & FetchSpot Example"
+author: Yunsung Lee
+institute: WoRV / MaumAI
+date: "2026-12-05"
+title-slide-attributes:
+  data-background-gradient: "linear-gradient(180deg, #ffffff 0%, #E8EDF5 100%)"
+format:
+  revealjs:
+    theme: [default, ../clean-academic.scss]
+    css: [assist-motion.css, assist-2026f-hackathon.css]
+bibliography: ../../Bibliography_base.bib
+---
+
+## Lower the bar: any AI-built output counts
+
+```{=html}
+<div class="perm-grid">
+  <div class="perm-card">
+    <div class="perm-k">Not Expected</div>
+    <div class="perm-h">Leave robotics perfection behind</div>
+    <ul class="perm-list">
+      <li>No production-grade code or clean software engineering</li>
+      <li>No RL policy training, GPU cluster, or real robot hardware</li>
+      <li>No hand-coded control loops or math derivations from scratch</li>
+      <li>No pretending a concept prototype is a commercial product</li>
+    </ul>
+  </div>
+  <div class="perm-card is-yes">
+    <div class="perm-k">Encouraged</div>
+    <div class="perm-h">Ship anything your AI agent produces</div>
+    <ul class="perm-list">
+      <li>A Colab notebook modified from Lab 1 or Lab 2</li>
+      <li>A 2D or 3D simulation clip built by Claude, Codex, Cursor, or Gemini</li>
+      <li>An interactive web prototype, VLM prompt harness, or recorded demo</li>
+      <li>Clear honesty about what is simulated vs. what is real</li>
+    </ul>
+  </div>
+</div>
+```
+
+::: {.keybox}
+**Core rule:** judge yourself on clarity of the physical workflow, not lines of code you wrote by hand
+:::
+
+
+## How your team is graded (50 / 30 / 20)
+
+```{=html}
+<div class="rubric-bar">
+  <div class="rb-idea">Idea &amp; Problem Fit · 50%</div>
+  <div class="rb-tech">Tech Feasibility · 30%</div>
+  <div class="rb-demo">Working Slice · 20%</div>
+</div>
+```
+
+```{=html}
+<div class="three-cols">
+  <div class="tc-card">
+    <div class="tc-tag">50% · Strategy</div>
+    <div class="tc-title">One sharp physical bottleneck</div>
+    <div class="tc-body">Pick a real daily or workplace pain point and explain why plain LLM chat or fixed automation fails.</div>
+  </div>
+  <div class="tc-card">
+    <div class="tc-tag">30% · Architecture</div>
+    <div class="tc-title">Honest System 2 / 1 split</div>
+    <div class="tc-body">Name what needs memory or reasoning (System 2), what needs motor control (System 1), and where unit economics break.</div>
+  </div>
+  <div class="tc-card is-gold">
+    <div class="tc-tag">20% · Tangible Proof</div>
+    <div class="tc-title">One repeatable AI-built loop</div>
+    <div class="tc-body">Even a 15-second working simulation or interactive prompt demo beats 20 slides of unbuilt hype.</div>
+  </div>
+</div>
+```
+
+
+## Reference example: FetchSpot ("Where's It?")
+
+```{=html}
+<div class="case-hero">
+  <div class="case-story">
+    <div class="case-quote">"Where did I leave the TV remote? Go fetch it!"</div>
+    <div class="case-sub">Every household wastes minutes searching for small misplaced items (remote, car keys, eyeglasses, mug, phone). Plain smart speakers cannot see inside rooms, remember where objects moved, or bring them to your hand.</div>
+    <div class="case-pill-row">
+      <span class="case-pill">Boston Dynamics Spot + Arm</span>
+      <span class="case-pill">RoboCasa Kitchen + Living</span>
+      <span class="case-pill gold">3D Object Memory</span>
+      <span class="case-pill gold">Companion UX</span>
+    </div>
+  </div>
+  <div class="case-stack">
+    <div class="cs-row">
+      <b>Idle Mode · Companion Patrol</b>
+      <span>Roams the apartment, greets the owner playfully, and continuously scans rooms.</span>
+    </div>
+    <div class="cs-row">
+      <b>Memory · 3D Localization &amp; Mapping</b>
+      <span>Maintains a persistent 3D semantic map of every household item's last-seen XYZ coordinates.</span>
+    </div>
+    <div class="cs-row">
+      <b>Active Mode · Ask &amp; Fetch</b>
+      <span>Natural-language query triggers instant memory lookup, navigation, arm grasp, and handover.</span>
+    </div>
+  </div>
+</div>
+```
+
+
+## Service architecture: Dual-System + 3D Memory
+
+```{=html}
+<div class="dual-loop">
+  <div class="dl-panel">
+    <span class="dl-badge">Idle Loop · Always On</span>
+    <div class="dl-head">Patrol, Affection &amp; 3D Mapping</div>
+    <div class="dl-steps">
+      <div class="dl-step"><strong>1. Roam home:</strong> Spot patrols RoboCasa kitchen and living room corridors.</div>
+      <div class="dl-step"><strong>2. Companion UX:</strong> Playful bow, wiggle, and wave keep the robot welcome at home.</div>
+      <div class="dl-step"><strong>3. RGB-D scan:</strong> Head camera detects items in FOV and logs 3D world XYZ + confidence.</div>
+    </div>
+  </div>
+  <div class="dl-hub">
+    <div class="dl-hub-ico">3D</div>
+    <div class="dl-hub-t">Semantic Object Memory</div>
+    <div class="dl-hub-s">item · zone · XYZ · conf · time</div>
+  </div>
+  <div class="dl-panel is-gold">
+    <span class="dl-badge">Command Loop · On Demand</span>
+    <div class="dl-head">System 2 Query to System 1 Fetch</div>
+    <div class="dl-steps">
+      <div class="dl-step"><strong>1. NL parse (Sys 2):</strong> Resolves direct or indirect hints ("TV remote", "car keys", "glasses").</div>
+      <div class="dl-step"><strong>2. Memory hit (Sys 2):</strong> Queries 3D map for target XYZ and plans safe room waypoints.</div>
+      <div class="dl-step"><strong>3. Fetch (Sys 1):</strong> Spot trots to furniture, 6-DoF Arm IK grasps item, returns to owner tray.</div>
+    </div>
+  </div>
+</div>
+```
+
+
+## Demo 1: Idle patrol, greeting & 3D Memory build
+
+```{=html}
+<div class="demo-video-frame">
+  <video src="https://github.com/alohays/paper2pr/releases/download/media-assist-2026f-hackathon/fetchspot-patrol-memory.mp4" poster="https://github.com/alohays/paper2pr/releases/download/media-assist-2026f-hackathon/fetchspot-patrol-poster.jpg" controls playsinline muted loop preload="auto"></video>
+</div>
+<div class="demo-cap-strip">
+  <span><strong>Simulation prototype:</strong> MuJoCo Spot + Spot Arm in RoboCasa Kitchen + Living Room (kinematic trot + FOV 3D SLAM).</span>
+  <span class="demo-live-pill">0/5 &#8594; 5/5 Mapped Live</span>
+</div>
+```
+
+
+## Demo 2: "Where is the TV remote? Fetch it!"
+
+```{=html}
+<div class="demo-video-frame is-gold">
+  <video src="https://github.com/alohays/paper2pr/releases/download/media-assist-2026f-hackathon/fetchspot-fetch-remote.mp4" poster="https://github.com/alohays/paper2pr/releases/download/media-assist-2026f-hackathon/fetchspot-fetch-poster.jpg" controls playsinline muted loop preload="auto"></video>
+</div>
+<div class="demo-cap-strip">
+  <span><strong>End-to-end loop:</strong> 3D Memory hit &#8594; obstacle-free nav &#8594; 6-DoF Spot Arm Jacobian IK grasp &#8594; owner handover.</span>
+  <span class="demo-live-pill">Live Mini-App Demo Next</span>
+</div>
+```
+
+
+## Behind the curtain: almost zero hand-coding
+
+```{=html}
+<div class="behind-grid">
+  <div class="prompt-card">
+    <div>
+      <div class="pc-label">What I Actually Wrote (5-Line Idea Brief)</div>
+      <div class="pc-lines">
+        <b>1.</b> MuJoCo runs on MacBook: pick a RoboCasa-style indoor home.<br>
+        <b>2.</b> Add a quadruped + robot arm (Boston Dynamics Spot + Spot Arm).<br>
+        <b>3.</b> Build a "Where's It?" companion dog service (FetchSpot).<br>
+        <b>4.</b> On "Where's the remote? Fetch it!", find, grasp, and deliver.<br>
+        <b>5.</b> Idle mode: roam, greet playfully, and maintain 3D object memory.
+      </div>
+    </div>
+    <div class="pc-meta">No manual XML editing · No hand-written IK math · Pure natural language + visual checks</div>
+  </div>
+  <div class="ai-did-card">
+    <div class="ad-head">Division of Labor: AI Agent vs. Human</div>
+    <div class="ad-row"><span class="ad-badge">AI Agent</span><span class="ad-text">Located official <code>mujoco_menagerie</code> Spot Arm XML and <code>RoboCasa</code> textures</span></div>
+    <div class="ad-row"><span class="ad-badge">AI Agent</span><span class="ad-text">Assembled hybrid Kitchen + Living MJCF scene and calibrated foot contact</span></div>
+    <div class="ad-row"><span class="ad-badge">AI Agent</span><span class="ad-text">Coded trot gait, affection bow, 6-DoF Jacobian IK, 3D HUD, and live web app</span></div>
+    <div class="ad-row"><span class="ad-badge">AI Agent</span><span class="ad-text">Inspected rendered contact sheets, fixed lighting/Z-fighting, and rendered 6 clips</span></div>
+    <div class="ad-row is-human"><span class="ad-badge">Human</span><span class="ad-text"><strong>Only 3 jobs:</strong> pitched the 5-line idea, answered 2 scope questions, checked taste</span></div>
+  </div>
+</div>
+```
+
+
+## Pick your team's demo tier (all 3 can win)
+
+```{=html}
+<div class="tier-grid">
+  <div class="tier-card">
+    <span class="tier-lvl">Level 1 · No-Code / Prompt</span>
+    <div class="tier-name">Colab or VLM Harness</div>
+    <div class="tier-who">Best for strategy-first teams</div>
+    <div class="tier-desc">Adapt Lab 1 or Lab 2 Colab to your industry scenario, or build a multi-frame VLM inspection / memory workflow.</div>
+    <div class="tier-ex"><strong>Example:</strong> Warehouse shelf-count VLM harness or factory safety memory checker in Colab.</div>
+  </div>
+  <div class="tier-card is-gold">
+    <span class="tier-lvl">Level 2 · AI Coding Agent</span>
+    <div class="tier-name">2D / 3D Sim Prototype</div>
+    <div class="tier-who">Just like FetchSpot today</div>
+    <div class="tier-desc">Ask Claude Code, Codex, Cursor, or Gemini to build a lightweight MuJoCo, Pygame, or browser 3D simulation + dashboard.</div>
+    <div class="tier-ex"><strong>Example:</strong> Hospital delivery rover, hotel room-prep bot, or retail restocking sim clip + UI.</div>
+  </div>
+  <div class="tier-card">
+    <span class="tier-lvl">Level 3 · Live Sensor / Video</span>
+    <div class="tier-name">Real-Video System 2 Loop</div>
+    <div class="tier-who">Optional stretch for builders</div>
+    <div class="tier-desc">Feed a smartphone or webcam video of your real workplace into a VLM agent that outputs structured actions and recovery plans.</div>
+    <div class="tier-ex"><strong>Example:</strong> Live kitchen/desk video fed to Gemini or Qwen-VL emitting JSON pick plans + cost log.</div>
+  </div>
+</div>
+```
+
+
+## Copy-paste kickoff prompt for your AI agent
+
+```{=html}
+<div class="starter-box">
+  <div class="sb-top">
+    <span class="sb-title">Hackathon Prototype Kickoff Prompt Template</span>
+    <span class="sb-tools">Works in ChatGPT · Gemini · Claude Code · Codex · Cursor</span>
+  </div>
+  <div class="sb-code">
+    I am preparing a 5-minute <b>MBA Physical AI Hackathon</b> demo.<br>
+    <b>1. Problem:</b> <em>[describe 1 real physical workflow &amp; who hurts]</em><br>
+    <b>2. System 2 (Memory / Plan):</b> <em>[what the robot must remember or decide]</em><br>
+    <b>3. System 1 (Action / Sim):</b> <em>[2D/3D sim, Colab, or web prototype on my laptop]</em><br>
+    <b>4. Constraints:</b> Keep it <b>lightweight &amp; fast</b> (no RL training, no paid APIs required).<br>
+    Use public assets or simple Python/HTML, add a <b>live memory/status panel</b>, and render<br>
+    a 15-second demo clip (or clickable web UI) I can show cleanly in class.<br>
+    <b>First, ask me 3 quick clarifying questions and propose a 30-minute build plan.</b>
+  </div>
+</div>
+```
+
+::: {.chips}
+::: {.chip-light}
+<b>Tip 1 · Ask for a plan first</b>
+Let the agent clarify scope before coding
+:::
+::: {.chip-gold}
+<b>Tip 2 · Show a status HUD</b>
+Expose System 2 memory alongside the sim
+:::
+::: {.chip-light}
+<b>Tip 3 · Record a backup MP4</b>
+Never depend on live Wi-Fi during demos
+:::
+:::
+
+
+## Five-day sprint: today 17:00 to Fri Dec 11
+
+```{=html}
+<div class="sprint-grid">
+  <div class="sp-card is-gold">
+    <div class="sp-day">Today · 16:10 to 17:00</div>
+    <div class="sp-title">1. Half-page plan</div>
+    <div class="sp-desc">Lock 1 physical problem, System 2 / 1 split, and your minimum demo slice. Submit by 17:00.</div>
+  </div>
+  <div class="sp-card">
+    <div class="sp-day">Mon · Dec 7</div>
+    <div class="sp-title">2. Written feedback</div>
+    <div class="sp-desc">Receive tailored instructor feedback on feasibility, scope trimming, and demo tooling.</div>
+  </div>
+  <div class="sp-card">
+    <div class="sp-day">Tue to Thu · Dec 8 to 10</div>
+    <div class="sp-title">3. AI-agent build</div>
+    <div class="sp-desc">Use the kickoff prompt to generate 1 working loop, inspect visually, and record a backup clip.</div>
+  </div>
+  <div class="sp-card is-gold">
+    <div class="sp-day">Fri · Dec 11 · 18:30</div>
+    <div class="sp-title">4. Final demos &amp; Q&amp;A</div>
+    <div class="sp-desc">5 teams present problem, System 2/1 design, unit economics, and 1 live or recorded AI-built slice.</div>
+  </div>
+</div>
+```
+
+::: {.keybox}
+**Remember:** the goal is not to become a robotics coder in 5 days; it is to lead AI agents from a sharp business problem to a tangible Physical AI prototype
+:::
+

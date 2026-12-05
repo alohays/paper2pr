@@ -541,7 +541,7 @@ Sources: [RoboMME Leaderboard](https://robomme.github.io/leaderboard.html) (Sep 
 ```
 
 ::: {.keybox}
-**Tip:** a working Colab simulation or agentic memory harness beats an unbuilt grand vision
+**Tip:** a working AI-agent prototype beats an unbuilt grand vision · <a href="assist-2026f-hackathon.html" target="_blank" rel="noopener noreferrer"><strong>Open Hackathon Guide &amp; FetchSpot Example &#8599;</strong></a>
 :::
 
 

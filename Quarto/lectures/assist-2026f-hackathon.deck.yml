@@ -1,0 +1,26 @@
+profile: lecture
+publish: true
+title: "Physical AI Hackathon Guide: Build with AI Agents"
+landing_group: "assist-2026f"
+landing_heading: "Physical AI: Intelligence in the Real World (aSSIST AI & Strategic Management MBA, 2026 Fall)"
+landing_slot: "Hackathon"
+landing_date: "2026-12-05"
+landing_order: 8
+audience:
+  assumes: none
+  size: "20"
+  description: Working-professional MBA students (aSSIST AI & Strategic Management MBA, 2026-2)
+delivery: hybrid
+duration_min: 15
+video_min: 2
+qa_min: 2
+checks:
+  prior_session_callback: false
+language:
+  slides: en
+  notes: ko
+  korean_allowance: 0
+sources:
+  - https://github.com/google-deepmind/mujoco_menagerie/tree/main/boston_dynamics_spot
+  - https://github.com/robocasa/robocasa
+  - https://mujoco.org/
