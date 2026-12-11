@@ -1,0 +1,13 @@
+figures:
+  - file: report-card.svg
+    source: "Original teaching illustration from Future of Life Institute, AI Safety Index Winter 2026 (Dec 2026)"
+    licence: Repository
+    third_party: false
+  - file: riemann-check.svg
+    source: "Original teaching illustration from L. Alpoge (20 Nov 2026), L. Sernau (25 Nov 2026), and Lean FRO / Mathlib Initiative"
+    licence: Repository
+    third_party: false
+  - file: qr-paper2pr.svg
+    source: "Generated QR code for https://alohays.github.io/paper2pr/"
+    licence: Repository
+    third_party: false

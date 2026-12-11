@@ -1,0 +1,33 @@
+profile: lecture
+publish: true
+title: "Ethics, Safety, Philosophy & Hackathon Demo Day"
+landing_group: "assist-2026f"
+landing_heading: "Physical AI: Intelligence in the Real World (aSSIST AI & Strategic Management MBA, 2026 Fall)"
+landing_slot: "P6"
+landing_date: "2026-12-11"
+landing_order: 9
+audience:
+  assumes: none
+  size: "20"
+  description: "Working-professional MBA students (aSSIST AI & Strategic Management MBA, 2026-2). Integrated Session 4 deck: Opening (5 min), Ethics/Safety/Philosophy lecture (50 min, adapted from DGIST W14 with Dec 11 updates), static Break/Build Sprint idle boards (70 min), 5-team Pitch Timer & Q&A showcase slides (75 min), and Course Wrap-up (10 min)."
+delivery: hybrid
+duration_min: 225
+video_min: 2
+qa_min: 35
+language:
+  slides: en
+  notes: ko
+  # Strictly reserved for original Korean student team names (with English glosses)
+  korean_allowance: 40
+sources:
+  - "https://alpo.ge/remark.pdf"
+  - "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/"
+  - "https://www.nature.com/articles/d41586-026-03812-7"
+  - "https://futureoflife.org/"
+  - "https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment"
+  - "https://www.anthropic.com/research/alignment-faking"
+  - "https://waymo.com/safety/impact"
+  - "https://ifr.org/ifr-press-releases/news/robot-density-surges-in-europe-asia-and-americas"
+  - "https://arxiv.org/abs/2506.01353"
+  - "https://newsroom.ucla.edu/releases/ai-brain-computer-interface-interprets-user-intent-ucla"
+  - "/Users/iyunseong/Documents/vault/1-projects/maum/assist-physical-ai-2026fall/materials/hackathon-feedback-mail-2026-12-11.md"

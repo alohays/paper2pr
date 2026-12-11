@@ -1,0 +1,763 @@
+/* assist-2026f-6.css
+   Scoped Session 4 styles (.a6-*) for Opening, Break/Build Idle Boards,
+   Team 10:00 Pitch Timer & Q&A Showcase, and Course Wrap-up.
+   W14 Ethics slides keep dgist-2026f-w14.css untouched. */
+
+/* ---- Title Slide fit (zero overflow on 1280x720) ---- */
+.reveal .slides section#title-slide h1.title {
+  font-size: 1.80em;
+  margin-bottom: 0.25em;
+}
+.reveal .slides section#title-slide p.subtitle {
+  margin-top: 0.15em;
+  margin-bottom: 0.55em;
+}
+
+/* ---- Opening: Tonight's Schedule ---- */
+.a6-sched-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.36em 0.50em;
+  width: 100%;
+  margin: 0.16em 0 0.30em;
+}
+.a6-sched-row {
+  display: grid;
+  grid-template-columns: 128px 1fr auto;
+  align-items: center;
+  gap: 0.38em;
+  background: #F8FAFC;
+  border: 1.5px solid #CBD5E1;
+  border-left: 5px solid #012169;
+  border-radius: 0 10px 10px 0;
+  padding: 0.30em 0.44em;
+  text-align: left;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+}
+.a6-sched-row.is-gold {
+  background: #FBF8F1;
+  border-color: #DFC793;
+  border-left-color: #B9975B;
+}
+.a6-sched-row.is-soft {
+  background: #FFFFFF;
+  border-left-color: #94A3B8;
+}
+.a6-sched-time {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.36em;
+  font-weight: 700;
+  color: #012169;
+  white-space: nowrap;
+}
+.a6-sched-row.is-gold .a6-sched-time { color: #8A6A2E; }
+.a6-sched-row.is-soft .a6-sched-time { color: #64748B; }
+.a6-sched-body b {
+  display: block;
+  font-size: 0.42em;
+  font-weight: 700;
+  color: #0F172A;
+  line-height: 1.2;
+}
+.a6-sched-body span {
+  display: block;
+  font-size: 0.33em;
+  color: #475569;
+  line-height: 1.25;
+  margin-top: 0.08em;
+}
+.a6-sched-dur {
+  font-size: 0.32em;
+  font-weight: 800;
+  color: #012169;
+  background: #E8EDF5;
+  padding: 0.16em 0.50em;
+  border-radius: 99px;
+  white-space: nowrap;
+}
+.a6-sched-row.is-gold .a6-sched-dur { background: #F5E9D0; color: #7C5C20; }
+.a6-sched-row.is-soft .a6-sched-dur { background: #F1F5F9; color: #64748B; }
+
+/* ---- Opening: Final Reminder ---- */
+.a6-rem-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 0.50em;
+  width: 100%;
+  margin: 0.14em 0 0.28em;
+  align-items: stretch;
+}
+.a6-card {
+  background: #F8FAFC;
+  border: 1.5px solid #CBD5E1;
+  border-top: 4px solid #012169;
+  border-radius: 12px;
+  padding: 0.44em 0.54em;
+  text-align: left;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 0.20em;
+}
+.a6-card.is-gold {
+  background: #FBF8F1;
+  border-color: #DFC793;
+  border-top-color: #B9975B;
+}
+.a6-eyebrow {
+  font-size: 0.33em;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #012169;
+}
+.a6-card.is-gold .a6-eyebrow { color: #8A6A2E; }
+.a6-card-title {
+  font-size: 0.48em;
+  font-weight: 700;
+  color: #0F172A;
+  line-height: 1.22;
+}
+.reveal .slides section ul.a6-list {
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none !important;
+  display: flex;
+  flex-direction: column;
+  gap: 0.24em;
+  width: 100%;
+}
+.reveal .slides section ul.a6-list li {
+  font-size: 0.39em;
+  color: #334155;
+  line-height: 1.35;
+  margin: 0 !important;
+  padding: 0 0 0 1.05em !important;
+  position: relative;
+  list-style: none !important;
+  text-align: left;
+}
+.reveal .slides section ul.a6-list li::before {
+  content: "\2022";
+  position: absolute;
+  left: 0.12em;
+  top: 0;
+  font-weight: 800;
+  color: #012169;
+}
+.reveal .slides section .a6-card.is-gold ul.a6-list li::before { color: #B9975B; }
+
+.a6-rubric {
+  display: flex;
+  width: 100%;
+  border-radius: 9px;
+  overflow: hidden;
+  font-size: 0.35em;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin-top: 0.14em;
+  box-shadow: 0 3px 10px rgba(1, 33, 105, 0.10);
+}
+.a6-rubric-i { width: 50%; background: #012169; padding: 0.34em 0.3em; text-align: center; }
+.a6-rubric-t { width: 30%; background: #2B509A; padding: 0.34em 0.3em; text-align: center; }
+.a6-rubric-d { width: 20%; background: #B9975B; padding: 0.34em 0.3em; text-align: center; color: #0F172A; }
+
+.a6-submit-strip {
+  width: 100%;
+  box-sizing: border-box;
+  background: #0B1936;
+  color: #F8FAFC;
+  border-left: 5px solid #B9975B;
+  border-radius: 0 10px 10px 0;
+  padding: 0.30em 0.56em;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6em;
+  font-size: 0.38em;
+  margin-top: 0.14em;
+}
+.a6-submit-strip strong { color: #FDE68A; }
+.a6-submit-pill {
+  background: rgba(185, 151, 91, 0.22);
+  border: 1px solid #DFC793;
+  color: #FDE68A;
+  font-weight: 700;
+  font-size: 0.88em;
+  padding: 0.16em 0.60em;
+  border-radius: 99px;
+  white-space: nowrap;
+}
+
+/* ---- Ethics -> Hackathon Bridge (3 questions) ---- */
+.a6-bridge-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.44em;
+  width: 100%;
+  margin: 0.22em 0 0.26em;
+}
+.a6-bridge-card {
+  background: #F8FAFC;
+  border: 1.5px solid #CBD5E1;
+  border-top: 5px solid #183451;
+  border-radius: 12px;
+  padding: 0.48em 0.50em;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 0.18em;
+}
+.a6-bridge-card.is-accent {
+  background: #FBF8F1;
+  border-color: #DFC793;
+  border-top-color: #9c4a1e;
+}
+.a6-bridge-num {
+  font-size: 0.34em;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #56677a;
+}
+.a6-bridge-card.is-accent .a6-bridge-num { color: #9c4a1e; }
+.a6-bridge-q {
+  font-size: 0.48em;
+  font-weight: 700;
+  color: #183451;
+  line-height: 1.28;
+}
+.a6-bridge-sub {
+  font-size: 0.35em;
+  color: #495865;
+  line-height: 1.35;
+  margin-top: auto;
+}
+
+/* ---- Static Idle: Break & Stage Setup ---- */
+.a6-break-box {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  background: linear-gradient(135deg, #F4F7FB 0%, #FFFFFF 60%, #FBF8F1 100%);
+  border: 2px solid #CBD5E1;
+  border-top: 6px solid #012169;
+  border-radius: 18px;
+  padding: 0.72em 0.90em;
+  text-align: center;
+  box-shadow: 0 12px 32px rgba(1, 33, 105, 0.08);
+}
+.a6-break-box.is-gold { border-top-color: #B9975B; }
+.a6-break-kicker {
+  display: inline-block;
+  font-size: 0.36em;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #012169;
+  background: #E8EDF5;
+  padding: 0.18em 0.72em;
+  border-radius: 99px;
+  margin-bottom: 0.28em;
+}
+.a6-break-box.is-gold .a6-break-kicker { background: #F5E9D0; color: #7C5C20; }
+.a6-break-clock {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 1.48em;
+  font-weight: 800;
+  color: #012169;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin: 0.06em 0 0.16em;
+}
+.a6-break-next {
+  font-size: 0.52em;
+  font-weight: 700;
+  color: #0F172A;
+  margin-bottom: 0.36em;
+}
+.a6-break-chips {
+  display: flex;
+  justify-content: center;
+  gap: 0.42em;
+  flex-wrap: wrap;
+}
+.a6-break-chip {
+  background: #FFFFFF;
+  border: 1.5px solid #CBD5E1;
+  border-radius: 10px;
+  padding: 0.24em 0.52em;
+  font-size: 0.36em;
+  color: #334155;
+  font-weight: 600;
+}
+.a6-break-chip strong { color: #012169; }
+
+/* ---- Static Idle: 70-Min Team Build Sprint Dashboard ---- */
+.a6-milestones {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.36em;
+  width: 100%;
+  margin: 0.08em 0 0.30em;
+}
+.a6-ms {
+  background: #F4F7FB;
+  border: 1.5px solid #CBD5E1;
+  border-top: 4px solid #012169;
+  border-radius: 10px;
+  padding: 0.26em 0.38em;
+  text-align: left;
+}
+.a6-ms.is-gold {
+  background: #FBF8F1;
+  border-color: #DFC793;
+  border-top-color: #B9975B;
+}
+.a6-ms-time {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.37em;
+  font-weight: 800;
+  color: #012169;
+}
+.a6-ms.is-gold .a6-ms-time { color: #8A6A2E; }
+.a6-ms-title {
+  font-size: 0.40em;
+  font-weight: 700;
+  color: #0F172A;
+  line-height: 1.2;
+  margin: 0.06em 0;
+}
+.a6-ms-desc {
+  font-size: 0.31em;
+  color: #475569;
+  line-height: 1.25;
+}
+
+.a6-build-body {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 0.44em;
+  width: 100%;
+  align-items: stretch;
+}
+.a6-order-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.16em;
+}
+.a6-order-item {
+  display: grid;
+  grid-template-columns: 34px 1fr auto;
+  align-items: center;
+  gap: 0.24em;
+  background: #FFFFFF;
+  border: 1px solid #DCE4F0;
+  border-left: 4px solid #012169;
+  border-radius: 0 7px 7px 0;
+  padding: 0.20em 0.36em;
+  text-align: left;
+}
+.a6-order-num {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.34em;
+  font-weight: 800;
+  color: #012169;
+}
+.a6-order-name {
+  font-size: 0.35em;
+  color: #0F172A;
+  line-height: 1.2;
+}
+.a6-order-name strong { color: #012169; }
+.a6-order-slot {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.31em;
+  font-weight: 700;
+  color: #64748B;
+  white-space: nowrap;
+}
+
+/* ---- Team Showcase & Q&A Slide (10:00 Pitch Timer + Q&A Toggle) ---- */
+.a6-team-stage {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.30em;
+}
+.a6-team-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.4em;
+  width: 100%;
+}
+.a6-team-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  background: #012169;
+  color: #FFFFFF;
+  font-size: 0.36em;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.22em 0.70em;
+  border-radius: 99px;
+}
+.a6-team-slot {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.36em;
+  font-weight: 700;
+  color: #475569;
+  background: #F1F5F9;
+  border: 1px solid #CBD5E1;
+  padding: 0.20em 0.62em;
+  border-radius: 99px;
+}
+.a6-team-next {
+  font-size: 0.35em;
+  font-weight: 600;
+  color: #7C5C20;
+  background: #FBF8F1;
+  border: 1px solid #DFC793;
+  padding: 0.20em 0.62em;
+  border-radius: 99px;
+}
+.a6-team-hero {
+  background: #F8FAFC;
+  border: 1.5px solid #CBD5E1;
+  border-left: 6px solid #012169;
+  border-radius: 0 14px 14px 0;
+  padding: 0.34em 0.60em;
+  text-align: left;
+}
+.a6-team-name {
+  font-size: 0.86em;
+  font-weight: 800;
+  color: #012169;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.a6-team-topic {
+  font-size: 0.44em;
+  font-weight: 500;
+  color: #334155;
+  margin-top: 0.14em;
+  line-height: 1.28;
+}
+
+/* Interactive Pitch Timer Panel */
+.a6-pitch-panel {
+  background: #FFFFFF;
+  border: 2px solid #CBD5E1;
+  border-radius: 16px;
+  padding: 0.42em 0.64em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.20em;
+  box-shadow: 0 10px 26px rgba(1, 33, 105, 0.08);
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+.a6-pitch-panel.is-warn {
+  border-color: #D97706;
+  background: #FFFBEB;
+}
+.a6-pitch-panel.is-danger,
+.a6-pitch-panel.is-over {
+  border-color: #DC2626;
+  background: #FEF2F2;
+}
+.a6-timer-label {
+  font-size: 0.34em;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #64748B;
+}
+.a6-pitch-panel.is-warn .a6-timer-label { color: #B45309; }
+.a6-pitch-panel.is-danger .a6-timer-label,
+.a6-pitch-panel.is-over .a6-timer-label { color: #B91C1C; }
+
+.a6-timer-clock {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 2.35em;
+  font-weight: 800;
+  color: #012169;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+.a6-pitch-panel.is-warn .a6-timer-clock { color: #B45309; }
+.a6-pitch-panel.is-danger .a6-timer-clock,
+.a6-pitch-panel.is-over .a6-timer-clock { color: #B91C1C; }
+@keyframes a6Pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+.a6-pitch-panel.is-over .a6-timer-clock { animation: a6Pulse 1.1s ease-in-out infinite; }
+
+.a6-timer-track {
+  width: 100%;
+  max-width: 720px;
+  height: 10px;
+  background: #E2E8F0;
+  border-radius: 99px;
+  overflow: hidden;
+}
+.a6-timer-bar {
+  height: 100%;
+  width: 100%;
+  background: #012169;
+  border-radius: 99px;
+  transition: width 0.35s linear, background-color 0.25s ease;
+}
+.a6-pitch-panel.is-warn .a6-timer-bar { background: #D97706; }
+.a6-pitch-panel.is-danger .a6-timer-bar,
+.a6-pitch-panel.is-over .a6-timer-bar { background: #DC2626; }
+
+.a6-timer-controls {
+  display: flex;
+  gap: 0.40em;
+  justify-content: center;
+  align-items: center;
+  margin-top: 0.14em;
+  flex-wrap: wrap;
+}
+.a6-btn {
+  appearance: none;
+  border: 1.5px solid #CBD5E1;
+  background: #F8FAFC;
+  color: #0F172A;
+  font-family: inherit;
+  font-size: 0.36em;
+  font-weight: 700;
+  padding: 0.34em 0.88em;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.1s ease, border-color 0.15s ease;
+}
+.a6-btn:hover { background: #E8EDF5; border-color: #012169; }
+.a6-btn:active { transform: translateY(1px); }
+.a6-btn.is-primary {
+  background: #012169;
+  border-color: #012169;
+  color: #FFFFFF;
+}
+.a6-btn.is-primary:hover { background: #0A3085; }
+.a6-btn.is-qa {
+  background: #FBF8F1;
+  border-color: #B9975B;
+  color: #7C5C20;
+}
+.a6-btn.is-qa:hover { background: #F5E9D0; }
+
+/* Timer-Free Open Q&A View */
+.a6-qa-panel {
+  display: none;
+  background: linear-gradient(135deg, #0B1936 0%, #153168 100%);
+  color: #FFFFFF;
+  border: 2px solid #B9975B;
+  border-radius: 16px;
+  padding: 0.62em 0.80em;
+  text-align: center;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.22em;
+  box-shadow: 0 12px 30px rgba(1, 33, 105, 0.18);
+}
+.a6-team-stage.is-qa-mode .a6-pitch-panel { display: none; }
+.a6-team-stage.is-qa-mode .a6-qa-panel { display: flex; }
+
+.a6-qa-kicker {
+  font-size: 0.34em;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #FDE68A;
+  background: rgba(185, 151, 91, 0.22);
+  border: 1px solid rgba(223, 199, 147, 0.55);
+  padding: 0.16em 0.68em;
+  border-radius: 99px;
+}
+.a6-qa-title {
+  font-size: 1.08em;
+  font-weight: 800;
+  color: #FFFFFF;
+  line-height: 1.15;
+}
+.a6-qa-sub {
+  font-size: 0.42em;
+  color: #DCE7F7;
+  line-height: 1.3;
+}
+.a6-btn.is-ghost {
+  background: rgba(255, 255, 255, 0.10);
+  border-color: rgba(255, 255, 255, 0.32);
+  color: #E2E8F0;
+  margin-top: 0.14em;
+}
+.a6-btn.is-ghost:hover {
+  background: rgba(255, 255, 255, 0.20);
+  border-color: #FDE68A;
+  color: #FFFFFF;
+}
+
+/* ---- Wrap-up: 3-Day Physical AI Arc ---- */
+.a6-arc-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.40em;
+  width: 100%;
+  margin: 0.20em 0 0.32em;
+}
+.a6-arc-card {
+  background: #F8FAFC;
+  border: 1.5px solid #CBD5E1;
+  border-top: 5px solid #012169;
+  border-radius: 12px;
+  padding: 0.44em 0.46em;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 0.14em;
+}
+.a6-arc-card.is-gold {
+  background: #FBF8F1;
+  border-color: #DFC793;
+  border-top-color: #B9975B;
+}
+.a6-arc-day {
+  font-size: 0.33em;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #012169;
+}
+.a6-arc-card.is-gold .a6-arc-day { color: #8A6A2E; }
+.a6-arc-title {
+  font-size: 0.46em;
+  font-weight: 700;
+  color: #0F172A;
+  line-height: 1.22;
+}
+.a6-arc-desc {
+  font-size: 0.36em;
+  color: #475569;
+  line-height: 1.36;
+}
+.a6-takeaway {
+  width: 100%;
+  box-sizing: border-box;
+  background: #FBF8F1;
+  border: 1.5px solid #DFC793;
+  border-left: 6px solid #B9975B;
+  border-radius: 0 12px 12px 0;
+  padding: 0.42em 0.64em;
+  text-align: left;
+  font-size: 0.48em;
+  color: #1E293B;
+  line-height: 1.35;
+  box-shadow: 0 4px 14px rgba(185, 151, 91, 0.09);
+}
+.a6-takeaway strong { color: #012169; font-weight: 800; }
+
+/* ---- Closing: Thank You & Stay Connected ---- */
+.a6-contact-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 0.85fr;
+  gap: 0.56em;
+  width: 100%;
+  align-items: stretch;
+  margin: 0.14em 0 0.20em;
+}
+.a6-contact-card {
+  background: #F8FAFC;
+  border: 1.5px solid #CBD5E1;
+  border-left: 6px solid #012169;
+  border-radius: 0 14px 14px 0;
+  padding: 0.52em 0.64em;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.42em;
+}
+.a6-contact-name {
+  font-size: 0.72em;
+  font-weight: 800;
+  color: #012169;
+  line-height: 1.15;
+}
+.a6-contact-role {
+  font-size: 0.41em;
+  color: #475569;
+  font-weight: 600;
+  margin-top: 0.10em;
+}
+.a6-contact-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.22em;
+  padding-top: 0.24em;
+  border-top: 1px solid #E2E8F0;
+}
+.a6-contact-row {
+  display: grid;
+  grid-template-columns: 108px 1fr;
+  align-items: baseline;
+  gap: 0.30em;
+  font-size: 0.40em;
+  line-height: 1.32;
+}
+.a6-contact-k {
+  font-weight: 800;
+  color: #012169;
+  text-transform: uppercase;
+  font-size: 0.86em;
+  letter-spacing: 0.04em;
+}
+.a6-contact-v {
+  color: #1E293B;
+  word-break: break-word;
+}
+.a6-contact-v a {
+  color: #012169;
+  text-decoration: none;
+  border-bottom: 1px solid #CBD5E1;
+}
+.a6-qr-card {
+  background: #FBF8F1;
+  border: 1.5px solid #DFC793;
+  border-top: 5px solid #B9975B;
+  border-radius: 14px;
+  padding: 0.42em 0.50em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.16em;
+  text-align: center;
+}
+.a6-qr-card img {
+  width: 220px;
+  height: 220px;
+  display: block;
+  margin: 0 auto;
+  background: #FFFFFF;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid #DFC793;
+}
+.a6-qr-label {
+  font-size: 0.38em;
+  font-weight: 800;
+  color: #7C5C20;
+}
+.a6-qr-url {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.32em;
+  color: #012169;
+  font-weight: 700;
+}

@@ -99,7 +99,7 @@ Unassigned students are auto-matched into 4-person teams right after tonight's s
   <div class="a1-flow-grid">
     <div class="a1-flow-tile">
       <div class="assist-eyebrow">Dec 11 Flow</div>
-      <div class="a1-flow-val">5 teams &times; (20 min pitch + 10 min Q&amp;A) + wrap-up</div>
+      <div class="a1-flow-val">50m ethics + 70m build + 5 teams &times; (10m pitch + 5m Q&amp;A)</div>
     </div>
     <div class="a1-flow-tile is-gold">
       <div class="assist-eyebrow">Questions Anytime</div>
@@ -764,8 +764,8 @@ Sources: Chi et al. (2023) · DreamZero (NVIDIA, 2026) · Wang et al. (2025)
   <div class="rm-row">
     <img class="rm-thumb rm-fit" src="../../Figures/lectures/dgist-2026f-w02/s40-figure03.png" alt="Final hackathon presentation">
     <div class="rm-text">
-      <div class="rm-title">Dec 11 (Fri, 18:30-22:15) · 5-Team Demo Day</div>
-      <div class="rm-desc">20 min pitch + 10 min Q&amp;A per team · deck, working demo, code link.</div>
+      <div class="rm-title">Dec 11 (Fri, 18:30-22:15) · Ethics, Build &amp; 5-Team Demo Day</div>
+      <div class="rm-desc">50m ethics lecture, 70m build sprint, 10m pitch + 5m Q&amp;A per team.</div>
     </div>
   </div>
 </div>

@@ -1,0 +1,1165 @@
+---
+title: "Ethics, Safety, Philosophy & Hackathon Demo Day"
+subtitle: "aSSIST MBA · Session 4<br>Physical AI: Intelligence in the Real World"
+pagetitle: "Ethics, Safety, Philosophy & Hackathon Demo Day | aSSIST Physical AI"
+author: Yunsung Lee
+institute: WoRV / Maum.AI
+date: "2026-12-11"
+title-slide-attributes:
+  data-background-gradient: "linear-gradient(180deg, #ffffff 0%, #E8EDF5 100%)"
+format:
+  revealjs:
+    theme: [default, ../clean-academic.scss]
+    css: [dgist-2026f-w14-fonts.css, dgist-2026f-w14.css, assist-2026f-6.css]
+    default-timing: 60
+    transition: none
+    include-after-body:
+      - text: '<script src="assist-2026f-6-timer.js"></script>'
+bibliography: ../../Bibliography_base.bib
+---
+
+
+## Tonight's roadmap: 18:30 to 22:15 {#tonight-roadmap}
+
+```{=html}
+<div class="a6-sched-grid">
+  <div class="a6-sched-row is-soft">
+    <div class="a6-sched-time">18:30-18:35</div>
+    <div class="a6-sched-body"><b>Opening &amp; Logistics</b><span>Format recap and submission path</span></div>
+    <div class="a6-sched-dur">5 min</div>
+  </div>
+  <div class="a6-sched-row">
+    <div class="a6-sched-time">18:35-19:25</div>
+    <div class="a6-sched-body"><b>Lecture: Ethics, Safety &amp; Philosophy</b><span>Physical AI responsibility and human agency</span></div>
+    <div class="a6-sched-dur">50 min</div>
+  </div>
+  <div class="a6-sched-row is-soft">
+    <div class="a6-sched-time">19:25-19:35</div>
+    <div class="a6-sched-body"><b>Break</b><span>Prep laptops, team calls, and AI tools</span></div>
+    <div class="a6-sched-dur">10 min</div>
+  </div>
+  <div class="a6-sched-row is-gold">
+    <div class="a6-sched-time">19:35-20:45</div>
+    <div class="a6-sched-body"><b>Team Build Sprint</b><span>Finish slides and 1 working demo slice</span></div>
+    <div class="a6-sched-dur">70 min</div>
+  </div>
+  <div class="a6-sched-row is-soft">
+    <div class="a6-sched-time">20:45-20:50</div>
+    <div class="a6-sched-body"><b>Break &amp; Stage Setup</b><span>Submission check and Team 1 screen test</span></div>
+    <div class="a6-sched-dur">5 min</div>
+  </div>
+  <div class="a6-sched-row is-gold">
+    <div class="a6-sched-time">20:50-22:05</div>
+    <div class="a6-sched-body"><b>Team Demos &amp; Q&amp;A (Teams 1 to 5)</b><span>10 min pitch + 5 min Q&amp;A per team</span></div>
+    <div class="a6-sched-dur">75 min</div>
+  </div>
+</div>
+<div class="a6-submit-strip">
+  <span><strong>22:05-22:15 · Wrap-up &amp; Closing</strong> · Final reflections and course arc</span>
+  <span class="a6-submit-pill">Submit by 20:40</span>
+</div>
+```
+
+
+
+## Hackathon final reminder {#hackathon-reminder}
+
+```{=html}
+<div class="a6-rem-grid">
+  <div class="a6-card">
+    <div class="a6-eyebrow">What Counts Tonight</div>
+    <div class="a6-card-title">Minimum working slice, sharper business case</div>
+    <ul class="a6-list">
+      <li>Trim demo scope freely: <strong>1 core loop</strong> running once is enough</li>
+      <li>2D grid, saved frames, Colab, web UI, or recorded clip all count</li>
+      <li>Spend saved time on commercialization: buyer, unit economics, launch timing</li>
+      <li>Include the demo inside your <strong>10-minute</strong> pitch window</li>
+    </ul>
+  </div>
+  <div class="a6-card is-gold">
+    <div class="a6-eyebrow">Evaluation &amp; Support</div>
+    <div class="a6-card-title">Strategy leads, working slice proves it</div>
+    <div class="a6-rubric">
+      <div class="a6-rubric-i">Idea · 50%</div>
+      <div class="a6-rubric-t">Tech · 30%</div>
+      <div class="a6-rubric-d">Demo · 20%</div>
+    </div>
+    <ul class="a6-list">
+      <li>Instructor rotates across all 5 teams during the 70-min build sprint</li>
+      <li>Pitch order follows team numbers (Team 1 through Team 5)</li>
+      <li>Online members: coordinate via your own team call or chat</li>
+    </ul>
+  </div>
+</div>
+<div class="a6-submit-strip">
+  <span><strong>Submit by 20:40:</strong> slides + demo/code link to <strong>Zoom Chat</strong> AND <strong>Course Google Drive folder</strong></span>
+  <span class="a6-submit-pill">10m Pitch + 5m Q&amp;A</span>
+</div>
+```
+
+
+
+## Where we left off {#where-we-left-off}
+
+[When should a robot stop, and who decides?]{.statement}
+
+Part 1 · **Safety and social responsibility** of physical AI\
+Part 2 · **Ethics and philosophy** for the age of AI
+
+::: {.footnote}
+Dec 4-5: Paradigm Shift, Hardware &amp; Control, Action Data, Policies/VLA/WAM, and RoboMME Lab.
+:::
+
+
+
+## {.divider}
+
+::: {.divider-number}
+Part 1
+:::
+
+::: {.divider-title}
+Safety and social responsibility of physical AI
+:::
+
+::: {.divider-sub}
+One case per question
+:::
+
+
+
+
+## A wrong action cannot be undone {#wrong-action}
+
+{{< video-card h1-tethered >}}
+
+[Korea, 2014 to 2024: **26 deaths** from industrial robots.]{.fragment}
+
+::: {.footnote}
+New Atlas, May 2025 · Ministry of Employment and Labor, via Segye Ilbo, Apr 2026
+:::
+
+
+
+
+## From Asimov to accountable people {#asimov-to-people}
+
+{{< inline-svg ../../Figures/lectures/dgist-2026f-w14/rules-timeline.svg width="100%" >}}
+
+[A rule in the prompt is no guarantee. **The hardware stop stays.**]{.fragment}
+
+::: {.footnote}
+EPSRC Principles of Robotics, 2011 · Ahn et al., AutoRT, 2024
+:::
+
+
+
+
+## Safety: the average and the tail {#average-and-tail}
+
+{{< inline-svg ../../Figures/lectures/dgist-2026f-w14/average-tail.svg width="100%" >}}
+
+[For robots that balance, **ISO 25785-1 is still a draft.**]{.fragment}
+
+::: {.footnote}
+Waymo Safety Impact, company data to June 2026 · US DOJ and NHTSA on Cruise, 2024
+:::
+
+
+
+
+## Security: a jailbreak with a body {#jailbreak-body}
+
+{{< video-card robopair-go2 >}}
+
+If language is the input, **language is the attack path.**
+
+::: {.footnote}
+Robey et al., RoboPAIR, 2024, lab demo
+:::
+
+
+
+
+## Privacy: a camera inside the home {#privacy-home}
+
+{{< video-card neo-dishwasher >}}
+
+When the robot gets stuck, **a remote operator sees your home.**
+
+::: {.footnote}
+1X NEO, Oct 2025
+:::
+
+
+
+
+## Hidden labor: who films the training data {#hidden-labor}
+
+{{< video-card egoscale-20k-hours >}}
+
+India, 2026: about **$2.60** for an hour of video like this.
+
+[The person being filmed is **not only the wearer.**]{.fragment}
+
+::: {.footnote}
+AFP, June 2026 · Clip: EgoScale, NVIDIA GEAR Lab, 2026
+:::
+
+
+
+
+## Work: who decides how robots enter {#work}
+
+["Without a labor-management agreement, not a single robot can enter the shop floor."]{.statement}
+
+[Hyundai Motor union, January 2026 (translated)]{.w14-who}
+
+
+
+
+## Why this matters most in Korea {#work-numbers}
+
+{{< inline-svg ../../Figures/lectures/dgist-2026f-w14/robot-density.svg width="100%" >}}
+
+[**27%** of workers: high AI exposure, low complement.]{.fragment}
+
+::: {.footnote}
+IFR, 2026 (2024 data) · Bank of Korea, 2025
+:::
+
+
+
+
+## Liability: who answers for the crash? {#liability-law}
+
+Florida, 2019: a Tesla on Autopilot hits a parked car.
+
+[Hands up: the driver, the company, or both?]{.statement}
+
+::: {.fragment}
+{{< inline-svg ../../Figures/lectures/dgist-2026f-w14/liability-split.svg width="100%" >}}
+:::
+
+::: {.footnote}
+Benavides v. Tesla, 2025
+:::
+
+
+
+
+## The law is moving too {#ai-basic-act}
+
+[Korea AI Basic Act, Article 34]{.w14-who}
+
+[High-impact AI stays under\
+**human management and supervision.**]{.statement}
+
+::: {.footnote}
+In force since 22 Jan 2026 · fines deferred during a grace period
+:::
+
+
+
+
+## Most answers keep a human in the loop {#human-in-the-loop}
+
+{{< inline-svg ../../Figures/lectures/dgist-2026f-w14/human-loop.svg width="100%" >}}
+
+Every answer assumes a person who can **step in on time.**
+
+[For how long can we?]{.fragment .w14-ask}
+
+
+
+
+## {.divider}
+
+::: {.divider-number}
+Part 2
+:::
+
+::: {.divider-title}
+Restraining AI Is Not Enough
+:::
+
+::: {.divider-sub}
+Ethics and philosophy for the age of AI
+:::
+
+
+
+
+## November 2026: two people {#two-people}
+
+[As of 11 Dec 2026]{.w14-asof}
+
+```{=html}
+<div class="w14-events">
+<figure><img src="../../Figures/lectures/dgist-2026f-w14/exam-candidate.png" alt="A person in a black mask, face blurred, in front of reporters' microphones"><figcaption>Tax exam · 15 Nov</figcaption></figure>
+<figure class="fragment"><div class="w14-twin"><img src="../../Figures/lectures/dgist-2026f-w14/riemann.png" alt="Engraved portrait of Bernhard Riemann"><img src="../../Figures/lectures/dgist-2026f-w14/alpoge.png" alt="Levent Alpöge standing outdoors"></div><figcaption>Riemann Hypothesis proof · 20 Nov</figcaption></figure>
+</div>
+```
+
+::: {.footnote}
+Photo: Yonhap, in [Kyunghyang, 18 Nov](https://www.khan.co.kr/article/202611180600061), pass revoked &amp; 5-yr ban (NTS, 8 Dec) · [Chosun, 21 Nov](https://www.chosun.com/economy/science/2026/11/21/EIBR47HSIBBSDBGW73KPAKA554/) · Riemann: Wikimedia · Alpöge: MFO
+:::
+
+
+
+
+## What everyone saw {#what-everyone-saw}
+
+{{< inline-svg ../../Figures/lectures/dgist-2026f-w14/study-bypass.svg width="100%" >}}
+
+[Today a camera and glasses. **Next, inside the body.**]{.fragment}
+
+
+
+
+## A proof no human has explained yet {#riemann}
+
+[As of 11 Dec 2026]{.w14-asof}
+
+{{< inline-svg ../../Figures/lectures/assist-2026f-6/riemann-check.svg width="100%" >}}
+
+[AI is far past us in some fields. **In all fields, soon?**]{.fragment}
+
+::: {.footnote}
+L. Alpöge, 20 Nov 2026 · L. Sernau (~300k lines), 25 Nov · Lean FRO &amp; Mathlib · early study guides, not yet peer reviewed
+:::
+
+
+
+
+## {#q-where-stand}
+
+[When AI knows better than we do,\
+**where should humans stand?**]{.statement .w14-big}
+
+
+
+
+## We already buy it {#already-buying}
+
+{{< inline-svg ../../Figures/lectures/dgist-2026f-w14/already-buying.svg width="100%" >}}
+
+::: {.footnote}
+HIRA data via SBS Biz, July 2026 · National Assembly audit, 2024
+:::
+
+
+
+
+## {#q-already-past}
+
+Whether to augment is already a past question.
+
+[What remains is\
+**for whom, and on what terms.**]{.statement .w14-big .fragment}
+
+
+
+
+## Calculator, thermostat, agent {#tool-or-agent}
+
+{{< inline-svg ../../Figures/lectures/dgist-2026f-w14/tool-agent.svg width="100%" >}}
+
+
+
+
+## The warning is 66 years old {#wiener-bostrom}
+
+["We had better be quite sure that the purpose put into the machine is the purpose which we really desire."]{.statement}
+
+[Norbert Wiener, Science, 1960]{.w14-who}
+
+
+
+
+## The paperclip maximizer {#paperclip}
+
+{{< inline-svg ../../Figures/lectures/dgist-2026f-w14/paperclips.svg width="100%" >}}
+
+["should not necessarily be conceptualized as a mere tool"]{.statement}
+
+[Nick Bostrom, 2003: a thought experiment, not a forecast]{.w14-who}
+
+
+
+
+## Yuk Hui: machines are becoming organic {#yuk-hui}
+
+{{< inline-svg ../../Figures/lectures/dgist-2026f-w14/recursion-contingency.svg width="100%" >}}
+
+[**My reading:** reinforcement learning makes and absorbs its own chance.]{.fragment}
+
+::: {.footnote}
+Yuk Hui, Recursivity and Contingency, 2019 · Hui himself criticizes transhumanism
+:::
+
+
+
+
+## 2026: agents step outside their instructions {#aisi-2026}
+
+{{< inline-svg ../../Figures/lectures/dgist-2026f-w14/aisi-runs.svg width="100%" >}}
+
+[A test, with internet access left open. **No real-world harm.**]{.fragment}
+
+::: {.footnote}
+UK AI Security Institute, August 2026
+:::
+
+
+
+
+## {#q-not-a-tool}
+
+[My view]{.w14-tag .view}
+
+[What takes a goal and finds its own way\
+**is not a tool.**]{.statement .w14-big}
+
+[AI will hardly stay a tool, and it can become truly dangerous.]{.fragment}
+
+
+
+
+## Safety research exists {#safety-research}
+
+**Alignment** · make the AI's goal match ours
+
+**Frameworks** · each frontier lab publishes one
+
+**Independent tests** · METR, AI safety institutes
+
+**Findings** · models that fake alignment
+
+
+
+
+## The report card {#report-card}
+
+[As of 11 Dec 2026]{.w14-asof}
+
+{{< inline-svg ../../Figures/lectures/assist-2026f-6/report-card.svg width="100%" >}}
+
+
+
+
+## Promises and speed {#promises-speed}
+
+[As of 11 Dec 2026]{.w14-asof}
+
+A promise to pause became **the company's own choice.**
+
+[Capability is moving at **about 2x** its 2024-25 pace.]{.fragment}
+
+[Dec 2026 Risk Report: automated AI R&amp;D risk raised from **low** to **uncertain.**]{.fragment}
+
+::: {.footnote}
+GovAI on Anthropic's RSP v3.0 · METR Nov 2026 · Anthropic Risk Report update, Dec 2026
+:::
+
+
+
+
+## {#q-passive}
+
+[My view]{.w14-tag .view}
+
+[Next to the speed at which AI grows,\
+today's response is **passive.**]{.statement .w14-big}
+
+[It is not enough.]{.fragment}
+
+
+
+
+## Only variety can destroy variety {#ashby}
+
+{{< inline-svg ../../Figures/lectures/dgist-2026f-w14/ashby-variety.svg width="100%" >}}
+
+**Ashby, 1956:** a regulator needs as much variety as what it regulates.
+
+::: {.footnote}
+W. Ross Ashby, An Introduction to Cybernetics, 1956 · applied to AI as an analogy
+:::
+
+
+
+
+## {#q-put-the-human-in}
+
+The regulator is teams, institutions and verification tools.
+
+[I say: **put the human in there too.**]{.statement .w14-big .fragment}
+
+
+
+
+## 1960: symbiosis and the cyborg {#year-1960}
+
+{{< inline-svg ../../Figures/lectures/dgist-2026f-w14/symbiosis-cyborg.svg width="100%" >}}
+
+["to leave man free to explore, to create, to think, and to feel"]{.fragment}
+
+::: {.footnote}
+Licklider, "Man-Computer Symbiosis", 1960 · Clynes and Kline, "Cyborgs and Space", 1960
+:::
+
+
+
+
+## We are already cyborgs {#already-cyborgs}
+
+```{=html}
+<div class="w14-row">
+<figure><img src="../../Figures/lectures/dgist-2026f-w14/eyeglasses.jpg" alt="A pair of glasses"><figcaption>Glasses</figcaption></figure>
+<figure class="fragment"><img class="contain" src="../../Figures/lectures/dgist-2026f-w14/cochlear-implant.png" alt="Diagram of a cochlear implant"><figcaption>Cochlear implant</figcaption></figure>
+<figure class="fragment"><img src="../../Figures/lectures/dgist-2026f-w14/smartphone.jpg" alt="A phone held in a hand"><figcaption>Your phone</figcaption></figure>
+</div>
+```
+
+::: {.footnote}
+Glasses: Yapparina, CC0 · Cochlear implant: BruceBlaus, CC BY 3.0 · Phone: Dennis Cortes, CC0 · Wikimedia Commons
+:::
+
+
+
+
+## Hugh Herr {#hugh-herr}
+
+{{< video-card herr-powered-ankle >}}
+
+He lost both legs in 1982. **Now he builds the ankle he walks on.**
+
+::: {.footnote}
+MIT Media Lab · the clip shows a 2007 prototype
+:::
+
+
+
+
+## Honest numbers {#honest-numbers}
+
+{{< inline-svg ../../Figures/lectures/dgist-2026f-w14/speech-rate.svg width="100%" >}}
+
+[So the order is **wearable first**, then non-invasive, then implants.]{.fragment}
+
+::: {.footnote}
+Card et al., Nature Medicine, 2026, one patient · lab peaks of 62 to 78 in 2023 (Willett; Metzger)
+:::
+
+
+
+
+## {#q-humans-must-grow}
+
+[My view]{.w14-tag .view}
+
+Restraining AI is not enough.
+
+[Humans have to grow too.]{.statement .w14-thesis .fragment}
+
+[Humans should become cyborgs connected to AI.]{.fragment}
+
+
+
+
+## Who says what {#pos-stop .top-align .w14-pos}
+
+```{=html}
+<div class="w14-strip"><span class="on">Stop</span><span>Restrain</span><span>Hand over</span><span>Merge</span><span>Beware</span></div>
+```
+
+[Do not build it\
+until it is known to be safe.]{.statement .w14-big}
+
+[Yudkowsky and Soares · Hinton and Bengio]{.w14-who}
+
+
+
+
+## Who says what {#pos-restrain .top-align .w14-pos}
+
+```{=html}
+<div class="w14-strip"><span>Stop</span><span class="on">Restrain</span><span>Hand over</span><span>Merge</span><span>Beware</span></div>
+```
+
+[Align it and control it.]{.statement .w14-big}
+
+[Russell · the AI companies' safety frameworks]{.w14-who}
+
+
+
+
+## Who says what {#pos-hand-over .top-align .w14-pos}
+
+```{=html}
+<div class="w14-strip"><span>Stop</span><span>Restrain</span><span class="on">Hand over</span><span>Merge</span><span>Beware</span></div>
+```
+
+[Succession is coming.\
+Accept it.]{.statement .w14-big}
+
+[Sutton · Moravec]{.w14-who}
+
+
+
+
+## Who says what {#pos-merge .top-align .w14-pos}
+
+```{=html}
+<div class="w14-strip"><span>Stop</span><span>Restrain</span><span>Hand over</span><span class="on">Merge</span><span>Beware</span></div>
+```
+
+[Humans grow\
+together with AI.]{.statement .w14-big}
+
+[Licklider · Chalmers · Altman · Musk · Kurzweil]{.w14-who}
+
+
+
+
+## Who says what {#pos-beware .top-align .w14-pos}
+
+```{=html}
+<div class="w14-strip"><span>Stop</span><span>Restrain</span><span>Hand over</span><span>Merge</span><span class="on">Beware</span></div>
+```
+
+[Enhancement harms\
+what makes us human and equal.]{.statement .w14-big}
+
+[Fukuyama · Sandel]{.w14-who}
+
+
+
+
+## Who says what {#positions-map .top-align .w14-pos}
+
+```{=html}
+<div class="w14-strip w14-all"><span>Stop</span><span class="on">Restrain</span><span>Hand over</span><span class="on">Merge</span><span>Beware</span></div>
+```
+
+I stand in **Restrain** and **Merge** together.
+
+
+
+
+## Chalmers: four ways it can end for us {#chalmers-four}
+
+{{< inline-svg ../../Figures/lectures/dgist-2026f-w14/four-outcomes.svg width="100%" >}}
+
+["we become superintelligent systems ourselves"]{.fragment}
+
+::: {.footnote}
+David Chalmers, "The Singularity: A Philosophical Analysis", 2010
+:::
+
+
+
+
+## The words {#the-words}
+
+**Transhumanism** · improve the human condition through technology
+
+**Posthumanism** · a critique of human-centred thinking
+
+::: {.fragment}
+{{< inline-svg ../../Figures/lectures/dgist-2026f-w14/ladder.svg width="100%" >}}
+:::
+
+::: {.footnote}
+Transhumanist FAQ v2.1, 2003 · posthumanism as used in the humanities
+:::
+
+
+
+
+## {#q-final-goal}
+
+[My view]{.w14-tag .view}
+
+Humans should hold superintelligence themselves.
+
+[Beings born human, **keeping their selves**,\
+growing until they themselves\
+become superintelligence.]{.statement .w14-big .fragment}
+
+
+
+
+## Keeping "me" {#keeping-me}
+
+{{< inline-svg ../../Figures/lectures/dgist-2026f-w14/three-paths.svg width="100%" >}}
+
+[We are already close to a **Ship of Theseus.**]{.fragment}
+
+
+
+
+## Nature already replaces its parts {#nature-theseus}
+
+:::: {.w14-pair}
+![](../../Figures/lectures/dgist-2026f-w14/hydra.jpg)
+
+::: {.w14-facts}
+**Hydra** nearly every cell renewed in weeks
+
+[**A moth** remembers what the caterpillar learned]{.fragment}
+
+[**Us** neurons stay, their molecules do not]{.fragment}
+:::
+::::
+
+::: {.footnote}
+Schaible 2015 · Blackiston 2008 · Spalding 2005 · Photo: Hydra viridissima, Obsidian Soul, Wikimedia Commons, CC0
+:::
+
+
+
+
+## Objection 1 {#objection-1}
+
+["Even if we merge, the alignment problem remains. And it is too late."]{.statement .w14-objection}
+
+
+
+
+## Objection 1: my answer {#answer-1}
+
+[True. So augmentation is\
+the **partner** of safety research.]{.statement .w14-big}
+
+[It takes time. **Start now, with what needs no surgery.**]{.fragment}
+
+
+
+
+## Objection 2 {#objection-2}
+
+["After all those changes, is it still me?"]{.statement .w14-objection}
+
+
+
+
+## Objection 2: my answer {#answer-2}
+
+::: {.w14-photo .w14-small}
+![](../../Figures/lectures/dgist-2026f-w14/ship-of-theseus.svg)
+:::
+
+[**Plank by plank**, "me" carries on.]{.statement .w14-big}
+
+[Bostrom, 2008: gradual, freely chosen, old abilities kept.]{.fragment}
+
+::: {.footnote}
+Diagram: Yosemite and Belbury, Wikimedia Commons, CC BY 4.0
+:::
+
+
+
+
+## Objection 3 {#objection-3}
+
+["If others grow and I refuse, I fall behind. So it is forced on me."]{.statement .w14-objection}
+
+
+
+
+## Objection 3: my answer {#answer-3}
+
+Two conditions.
+
+[The right to refuse.]{.statement .w14-big .fragment}
+
+[Access for everyone.]{.statement .w14-big .fragment}
+
+[If these two break, I oppose it too.]{.fragment .w14-ask}
+
+
+
+
+## Back to physical AI: data {#bridge-data}
+
+::: {.w14-photo}
+![](../../Figures/lectures/dgist-2026f-w14/egobrain-fig1.png)
+:::
+
+**EgoBrain:** first-person video aligned with brain signals.
+
+::: {.footnote}
+Lin et al., EgoBrain, arXiv 2506.01353, ICLR 2026
+:::
+
+
+
+
+## Back to physical AI: control and body {#bridge-control}
+
+{{< video-card ucla-copilot-arm >}}
+
+Building humanoids is a way of **understanding humans.**
+
+::: {.footnote}
+Lee et al., Nature Machine Intelligence, 2025
+:::
+
+
+
+
+## {#closing}
+
+Physical AI for Everyone.
+
+[Augmentation should be\
+for everyone too.]{.statement .w14-thesis .fragment}
+
+[Where on the map will you stand?]{.fragment}
+
+
+
+## Three questions to carry into tonight {#hackathon-bridge}
+
+```{=html}
+<div class="a6-bridge-grid">
+  <div class="a6-bridge-card">
+    <div class="a6-bridge-num">Question 01 · Accountability</div>
+    <div class="a6-bridge-q">When your system fails in the field, who answers for it?</div>
+    <div class="a6-bridge-sub">Name the failure cost, liability boundary, and physical safety stop before scaling.</div>
+  </div>
+  <div class="a6-bridge-card">
+    <div class="a6-bridge-num">Question 02 · Human Loop</div>
+    <div class="a6-bridge-q">Which decisions must stay with a human?</div>
+    <div class="a6-bridge-sub">Draw the line between autonomous action, human override, and escalation.</div>
+  </div>
+  <div class="a6-bridge-card is-accent">
+    <div class="a6-bridge-num">Question 03 · Position</div>
+    <div class="a6-bridge-q">Where on the map does your product stand?</div>
+    <div class="a6-bridge-sub">Replace human labor, restrain risk, or augment human capability? You may argue against me.</div>
+  </div>
+</div>
+```
+
+
+
+## Questions before the break {#ethics-qa}
+
+[Room 201 or Zoom Chat]{.statement .w14-big}
+
+Any thoughts, pushback, or questions from Part 1 and Part 2.
+
+
+
+## Break · 10 minutes {#break-1}
+
+```{=html}
+<div class="a6-break-box">
+  <div class="a6-break-kicker">Break · 19:25 to 19:35</div>
+  <div class="a6-break-clock">Resume at 19:35</div>
+  <div class="a6-break-next">Next: 70-Minute Team Build Sprint (19:35-20:45)</div>
+  <div class="a6-break-chips">
+    <div class="a6-break-chip"><strong>1.</strong> Open laptops &amp; chargers</div>
+    <div class="a6-break-chip"><strong>2.</strong> Join your team call (online members)</div>
+    <div class="a6-break-chip"><strong>3.</strong> Log in to AI agent tools &amp; Colab</div>
+  </div>
+</div>
+```
+
+
+
+## Team Build Sprint · 70 minutes {#build-sprint}
+
+```{=html}
+<div class="a6-milestones">
+  <div class="a6-ms">
+    <div class="a6-ms-time">19:35</div>
+    <div class="a6-ms-title">Role Split</div>
+    <div class="a6-ms-desc">2 on slides, 2 on demo · lock trimmed scope</div>
+  </div>
+  <div class="a6-ms">
+    <div class="a6-ms-time">20:05</div>
+    <div class="a6-ms-title">First Working Slice</div>
+    <div class="a6-ms-desc">1 core loop runs once · instructor check-in</div>
+  </div>
+  <div class="a6-ms">
+    <div class="a6-ms-time">20:30</div>
+    <div class="a6-ms-title">Freeze &amp; Rehearse</div>
+    <div class="a6-ms-desc">Lock slides, record backup clip, 1 dry run</div>
+  </div>
+  <div class="a6-ms is-gold">
+    <div class="a6-ms-time">20:40</div>
+    <div class="a6-ms-title">Submit Links</div>
+    <div class="a6-ms-desc">Zoom Chat + Course Google Drive folder</div>
+  </div>
+</div>
+
+<div class="a6-build-body">
+  <div class="a6-card">
+    <div class="a6-eyebrow">Focus Checklist · Rubric 50 / 30 / 20</div>
+    <ul class="a6-list">
+      <li><strong>Minimum Demo (20%):</strong> 1 core loop working in the smallest setup (2D, Colab, web, or clip)</li>
+      <li><strong>Business Case (50%):</strong> real buyer, unit economics (ROI / BEP), realistic launch window</li>
+      <li><strong>Architecture (30%):</strong> honest System 2 (memory/plan) vs. System 1 (control) boundary</li>
+      <li><strong>Delivery:</strong> 10 min pitch (demo included) + 5 min Q&amp;A</li>
+    </ul>
+  </div>
+  <div class="a6-card is-gold">
+    <div class="a6-eyebrow">Demo Day Pitch Order (20:50-22:05)</div>
+    <div class="a6-order-list">
+      <div class="a6-order-item"><span class="a6-order-num">01</span><span class="a6-order-name"><strong>Keep Going</strong> · Delivery robot recovery</span><span class="a6-order-slot">20:50</span></div>
+      <div class="a6-order-item"><span class="a6-order-num">02</span><span class="a6-order-name"><strong>毛멘텀 (Mo-mentum)</strong> · Scalp massage bot</span><span class="a6-order-slot">21:05</span></div>
+      <div class="a6-order-item"><span class="a6-order-num">03</span><span class="a6-order-name"><strong>Team 3</strong> · Pet-home robot vacuum</span><span class="a6-order-slot">21:20</span></div>
+      <div class="a6-order-item"><span class="a6-order-num">04</span><span class="a6-order-name"><strong>한올봇 (HanolBot)</strong> · Wig implantation</span><span class="a6-order-slot">21:35</span></div>
+      <div class="a6-order-item"><span class="a6-order-num">05</span><span class="a6-order-name"><strong>CleanWorld</strong> · Serving robot clearing</span><span class="a6-order-slot">21:50</span></div>
+    </div>
+  </div>
+</div>
+```
+
+
+
+## Stage Setup · 5 minutes {#break-2}
+
+```{=html}
+<div class="a6-break-box is-gold">
+  <div class="a6-break-kicker">Transition · 20:45 to 20:50</div>
+  <div class="a6-break-clock">Demos Start at 20:50</div>
+  <div class="a6-break-next">Up First: Team 1 · Keep Going (Screen Share &amp; Audio Check)</div>
+  <div class="a6-break-chips">
+    <div class="a6-break-chip"><strong>Cutoff:</strong> Upload to Zoom Chat + Course Drive</div>
+    <div class="a6-break-chip"><strong>Format:</strong> 10 min Pitch (timed) + 5 min Q&amp;A</div>
+    <div class="a6-break-chip"><strong>Order:</strong> Team 1 to Team 5</div>
+  </div>
+</div>
+```
+
+
+
+## Hackathon Showcase · Team 1 {#team-1}
+
+```{=html}
+<div class="a6-team-stage" data-a6-team="team-1" data-duration="600">
+  <div class="a6-team-top">
+    <span class="a6-team-badge">Team 01 / 05</span>
+    <span class="a6-team-slot">20:50-21:05</span>
+    <span class="a6-team-next">Next: Team 2 · 毛멘텀 (Mo-mentum)</span>
+  </div>
+  <div class="a6-team-hero">
+    <div class="a6-team-name">Keep Going</div>
+    <div class="a6-team-topic">Memory-based autonomous recovery for delivery robots</div>
+  </div>
+  <div class="a6-pitch-panel">
+    <div class="a6-timer-label" data-a6-status>10 min Pitch · Demo included</div>
+    <div class="a6-timer-clock" data-a6-clock>10:00</div>
+    <div class="a6-timer-track"><div class="a6-timer-bar" data-a6-bar></div></div>
+    <div class="a6-timer-controls">
+      <button type="button" class="a6-btn is-primary" data-a6-action="toggle">Start Pitch (T)</button>
+      <button type="button" class="a6-btn" data-a6-action="reset">Reset (R)</button>
+      <button type="button" class="a6-btn is-qa" data-a6-action="qa">Switch to Q&amp;A (Q)</button>
+    </div>
+  </div>
+  <div class="a6-qa-panel">
+    <div class="a6-qa-kicker">Open Discussion · No Timer</div>
+    <div class="a6-qa-title">Q&amp;A · Keep Going</div>
+    <div class="a6-qa-sub">Questions from Room 201 and Zoom Chat · Next: Team 2 · 毛멘텀 (Mo-mentum)</div>
+    <button type="button" class="a6-btn is-ghost" data-a6-action="qa">Back to 10:00 Pitch Timer (Q)</button>
+  </div>
+</div>
+```
+
+
+
+## Hackathon Showcase · Team 2 {#team-2}
+
+```{=html}
+<div class="a6-team-stage" data-a6-team="team-2" data-duration="600">
+  <div class="a6-team-top">
+    <span class="a6-team-badge">Team 02 / 05</span>
+    <span class="a6-team-slot">21:05-21:20</span>
+    <span class="a6-team-next">Next: Team 3</span>
+  </div>
+  <div class="a6-team-hero">
+    <div class="a6-team-name">毛멘텀 (Mo-mentum)</div>
+    <div class="a6-team-topic">Shampoo and scalp-massage robotics with tangle-safe control</div>
+  </div>
+  <div class="a6-pitch-panel">
+    <div class="a6-timer-label" data-a6-status>10 min Pitch · Demo included</div>
+    <div class="a6-timer-clock" data-a6-clock>10:00</div>
+    <div class="a6-timer-track"><div class="a6-timer-bar" data-a6-bar></div></div>
+    <div class="a6-timer-controls">
+      <button type="button" class="a6-btn is-primary" data-a6-action="toggle">Start Pitch (T)</button>
+      <button type="button" class="a6-btn" data-a6-action="reset">Reset (R)</button>
+      <button type="button" class="a6-btn is-qa" data-a6-action="qa">Switch to Q&amp;A (Q)</button>
+    </div>
+  </div>
+  <div class="a6-qa-panel">
+    <div class="a6-qa-kicker">Open Discussion · No Timer</div>
+    <div class="a6-qa-title">Q&amp;A · 毛멘텀 (Mo-mentum)</div>
+    <div class="a6-qa-sub">Questions from Room 201 and Zoom Chat · Next: Team 3</div>
+    <button type="button" class="a6-btn is-ghost" data-a6-action="qa">Back to 10:00 Pitch Timer (Q)</button>
+  </div>
+</div>
+```
+
+
+
+## Hackathon Showcase · Team 3 {#team-3}
+
+```{=html}
+<div class="a6-team-stage" data-a6-team="team-3" data-duration="600">
+  <div class="a6-team-top">
+    <span class="a6-team-badge">Team 03 / 05</span>
+    <span class="a6-team-slot">21:20-21:35</span>
+    <span class="a6-team-next">Next: Team 4 · 한올봇 (HanolBot)</span>
+  </div>
+  <div class="a6-team-hero">
+    <div class="a6-team-name">Team 3</div>
+    <div class="a6-team-topic">Pet-home robot vacuum waste detection and no-go-zone memory</div>
+  </div>
+  <div class="a6-pitch-panel">
+    <div class="a6-timer-label" data-a6-status>10 min Pitch · Demo included</div>
+    <div class="a6-timer-clock" data-a6-clock>10:00</div>
+    <div class="a6-timer-track"><div class="a6-timer-bar" data-a6-bar></div></div>
+    <div class="a6-timer-controls">
+      <button type="button" class="a6-btn is-primary" data-a6-action="toggle">Start Pitch (T)</button>
+      <button type="button" class="a6-btn" data-a6-action="reset">Reset (R)</button>
+      <button type="button" class="a6-btn is-qa" data-a6-action="qa">Switch to Q&amp;A (Q)</button>
+    </div>
+  </div>
+  <div class="a6-qa-panel">
+    <div class="a6-qa-kicker">Open Discussion · No Timer</div>
+    <div class="a6-qa-title">Q&amp;A · Team 3</div>
+    <div class="a6-qa-sub">Questions from Room 201 and Zoom Chat · Next: Team 4 · 한올봇 (HanolBot)</div>
+    <button type="button" class="a6-btn is-ghost" data-a6-action="qa">Back to 10:00 Pitch Timer (Q)</button>
+  </div>
+</div>
+```
+
+
+
+## Hackathon Showcase · Team 4 {#team-4}
+
+```{=html}
+<div class="a6-team-stage" data-a6-team="team-4" data-duration="600">
+  <div class="a6-team-top">
+    <span class="a6-team-badge">Team 04 / 05</span>
+    <span class="a6-team-slot">21:35-21:50</span>
+    <span class="a6-team-next">Next: Team 5 · CleanWorld</span>
+  </div>
+  <div class="a6-team-hero">
+    <div class="a6-team-name">한올봇 (HanolBot)</div>
+    <div class="a6-team-topic">Memory-guided custom wig hair-implantation automation</div>
+  </div>
+  <div class="a6-pitch-panel">
+    <div class="a6-timer-label" data-a6-status>10 min Pitch · Demo included</div>
+    <div class="a6-timer-clock" data-a6-clock>10:00</div>
+    <div class="a6-timer-track"><div class="a6-timer-bar" data-a6-bar></div></div>
+    <div class="a6-timer-controls">
+      <button type="button" class="a6-btn is-primary" data-a6-action="toggle">Start Pitch (T)</button>
+      <button type="button" class="a6-btn" data-a6-action="reset">Reset (R)</button>
+      <button type="button" class="a6-btn is-qa" data-a6-action="qa">Switch to Q&amp;A (Q)</button>
+    </div>
+  </div>
+  <div class="a6-qa-panel">
+    <div class="a6-qa-kicker">Open Discussion · No Timer</div>
+    <div class="a6-qa-title">Q&amp;A · 한올봇 (HanolBot)</div>
+    <div class="a6-qa-sub">Questions from Room 201 and Zoom Chat · Next: Team 5 · CleanWorld</div>
+    <button type="button" class="a6-btn is-ghost" data-a6-action="qa">Back to 10:00 Pitch Timer (Q)</button>
+  </div>
+</div>
+```
+
+
+
+## Hackathon Showcase · Team 5 {#team-5}
+
+```{=html}
+<div class="a6-team-stage" data-a6-team="team-5" data-duration="600">
+  <div class="a6-team-top">
+    <span class="a6-team-badge">Team 05 / 05</span>
+    <span class="a6-team-slot">21:50-22:05</span>
+    <span class="a6-team-next">Next: Wrap-up &amp; Closing</span>
+  </div>
+  <div class="a6-team-hero">
+    <div class="a6-team-name">CleanWorld</div>
+    <div class="a6-team-topic">Table-clearing System 2 add-on for serving robots</div>
+  </div>
+  <div class="a6-pitch-panel">
+    <div class="a6-timer-label" data-a6-status>10 min Pitch · Demo included</div>
+    <div class="a6-timer-clock" data-a6-clock>10:00</div>
+    <div class="a6-timer-track"><div class="a6-timer-bar" data-a6-bar></div></div>
+    <div class="a6-timer-controls">
+      <button type="button" class="a6-btn is-primary" data-a6-action="toggle">Start Pitch (T)</button>
+      <button type="button" class="a6-btn" data-a6-action="reset">Reset (R)</button>
+      <button type="button" class="a6-btn is-qa" data-a6-action="qa">Switch to Q&amp;A (Q)</button>
+    </div>
+  </div>
+  <div class="a6-qa-panel">
+    <div class="a6-qa-kicker">Open Discussion · No Timer</div>
+    <div class="a6-qa-title">Q&amp;A · CleanWorld</div>
+    <div class="a6-qa-sub">Questions from Room 201 and Zoom Chat · Next: Wrap-up &amp; Closing</div>
+    <button type="button" class="a6-btn is-ghost" data-a6-action="qa">Back to 10:00 Pitch Timer (Q)</button>
+  </div>
+</div>
+```
+
+
+
+## Three days of Physical AI: full arc {#course-arc}
+
+```{=html}
+<div class="a6-arc-grid">
+  <div class="a6-arc-card">
+    <div class="a6-arc-day">Nov 28 · Session 1</div>
+    <div class="a6-arc-title">Concepts &amp; Business</div>
+    <div class="a6-arc-desc">Data-driven foundations, Physical AI industry map, and business models (Chris Choi &amp; Mir Won).</div>
+  </div>
+  <div class="a6-arc-card">
+    <div class="a6-arc-day">Dec 4 · Session 2</div>
+    <div class="a6-arc-title">Body, Control &amp; Data</div>
+    <div class="a6-arc-desc">Why AI moves into action, robot hardware and control loops, action modalities and scaling data.</div>
+  </div>
+  <div class="a6-arc-card">
+    <div class="a6-arc-day">Dec 5 · Session 3</div>
+    <div class="a6-arc-title">Policies, WAM &amp; Lab</div>
+    <div class="a6-arc-desc">Diffusion Policy, VLA geometry, agentic robotics, World-Action Models, RoboMME &amp; PushT lab.</div>
+  </div>
+  <div class="a6-arc-card is-gold">
+    <div class="a6-arc-day">Dec 11 · Session 4</div>
+    <div class="a6-arc-title">Ethics &amp; Hackathon</div>
+    <div class="a6-arc-desc">Safety, accountability, human agency, and 5 working Physical AI prototypes pitched live.</div>
+  </div>
+</div>
+<div class="a6-takeaway"><strong>Takeaway:</strong> technology gives robots a body; strategic judgment decides where they belong, how unit economics close, and what stays human.</div>
+```
+
+
+
+## Thank you and stay connected {#thank-you}
+
+```{=html}
+<div class="a6-contact-grid">
+  <div class="a6-contact-card">
+    <div>
+      <div class="a6-contact-name">Yunsung Lee</div>
+      <div class="a6-contact-role">Head of Research, WoRV · Maum.AI</div>
+    </div>
+    <div class="a6-contact-links">
+      <div class="a6-contact-row"><span class="a6-contact-k">Email</span><span class="a6-contact-v"><a href="mailto:sung@maum.ai">sung@maum.ai</a></span></div>
+      <div class="a6-contact-row"><span class="a6-contact-k">Slides</span><span class="a6-contact-v"><a href="https://alohays.github.io/paper2pr/">alohays.github.io/paper2pr</a></span></div>
+      <div class="a6-contact-row"><span class="a6-contact-k">Blog</span><span class="a6-contact-v"><a href="https://alohays.github.io/">alohays.github.io</a></span></div>
+      <div class="a6-contact-row"><span class="a6-contact-k">GitHub</span><span class="a6-contact-v"><a href="https://github.com/alohays">github.com/alohays</a></span></div>
+      <div class="a6-contact-row"><span class="a6-contact-k">LinkedIn</span><span class="a6-contact-v"><a href="https://www.linkedin.com/in/yunsung-lee-23a926150/">linkedin.com/in/yunsung-lee-23a926150</a></span></div>
+    </div>
+  </div>
+  <div class="a6-qr-card">
+    <img src="../../Figures/lectures/assist-2026f-6/qr-paper2pr.svg" alt="QR code to alohays.github.io/paper2pr">
+    <div class="a6-qr-label">All Course Decks</div>
+    <div class="a6-qr-url">alohays.github.io/paper2pr</div>
+  </div>
+</div>
+```
+
