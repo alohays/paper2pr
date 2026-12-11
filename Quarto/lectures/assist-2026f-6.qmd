@@ -45,12 +45,12 @@ bibliography: ../../Bibliography_base.bib
   </div>
   <div class="a6-sched-row is-soft">
     <div class="a6-sched-time">20:45-20:50</div>
-    <div class="a6-sched-body"><b>Break &amp; Stage Setup</b><span>Submission check and Team 1 screen test</span></div>
+    <div class="a6-sched-body"><b>Break &amp; Stage Setup</b><span>Submission check and Team 3 screen test</span></div>
     <div class="a6-sched-dur">5 min</div>
   </div>
   <div class="a6-sched-row is-gold">
     <div class="a6-sched-time">20:50-22:05</div>
-    <div class="a6-sched-body"><b>Team Demos &amp; Q&amp;A (Teams 1 to 5)</b><span>10 min pitch + 5 min Q&amp;A per team</span></div>
+    <div class="a6-sched-body"><b>Team Demos &amp; Q&amp;A (Order: 3-5-1-2-4)</b><span>10 min pitch + 5 min Q&amp;A per team</span></div>
     <div class="a6-sched-dur">75 min</div>
   </div>
 </div>
@@ -105,11 +105,11 @@ Following last week (Dec 4-5): Hardware &amp; Control, Action Data, Policies/VLA
   <div class="a6-card is-gold">
     <div class="a6-eyebrow">Demo Day Pitch Order (20:50-22:05)</div>
     <div class="a6-order-list">
-      <div class="a6-order-item"><span class="a6-order-num">01</span><span class="a6-order-name"><strong>Keep Going</strong> · Delivery robot recovery</span><span class="a6-order-slot">20:50</span></div>
-      <div class="a6-order-item"><span class="a6-order-num">02</span><span class="a6-order-name"><strong>毛멘텀 (Mo-mentum)</strong> · Scalp massage bot</span><span class="a6-order-slot">21:05</span></div>
-      <div class="a6-order-item"><span class="a6-order-num">03</span><span class="a6-order-name"><strong>Team 3</strong> · Pet-home robot vacuum</span><span class="a6-order-slot">21:20</span></div>
-      <div class="a6-order-item"><span class="a6-order-num">04</span><span class="a6-order-name"><strong>한올봇 (HanolBot)</strong> · Wig implantation</span><span class="a6-order-slot">21:35</span></div>
-      <div class="a6-order-item"><span class="a6-order-num">05</span><span class="a6-order-name"><strong>CleanWorld</strong> · Serving robot clearing</span><span class="a6-order-slot">21:50</span></div>
+      <div class="a6-order-item"><span class="a6-order-num">01</span><span class="a6-order-name"><strong>Team 3</strong> · Pet-home robot vacuum</span><span class="a6-order-slot">20:50</span></div>
+      <div class="a6-order-item"><span class="a6-order-num">02</span><span class="a6-order-name"><strong>Team 5 · CleanWorld</strong> · Serving robot clearing</span><span class="a6-order-slot">21:05</span></div>
+      <div class="a6-order-item"><span class="a6-order-num">03</span><span class="a6-order-name"><strong>Team 1 · Keep Going</strong> · Delivery robot recovery</span><span class="a6-order-slot">21:20</span></div>
+      <div class="a6-order-item"><span class="a6-order-num">04</span><span class="a6-order-name"><strong>Team 2 · 毛멘텀 (Mo-mentum)</strong> · Scalp massage bot</span><span class="a6-order-slot">21:35</span></div>
+      <div class="a6-order-item"><span class="a6-order-num">05</span><span class="a6-order-name"><strong>Team 4 · 한올봇 (HanolBot)</strong> · Wig implantation</span><span class="a6-order-slot">21:50</span></div>
     </div>
   </div>
 </div>
@@ -158,7 +158,7 @@ Following last week (Dec 4-5): Hardware &amp; Control, Action Data, Policies/VLA
     </div>
     <ul class="a6-list">
       <li>Final submission cutoff before demos: <strong>20:45</strong></li>
-      <li>Pitch order follows team numbers (Team 1 through Team 5)</li>
+      <li>Pitch order: <strong>Team 3 → Team 5 → Team 1 → Team 2 → Team 4</strong></li>
       <li>5 min open Q&amp;A (no timer) in Room 201 and Zoom Chat after each pitch</li>
     </ul>
   </div>
@@ -1045,11 +1045,79 @@ Any thoughts, pushback, or questions from Part 1 and Part 2.
 <div class="a6-break-box is-gold">
   <div class="a6-break-kicker">Transition · 20:45 to 20:50</div>
   <div class="a6-break-clock">Demos Start at 20:50</div>
-  <div class="a6-break-next">Up First: Team 1 · Keep Going (Screen Share &amp; Audio Check)</div>
+  <div class="a6-break-next">Up First: Team 3 (Screen Share &amp; Audio Check)</div>
   <div class="a6-break-chips">
     <div class="a6-break-chip"><strong>Cutoff:</strong> Upload to Zoom Chat + Course Drive</div>
     <div class="a6-break-chip"><strong>Format:</strong> 10 min Pitch (timed) + 5 min Q&amp;A</div>
-    <div class="a6-break-chip"><strong>Order:</strong> Team 1 to Team 5</div>
+    <div class="a6-break-chip"><strong>Order:</strong> 3 → 5 → 1 → 2 → 4</div>
+  </div>
+</div>
+```
+
+
+
+## Hackathon Showcase · Team 3 {#team-3}
+
+```{=html}
+<div class="a6-team-stage" data-a6-team="team-3" data-duration="600">
+  <div class="a6-team-top">
+    <span class="a6-team-badge">Pitch 01 / 05 · Team 3</span>
+    <span class="a6-team-slot">20:50-21:05</span>
+    <span class="a6-team-next">Next: Team 5 · CleanWorld</span>
+  </div>
+  <div class="a6-team-hero">
+    <div class="a6-team-name">Team 3</div>
+    <div class="a6-team-topic">Pet-home robot vacuum waste detection and no-go-zone memory</div>
+  </div>
+  <div class="a6-pitch-panel">
+    <div class="a6-timer-label" data-a6-status>10 min Pitch · Demo included</div>
+    <div class="a6-timer-clock" data-a6-clock>10:00</div>
+    <div class="a6-timer-track"><div class="a6-timer-bar" data-a6-bar></div></div>
+    <div class="a6-timer-controls">
+      <button type="button" class="a6-btn is-primary" data-a6-action="toggle">Start Pitch (T)</button>
+      <button type="button" class="a6-btn" data-a6-action="reset">Reset (R)</button>
+      <button type="button" class="a6-btn is-qa" data-a6-action="qa">Switch to Q&amp;A (Q)</button>
+    </div>
+  </div>
+  <div class="a6-qa-panel">
+    <div class="a6-qa-kicker">Open Discussion · No Timer</div>
+    <div class="a6-qa-title">Q&amp;A · Team 3</div>
+    <div class="a6-qa-sub">Questions from Room 201 and Zoom Chat · Next: Team 5 · CleanWorld</div>
+    <button type="button" class="a6-btn is-ghost" data-a6-action="qa">Back to 10:00 Pitch Timer (Q)</button>
+  </div>
+</div>
+```
+
+
+
+## Hackathon Showcase · Team 5 {#team-5}
+
+```{=html}
+<div class="a6-team-stage" data-a6-team="team-5" data-duration="600">
+  <div class="a6-team-top">
+    <span class="a6-team-badge">Pitch 02 / 05 · Team 5</span>
+    <span class="a6-team-slot">21:05-21:20</span>
+    <span class="a6-team-next">Next: Team 1 · Keep Going</span>
+  </div>
+  <div class="a6-team-hero">
+    <div class="a6-team-name">CleanWorld</div>
+    <div class="a6-team-topic">Table-clearing System 2 add-on for serving robots</div>
+  </div>
+  <div class="a6-pitch-panel">
+    <div class="a6-timer-label" data-a6-status>10 min Pitch · Demo included</div>
+    <div class="a6-timer-clock" data-a6-clock>10:00</div>
+    <div class="a6-timer-track"><div class="a6-timer-bar" data-a6-bar></div></div>
+    <div class="a6-timer-controls">
+      <button type="button" class="a6-btn is-primary" data-a6-action="toggle">Start Pitch (T)</button>
+      <button type="button" class="a6-btn" data-a6-action="reset">Reset (R)</button>
+      <button type="button" class="a6-btn is-qa" data-a6-action="qa">Switch to Q&amp;A (Q)</button>
+    </div>
+  </div>
+  <div class="a6-qa-panel">
+    <div class="a6-qa-kicker">Open Discussion · No Timer</div>
+    <div class="a6-qa-title">Q&amp;A · CleanWorld</div>
+    <div class="a6-qa-sub">Questions from Room 201 and Zoom Chat · Next: Team 1 · Keep Going</div>
+    <button type="button" class="a6-btn is-ghost" data-a6-action="qa">Back to 10:00 Pitch Timer (Q)</button>
   </div>
 </div>
 ```
@@ -1061,8 +1129,8 @@ Any thoughts, pushback, or questions from Part 1 and Part 2.
 ```{=html}
 <div class="a6-team-stage" data-a6-team="team-1" data-duration="600">
   <div class="a6-team-top">
-    <span class="a6-team-badge">Team 01 / 05</span>
-    <span class="a6-team-slot">20:50-21:05</span>
+    <span class="a6-team-badge">Pitch 03 / 05 · Team 1</span>
+    <span class="a6-team-slot">21:20-21:35</span>
     <span class="a6-team-next">Next: Team 2 · 毛멘텀 (Mo-mentum)</span>
   </div>
   <div class="a6-team-hero">
@@ -1090,16 +1158,14 @@ Any thoughts, pushback, or questions from Part 1 and Part 2.
 
 
 
-
-
 ## Hackathon Showcase · Team 2 {#team-2}
 
 ```{=html}
 <div class="a6-team-stage" data-a6-team="team-2" data-duration="600">
   <div class="a6-team-top">
-    <span class="a6-team-badge">Team 02 / 05</span>
-    <span class="a6-team-slot">21:05-21:20</span>
-    <span class="a6-team-next">Next: Team 3</span>
+    <span class="a6-team-badge">Pitch 04 / 05 · Team 2</span>
+    <span class="a6-team-slot">21:35-21:50</span>
+    <span class="a6-team-next">Next: Team 4 · 한올봇 (HanolBot)</span>
   </div>
   <div class="a6-team-hero">
     <div class="a6-team-name">毛멘텀 (Mo-mentum)</div>
@@ -1118,42 +1184,6 @@ Any thoughts, pushback, or questions from Part 1 and Part 2.
   <div class="a6-qa-panel">
     <div class="a6-qa-kicker">Open Discussion · No Timer</div>
     <div class="a6-qa-title">Q&amp;A · 毛멘텀 (Mo-mentum)</div>
-    <div class="a6-qa-sub">Questions from Room 201 and Zoom Chat · Next: Team 3</div>
-    <button type="button" class="a6-btn is-ghost" data-a6-action="qa">Back to 10:00 Pitch Timer (Q)</button>
-  </div>
-</div>
-```
-
-
-
-
-
-## Hackathon Showcase · Team 3 {#team-3}
-
-```{=html}
-<div class="a6-team-stage" data-a6-team="team-3" data-duration="600">
-  <div class="a6-team-top">
-    <span class="a6-team-badge">Team 03 / 05</span>
-    <span class="a6-team-slot">21:20-21:35</span>
-    <span class="a6-team-next">Next: Team 4 · 한올봇 (HanolBot)</span>
-  </div>
-  <div class="a6-team-hero">
-    <div class="a6-team-name">Team 3</div>
-    <div class="a6-team-topic">Pet-home robot vacuum waste detection and no-go-zone memory</div>
-  </div>
-  <div class="a6-pitch-panel">
-    <div class="a6-timer-label" data-a6-status>10 min Pitch · Demo included</div>
-    <div class="a6-timer-clock" data-a6-clock>10:00</div>
-    <div class="a6-timer-track"><div class="a6-timer-bar" data-a6-bar></div></div>
-    <div class="a6-timer-controls">
-      <button type="button" class="a6-btn is-primary" data-a6-action="toggle">Start Pitch (T)</button>
-      <button type="button" class="a6-btn" data-a6-action="reset">Reset (R)</button>
-      <button type="button" class="a6-btn is-qa" data-a6-action="qa">Switch to Q&amp;A (Q)</button>
-    </div>
-  </div>
-  <div class="a6-qa-panel">
-    <div class="a6-qa-kicker">Open Discussion · No Timer</div>
-    <div class="a6-qa-title">Q&amp;A · Team 3</div>
     <div class="a6-qa-sub">Questions from Room 201 and Zoom Chat · Next: Team 4 · 한올봇 (HanolBot)</div>
     <button type="button" class="a6-btn is-ghost" data-a6-action="qa">Back to 10:00 Pitch Timer (Q)</button>
   </div>
@@ -1162,16 +1192,14 @@ Any thoughts, pushback, or questions from Part 1 and Part 2.
 
 
 
-
-
 ## Hackathon Showcase · Team 4 {#team-4}
 
 ```{=html}
 <div class="a6-team-stage" data-a6-team="team-4" data-duration="600">
   <div class="a6-team-top">
-    <span class="a6-team-badge">Team 04 / 05</span>
-    <span class="a6-team-slot">21:35-21:50</span>
-    <span class="a6-team-next">Next: Team 5 · CleanWorld</span>
+    <span class="a6-team-badge">Pitch 05 / 05 · Team 4</span>
+    <span class="a6-team-slot">21:50-22:05</span>
+    <span class="a6-team-next">Next: Wrap-up &amp; Closing</span>
   </div>
   <div class="a6-team-hero">
     <div class="a6-team-name">한올봇 (HanolBot)</div>
@@ -1190,42 +1218,6 @@ Any thoughts, pushback, or questions from Part 1 and Part 2.
   <div class="a6-qa-panel">
     <div class="a6-qa-kicker">Open Discussion · No Timer</div>
     <div class="a6-qa-title">Q&amp;A · 한올봇 (HanolBot)</div>
-    <div class="a6-qa-sub">Questions from Room 201 and Zoom Chat · Next: Team 5 · CleanWorld</div>
-    <button type="button" class="a6-btn is-ghost" data-a6-action="qa">Back to 10:00 Pitch Timer (Q)</button>
-  </div>
-</div>
-```
-
-
-
-
-
-## Hackathon Showcase · Team 5 {#team-5}
-
-```{=html}
-<div class="a6-team-stage" data-a6-team="team-5" data-duration="600">
-  <div class="a6-team-top">
-    <span class="a6-team-badge">Team 05 / 05</span>
-    <span class="a6-team-slot">21:50-22:05</span>
-    <span class="a6-team-next">Next: Wrap-up &amp; Closing</span>
-  </div>
-  <div class="a6-team-hero">
-    <div class="a6-team-name">CleanWorld</div>
-    <div class="a6-team-topic">Table-clearing System 2 add-on for serving robots</div>
-  </div>
-  <div class="a6-pitch-panel">
-    <div class="a6-timer-label" data-a6-status>10 min Pitch · Demo included</div>
-    <div class="a6-timer-clock" data-a6-clock>10:00</div>
-    <div class="a6-timer-track"><div class="a6-timer-bar" data-a6-bar></div></div>
-    <div class="a6-timer-controls">
-      <button type="button" class="a6-btn is-primary" data-a6-action="toggle">Start Pitch (T)</button>
-      <button type="button" class="a6-btn" data-a6-action="reset">Reset (R)</button>
-      <button type="button" class="a6-btn is-qa" data-a6-action="qa">Switch to Q&amp;A (Q)</button>
-    </div>
-  </div>
-  <div class="a6-qa-panel">
-    <div class="a6-qa-kicker">Open Discussion · No Timer</div>
-    <div class="a6-qa-title">Q&amp;A · CleanWorld</div>
     <div class="a6-qa-sub">Questions from Room 201 and Zoom Chat · Next: Wrap-up &amp; Closing</div>
     <button type="button" class="a6-btn is-ghost" data-a6-action="qa">Back to 10:00 Pitch Timer (Q)</button>
   </div>
