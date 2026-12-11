@@ -459,7 +459,7 @@ A promise to pause became **the company's own choice.**
 [Dec 2026 Risk Report: automated AI R&amp;D risk raised from **low** to **uncertain.**]{.fragment}
 
 ::: {.footnote}
-GovAI on Anthropic's RSP v3.0 · METR Nov 2026 · Anthropic Risk Report update, Dec 2026
+GovAI on Anthropic's RSP v3.0 · METR Nov 2026 · Anthropic Risk Report update, 10 Dec 2026
 :::
 
 

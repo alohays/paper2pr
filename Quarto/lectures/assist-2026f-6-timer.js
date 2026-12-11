@@ -36,6 +36,19 @@
     var running = false;
     var qaMode = false;
     var intervalId = null;
+    var endTimeMs = null;
+
+    function syncRemaining() {
+      if (!running || endTimeMs === null) return;
+      var left = Math.ceil((endTimeMs - Date.now()) / 1000);
+      if (left <= 0) {
+        remaining = 0;
+        pause();
+      } else if (left !== remaining) {
+        remaining = left;
+        render();
+      }
+    }
 
     function render() {
       if (clockEl) clockEl.textContent = formatTime(remaining);
@@ -79,10 +92,14 @@
     }
 
     function pause() {
+      if (running && endTimeMs !== null) {
+        remaining = Math.max(0, Math.ceil((endTimeMs - Date.now()) / 1000));
+      }
       if (intervalId !== null) {
         window.clearInterval(intervalId);
         intervalId = null;
       }
+      endTimeMs = null;
       running = false;
       render();
     }
@@ -92,18 +109,9 @@
       if (remaining <= 0) remaining = duration;
       if (running) return;
       running = true;
+      endTimeMs = Date.now() + remaining * 1000;
       render();
-      intervalId = window.setInterval(function () {
-        if (remaining > 0) {
-          remaining -= 1;
-        }
-        if (remaining <= 0) {
-          remaining = 0;
-          pause();
-          return;
-        }
-        render();
-      }, 1000);
+      intervalId = window.setInterval(syncRemaining, 250);
     }
 
     function toggleRun() {
@@ -133,23 +141,26 @@
     if (startBtn) {
       startBtn.addEventListener("click", function (e) {
         e.stopPropagation();
+        startBtn.blur();
         toggleRun();
       });
     }
     if (resetBtn) {
       resetBtn.addEventListener("click", function (e) {
         e.stopPropagation();
+        resetBtn.blur();
         reset();
       });
     }
     qaBtns.forEach(function (btn) {
       btn.addEventListener("click", function (e) {
         e.stopPropagation();
+        btn.blur();
         toggleQA();
       });
     });
 
-    var ctrl = { pause: pause, toggleRun: toggleRun, reset: reset, toggleQA: toggleQA };
+    var ctrl = { pause: pause, sync: syncRemaining, toggleRun: toggleRun, reset: reset, toggleQA: toggleQA };
     controllers.set(stage, ctrl);
     render();
     return ctrl;
@@ -167,6 +178,14 @@
     var stages = document.querySelectorAll("[data-a6-team]");
     stages.forEach(initStage);
 
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden) {
+        stages.forEach(function (st) {
+          if (controllers.has(st)) controllers.get(st).sync();
+        });
+      }
+    });
+
     if (window.Reveal && typeof window.Reveal.on === "function") {
       window.Reveal.on("slidechanged", function (ev) {
         if (ev && ev.previousSlide) {
@@ -180,6 +199,10 @@
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       var tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
       if (tag === "input" || tag === "textarea" || tag === "select") return;
+      if (window.Reveal) {
+        if (typeof window.Reveal.isOverview === "function" && window.Reveal.isOverview()) return;
+        if (typeof window.Reveal.isPaused === "function" && window.Reveal.isPaused()) return;
+      }
 
       var stage = getActiveStage();
       if (!stage) return;
