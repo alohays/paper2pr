@@ -9,7 +9,7 @@ landing_order: 9
 audience:
   assumes: none
   size: "20"
-  description: "Working-professional MBA students (aSSIST AI & Strategic Management MBA, 2026-2). Integrated Session 4 deck: Opening (5 min), Ethics/Safety/Philosophy lecture (50 min, adapted from DGIST W14 with Dec 11 updates), static Break/Build Sprint idle boards (70 min), 5-team Pitch Timer & Q&A showcase slides (75 min), and Course Wrap-up (10 min)."
+  description: "Working-professional MBA students (aSSIST AI & Strategic Management MBA, 2026-2). Integrated Session 4 deck: 70-min Team Build Sprint idle board, 10-min Break, 5-min Demo Day Briefing, 50-min Ethics/Safety/Philosophy lecture (adapted from DGIST W14 with Dec 11 updates), 5-min Stage Setup, 5-team Pitch Timer & Q&A showcase slides (75 min), and Course Wrap-up (10 min)."
 delivery: hybrid
 duration_min: 225
 video_min: 2
