@@ -313,6 +313,16 @@ figures:
     licence: repo
     third_party: false
 
+  - file: originals/coffee-drop-frame.png
+    source: "Physical Intelligence, 2025"
+    licence: "Local educational reference; original source rights retained."
+    third_party: true
+
+  - file: originals/pi07-coffee-frame.png
+    source: "Physical Intelligence, 2026"
+    licence: "Local educational reference; original source rights retained."
+    third_party: true
+
   - file: originals/pi07-desk-frame.png
     source: "Physical Intelligence, 2026"
     licence: "Local educational reference; original source rights retained."

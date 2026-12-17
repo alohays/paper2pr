@@ -296,9 +296,13 @@ Next observation differs from the demonstrations
 
 
 
-## Collect experience, then learn from it {#collect-learn data-chapter="2" data-seconds="38" }
+## Collect experience, then learn from it {#collect-learn data-chapter="2" data-seconds="40" }
 
 {{< inline-svg ../../Figures/lectures/dgist-2026f-w09/teaching/experience-records.svg width="100%" >}}
+
+::: {.footnote}
+[Physical Intelligence, 2025](https://arxiv.org/abs/2511.14759) · [Physical Intelligence, 2026](https://www.pi.website/blog/pi07) · Illustrative records; frames from the lecture clips
+:::
 
 
 
@@ -716,7 +720,7 @@ What extra experience did the model receive?
 
 
 
-## RECAP: experience and corrections {#recap-experience data-chapter="4" data-seconds="46" }
+## RECAP step 1 · Try: experience and corrections {#recap-experience data-chapter="4" data-seconds="46" }
 
 {{< inline-svg ../../Figures/lectures/dgist-2026f-w09/teaching/recap-experience.svg width="100%" >}}
 
@@ -726,7 +730,7 @@ What extra experience did the model receive?
 
 
 
-## Learning to evaluate progress {#value data-chapter="4" data-seconds="35" .value-figure}
+## RECAP step 2 · Score: learning to evaluate progress {#value data-chapter="4" data-seconds="35" .value-figure}
 
 ```{=html}
 <div class="value-phase-labels"><span>Repeated drops</span><span>Progress resumes</span></div>
@@ -740,7 +744,7 @@ What extra experience did the model receive?
 
 
 
-## Using evaluation to improve actions {#advantage data-chapter="4" data-seconds="46" }
+## RECAP step 3 · Improve: the score trains actions {#advantage data-chapter="4" data-seconds="46" }
 
 ::: {.mechanism}
 
