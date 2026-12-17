@@ -70,8 +70,9 @@ quarto render Quarto/<genre>/<deck>.qmd      # render one deck locally
 
 With Claude Code, `/new-deck` interviews for the premises, scaffolds the
 deck, and carries authoring through the quality gate; `/slide-excellence`
-runs the review fan-out. Speaker notes (`::: {.notes}`) stay local: a git
-clean filter keeps them out of commits and CI strips them from the HTML.
+runs the review fan-out. Speaker notes (`::: {.notes}`) stay out of this
+repository: a git clean filter removes them from commits and CI strips them
+from the HTML. Run `bash scripts/setup-git-filters.sh` once after cloning.
 
 ## Layout
 
@@ -82,8 +83,7 @@ paper2pr/
 ├── Figures/           # Per-deck figures, Figures/<genre>/<deck>/
 ├── assets/            # Diagrams for this README and AGENTS.md (never deployed)
 ├── scripts/           # Render, assemble, gate, and test utilities (stdlib Python + bash)
-├── .claude/           # Rules, skills, agents, hooks
-└── quality_reports/   # Plans and session logs (history)
+└── .claude/           # Rules, skills, agents, hooks
 ```
 
 `docs/` is the local preview output of `scripts/sync_to_docs.sh`; it is

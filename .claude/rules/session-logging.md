@@ -2,6 +2,7 @@
 
 **Location:** `quality_reports/session_logs/YYYY-MM-DD_description.md`
 **Template:** `templates/session-log.md`
+**Saving:** the folder is a link into the private companion; `bash scripts/private.sh sync` saves it (AGENTS.md, Private Companion)
 
 ## Three Triggers (all proactive)
 

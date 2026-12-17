@@ -71,15 +71,20 @@ Quarto/_fixtures/video/videos/
 # would have committed 3.3 MB of them.
 Quarto/videos/
 
-# Speaker notes backup (local only, not shared).
+# Private material. It lives in the private companion repository, checked out
+# at .private/, and these paths are links into it (scripts/private.sh). No
+# trailing slash: a pattern with one does not match a symlink.
 # NOTE: gitignore does not apply to files already tracked. .speaker-notes/
 # SUNY.json was committed to the public repo before this rule could bite and
-# had to be removed with `git rm --cached`. If a backup ever shows up in
-# `git status` as staged, it is being tracked -- untrack it, do not commit it.
-.speaker-notes/
-
-# Presenter scripts (local only — the deployed deck must not carry them)
-Quarto/_script/
+# had to be removed with `git rm --cached`. The pre-commit and pre-push hooks
+# refuse these paths for the same reason.
+/.private
+/private
+/.speaker-notes
+/quality_reports
+/Quarto/_script
+/.local
+/tmp
 
 # PDF handouts written by scripts/export_pdf.sh (uploaded to the LMS by hand)
 exports/
@@ -92,25 +97,7 @@ index_files/
 # GitHub Pages output (deployed via CI/CD, not tracked in git)
 docs/
 
-# SUNY script-compression working files (word counts + editing notes).
-# Untracked *and* unignored is the state that invites an accidental commit
-# of script material -- pick one. This picks ignored.
-quality_reports/suny_script_compression/
-
 # Fixture media and screenshots stay local: media/ holds third-party stills and
 # clips, shots/ is regenerable evidence (quarto render + shoot.sh).
 Quarto/_fixtures/theme-mockups/media/
 Quarto/_fixtures/**/shots/
-
-# Local DGIST W06 preparation records can quote the private speaker script.
-/.local/dgist-w06-source-library/
-/quality_reports/dgist-2026f-w06_speaker_notes_report.md
-/quality_reports/plans/*dgist*w06*
-/quality_reports/reviews/*dgist*w06*
-/quality_reports/session_logs/*dgist*w06*
-
-# Private recording analysis and speaker-script audit derivatives.
-.local/dgist-w09-script-voice-2026-10-13/
-
-# W09 rehearsal evidence contains private speaker-note text and source snapshots.
-/.local/dgist-w09-*/

@@ -2,8 +2,14 @@
 """Backup and restore speaker notes for QMD files.
 
 Speaker notes live in the working directory but are stripped by git clean
-filters. This script backs them up to .speaker-notes/ (gitignored) so they
-can be restored after git checkout or on a new machine.
+filters. This script backs them up to .speaker-notes/ (gitignored, and a
+link to the private checkout or a synced folder; see scripts/private.sh) so
+they can be restored after git checkout or on a new machine.
+
+The backup is shared by every checkout and both machines, so each checkout
+remembers which version it last read or wrote. When only one side changed,
+backup and restore carry the newer version over. When both did, they stop and
+say so instead of overwriting notes written elsewhere.
 
 Notes live in two places (see scripts/strip_qmd_notes.py), and both are
 backed up: `::: {.notes}` divs in the body, and the `data-notes:` block
@@ -27,11 +33,18 @@ Usage:
     python3 scripts/backup_notes.py restore DreamZero
     python3 scripts/backup_notes.py backup              # all QMD files
     python3 scripts/backup_notes.py restore              # all backed-up files
+
+    --force   backup: replace a backup that changed elsewhere
+              restore: replace the deck's own notes with the backup
+    --exact   restore only where the backup fits the deck byte for byte
+    --quiet   print only what needs attention
 """
 
+import argparse
 import hashlib
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -54,6 +67,45 @@ BACKUP_FORMAT = 3
 
 def _sha1(text: str) -> str:
     return hashlib.sha1(text.encode("utf-8")).hexdigest()
+
+
+def _seen_path():
+    """Where this checkout remembers the backup versions it has read. Inside
+    the git dir, so every worktree keeps its own and nothing can commit it."""
+    r = subprocess.run(["git", "rev-parse", "--git-path", "paper2pr-notes.json"],
+                       cwd=REPO_ROOT, capture_output=True, text=True)
+    return REPO_ROOT / r.stdout.strip() if r.returncode == 0 else None
+
+
+def _load_seen() -> dict:
+    path = _seen_path()
+    if path is None or not path.exists():
+        return {}
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def _remember(slug: str, backup_text: str) -> None:
+    path = _seen_path()
+    seen = _load_seen()
+    if path is None or seen.get(slug) == _sha1(backup_text):
+        return
+    seen[slug] = _sha1(backup_text)
+    path.write_text(json.dumps(seen, indent=2, sort_keys=True), encoding="utf-8")
+
+
+def _mark_clean(qmd_path: Path) -> None:
+    """Tell git that the working file, notes and all, is the committed deck.
+
+    Git compares file sizes before it runs the clean filter, so a deck whose
+    notes were just written counts as locally modified and blocks the next
+    pull. Re-adding it refreshes the recorded size. Only when the slides are
+    unchanged: this must never stage anyone's edit. A note that was not backed
+    up is never marked, so git keeps refusing to overwrite it."""
+    path = str(qmd_path)
+    run = lambda *a: subprocess.run(["git", *a, "--", path], cwd=REPO_ROOT,
+                                    capture_output=True).returncode
+    if run("ls-files", "--error-unmatch") == 0 and run("diff", "--quiet") == 0:
+        run("add")
 
 
 def resolve(name: str) -> deckpath.Deck:
@@ -137,34 +189,56 @@ def extract(content: str) -> tuple[str, list[dict], list[dict]]:
     return stripped2, title_notes, div_notes
 
 
-def backup(name: str) -> None:
-    """Backup notes from QMD to .speaker-notes/."""
-    qmd_path = find_qmd(name)
-    content = qmd_path.read_text(encoding="utf-8")
+def _payload(qmd_path: Path, content: str):
+    """The backup text this deck would write, or None when it has no notes."""
     stripped, title_notes, div_notes = extract(content)
-
     if not div_notes and not title_notes:
-        print(f"No notes found in {qmd_path.name}")
-        return
-
-    # Backups are genre-scoped like everything else a deck owns, so a lecture
-    # and a paper review can share a name without overwriting each other.
-    out_path = resolve(name).notes_json
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    data = {
+        return None
+    return json.dumps({
         "format": BACKUP_FORMAT,
         "qmd": str(qmd_path.relative_to(REPO_ROOT)),
         "stripped_sha1": _sha1(stripped),
         "original_sha1": _sha1(content),
         "title_notes": title_notes,
         "notes": div_notes,
-    }
-    out_path.write_text(
-        json.dumps(data, ensure_ascii=False, indent=2),
-        encoding="utf-8",
-    )
-    extra = " + title-slide notes" if title_notes else ""
-    print(f"Backed up {len(div_notes)} notes{extra} to {out_path}")
+    }, ensure_ascii=False, indent=2)
+
+
+def backup(name: str, force: bool = False, quiet: bool = False) -> bool:
+    """Backup notes from QMD to .speaker-notes/. False when refused."""
+    deck = resolve(name)
+    qmd_path = find_qmd(name)
+    payload = _payload(qmd_path, qmd_path.read_text(encoding="utf-8"))
+    if payload is None:
+        if not quiet:
+            print(f"No notes found in {qmd_path.name}")
+        return True
+
+    # Backups are genre-scoped like everything else a deck owns, so a lecture
+    # and a paper review can share a name without overwriting each other.
+    out_path = deck.notes_json
+    if out_path.exists():
+        current = out_path.read_text(encoding="utf-8")
+        if current == payload:
+            _remember(deck.slug, current)
+            _mark_clean(qmd_path)
+            if not quiet:
+                print(f"{qmd_path.name}: backup is already up to date")
+            return True
+        if not force and _load_seen().get(deck.slug) != _sha1(current):
+            print(f"{qmd_path.name}: NOT backed up. The backup changed since this "
+                  f"checkout last read it, probably on another machine.\n"
+                  f"  Keep the backup: backup_notes.py restore {deck.slug} --force\n"
+                  f"  Keep this deck:  backup_notes.py backup {deck.slug} --force")
+            return False
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(payload, encoding="utf-8")
+    _remember(deck.slug, payload)
+    _mark_clean(qmd_path)
+    data = json.loads(payload)
+    extra = " + title-slide notes" if data["title_notes"] else ""
+    print(f"Backed up {len(data['notes'])} notes{extra} to {out_path}")
+    return True
 
 
 def _note_lines(note: dict) -> list:
@@ -211,7 +285,7 @@ def _find_anchor(lines: list, anchor: str, ordinal: int):
     return None
 
 
-def _restore_by_anchor(qmd_path: Path, content: str, data: dict) -> None:
+def _restore_by_anchor(qmd_path: Path, content: str, data: dict) -> bool:
     """Best-effort restore into a file that changed since the backup: each
     note goes back after the line it originally followed. Spacing may gain
     a blank line; placement stays per-slide."""
@@ -247,9 +321,10 @@ def _restore_by_anchor(qmd_path: Path, content: str, data: dict) -> None:
     tail = f", {skipped} skipped" if skipped else ""
     print(f"Restored {restored} note block(s) to {qmd_path.name} "
           f"(anchored{tail})")
+    return skipped == 0
 
 
-def _restore_v1(qmd_path: Path, content: str, notes: list) -> None:
+def _restore_v1(qmd_path: Path, content: str, notes: list) -> bool:
     """The original heading-keyed restore, kept for old list-format
     backups (paper decks whose notes all sit under their own heading)."""
     lines = content.split("\n")
@@ -282,29 +357,67 @@ def _restore_v1(qmd_path: Path, content: str, notes: list) -> None:
 
     qmd_path.write_text("\n".join(lines), encoding="utf-8")
     print(f"Restored {len(insertions)} notes to {qmd_path.name} (v1 backup)")
+    return len(insertions) == len(notes)
 
 
-def restore(name: str, missing_ok: bool = False) -> None:
-    """Restore notes from .speaker-notes/ into QMD."""
-    backup_path = resolve(name).notes_json
+def restore(name: str, missing_ok: bool = False, force: bool = False,
+            exact: bool = False, quiet: bool = False) -> bool:
+    """Restore notes from .speaker-notes/ into QMD. False when refused."""
+    deck = resolve(name)
+    backup_path = deck.notes_json
     if not backup_path.exists():
         if missing_ok:
-            return
+            return True
         sys.exit(f"Error: No backup found at {backup_path}")
 
     qmd_path = find_qmd(name)
     content = qmd_path.read_text(encoding="utf-8")
+    backup_text = backup_path.read_text(encoding="utf-8")
+    mine = _payload(qmd_path, content)
+    if mine == backup_text:
+        _remember(deck.slug, backup_text)
+        _mark_clean(qmd_path)
+        if not quiet:
+            print(f"{qmd_path.name} already has these notes")
+        return True
+    if mine is not None:
+        # The deck has other notes. Replacing them is safe only when they are
+        # the version last backed up from or restored to this checkout.
+        seen = _load_seen().get(deck.slug)
+        if not force and seen == _sha1(backup_text):
+            if not quiet:
+                print(f"{qmd_path.name} was edited since the last backup; "
+                      f"nothing newer to restore")
+            return True
+        if not force and seen != _sha1(mine):
+            print(f"{qmd_path.name}: notes left alone. They differ from the backup "
+                  f"and were never backed up from here.\n"
+                  f"  Keep this deck:  backup_notes.py backup {deck.slug} --force\n"
+                  f"  Keep the backup: backup_notes.py restore {deck.slug} --force")
+            return False
+        content = strip_qmd_notes.strip_notes(content)
 
-    # Check if notes already exist
-    if strip_qmd_notes.find_note_divs(content) or re.search(
-            r'^\s*data-notes:', content, re.MULTILINE):
-        print(f"{qmd_path.name} already has notes. Skipping restore.")
-        return
+    if exact:
+        wanted = json.loads(backup_text)
+        if isinstance(wanted, list) or wanted["stripped_sha1"] != _sha1(content):
+            print(f"{qmd_path.name}: the slides differ from the ones the notes were "
+                  f"backed up with, so the notes were not touched.\n"
+                  f"  Place them by slide: backup_notes.py restore {deck.slug}")
+            return False
+    # A restore that had to drop a note is not remembered, so the next backup
+    # refuses to replace the complete version with the incomplete one.
+    complete = _write_restored(qmd_path, content, backup_text)
+    if complete:
+        _remember(deck.slug, backup_text)
+        _mark_clean(qmd_path)
+    return complete
 
-    data = json.loads(backup_path.read_text(encoding="utf-8"))
+
+def _write_restored(qmd_path: Path, content: str, backup_text: str) -> bool:
+    """Put the notes into the stripped deck. False when a note found no place."""
+    data = json.loads(backup_text)
     if isinstance(data, list):
-        _restore_v1(qmd_path, content, data)
-        return
+        return _restore_v1(qmd_path, content, data)
 
     if _sha1(content) == data["stripped_sha1"]:
         restored = _reinsert_exact(content, data)
@@ -315,36 +428,39 @@ def restore(name: str, missing_ok: bool = False) -> None:
         extra = " + title-slide notes" if data.get("title_notes") else ""
         print(f"Restored {len(data['notes'])} notes{extra} to "
               f"{qmd_path.name} (exact)")
-        return
+        return True
 
     print(f"  {qmd_path.name} changed since the backup; anchoring notes to "
           f"the lines they followed")
-    _restore_by_anchor(qmd_path, content, data)
+    return _restore_by_anchor(qmd_path, content, data)
 
 
 def main():
-    if len(sys.argv) < 2:
-        print("Usage: backup_notes.py <backup|restore> [PaperName]")
-        sys.exit(1)
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("action", choices=["backup", "restore"])
+    ap.add_argument("deck", nargs="?", help="default: every deck")
+    ap.add_argument("--force", action="store_true")
+    ap.add_argument("--exact", action="store_true")
+    ap.add_argument("--quiet", action="store_true")
+    args = ap.parse_args()
 
-    action = sys.argv[1]
-    sweep = len(sys.argv) < 3
-    if not sweep:
-        names = [sys.argv[2]]
-    else:
-        # Every deck, addressed as genre/name so the sweep stays unambiguous
-        # even if two genres ever share a deck name.
-        names = [d.slug for d in deckpath.all_decks()]
+    # Every deck is addressed as genre/name in a sweep, so it stays
+    # unambiguous even if two genres ever share a deck name.
+    sweep = args.deck is None
+    if sweep and args.force:
+        ap.error("--force needs a deck name")
+    names = [d.slug for d in deckpath.all_decks()] if sweep else [args.deck]
 
+    ok = True
     for name in names:
-        if action == "backup":
-            backup(name)
-        elif action == "restore":
+        if args.action == "backup":
+            ok &= backup(name, force=args.force, quiet=args.quiet)
+        else:
             # In a sweep, a deck without a backup is simply not restored
             # (the usage says "all backed-up files"); by name it is an error.
-            restore(name, missing_ok=sweep)
-        else:
-            sys.exit(f"Unknown action: {action}")
+            ok &= restore(name, missing_ok=sweep, force=args.force,
+                          exact=args.exact, quiet=args.quiet)
+    sys.exit(0 if ok else 1)
 
 
 if __name__ == "__main__":

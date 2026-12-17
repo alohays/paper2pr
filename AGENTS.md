@@ -36,12 +36,12 @@
 
 ## Speaker Notes Policy
 
-Speaker notes (a fenced div in the `notes` class, plus the front matter `title-slide-attributes: data-notes:` block that carries the title slide's notes) are **local-only** and never reach git:
+Speaker notes (a fenced div in the `notes` class, plus the front matter `title-slide-attributes: data-notes:` block that carries the title slide's notes) never reach this public repository:
 
 1. **Git clean filter** strips notes from QMD before staging (`.gitattributes` + `scripts/strip_qmd_notes.py`). Every spelling pandoc reads as a notes div is removed, not only `::: {.notes}`: `:::{.notes}`, `::: notes`, `::: {.notes .fragment}`, more colons, and a note with another div nested inside it. An unbalanced notes fence exits non-zero so git aborts the add.
 2. **Commit gate** `scripts/check-notes-pre-commit.sh` (part of the installed pre-commit hook) refuses the commit when the clean filter is not configured in this clone, when a staged deck qmd is not covered by the `.gitattributes` pattern, or when the staged blob still carries a notes div or a `data-notes:` line. The first two are how this defence fails silently.
 3. **CI/CD pipeline** strips notes from HTML during deployment: `scripts/strip_notes.sh` runs `scripts/strip_speaker_notes.py` on every rendered deck (`<aside class="notes">` elements and section `data-notes` attributes)
-4. **Backup/restore** via `python3 scripts/backup_notes.py backup|restore [Deck]`; backups land in `.speaker-notes/` (gitignored). A backup records each block's lines verbatim, both fences included, so a restore reproduces whatever spelling the author used.
+4. **Backup/restore** via `python3 scripts/backup_notes.py backup|restore [Deck]`; backups land in `.speaker-notes/`, a link to a folder outside this repository (see Private Companion). A backup records each block's lines verbatim, both fences included, so a restore reproduces whatever spelling the author used. The backup is shared by every worktree and both machines: each checkout remembers the version it last read, so an edit made elsewhere is carried over and a conflicting one is refused instead of overwritten. Committing a deck backs its notes up; a checkout or pull puts them back when the slides match the backup, and says so when they do not
 5. **Setup** (run once after clone): `bash scripts/setup-git-filters.sh`
 
 ```bash
@@ -50,13 +50,39 @@ python3 scripts/backup_notes.py backup DreamZero    # insurance against git chec
 python3 scripts/backup_notes.py restore DreamZero   # after clone or accidental checkout
 ```
 
-- **Never maintain separate branches** for notes vs no-notes; the filter and CI strip are the only mechanism
+- **Never maintain separate branches** for notes vs no-notes. This repository has the filter, the gates and the CI strip; notes reach the private companion only through `scripts/private.sh sync`
 
 **Presenter view (how the notes are used in the room):**
 
 - Press `S` in the rendered deck: reveal's speaker view opens in its own window with the notes, a timer, and the next slide. The projector keeps the plain deck; the notes exist only on the presenter's screen (plan D9/D13).
 - **Dual-display leak test**, before presenting from a new deploy: open the *deployed* URL, press `S`, and step through a few slides -- the notes panel must show NOTHING, because deployed HTML carries zero notes. Open the *local* rendered file and press `S` -- the same panel shows the notes. If the deployed speaker view shows any note text, the strip pipeline is broken; stop and fix it before class.
 - Per-deck notes for shared include slides (series lectures) go in the deck right after the `{{< include >}}` line: everything before the next `##` belongs to the included slide.
+
+---
+
+## Private Companion
+
+This repository is public and holds finished decks. Everything else goes to a private repository named `<origin>-private`, checked out at `.private/` inside the main checkout:
+
+| What | Working path | Where it is kept |
+|------|--------------|------------------|
+| Plans, reviews, session logs | `quality_reports/` (link) | private `main` |
+| Presenter scripts | `Quarto/_script/` (link) | private `main` |
+| Speaker notes | in the deck; backup in `.speaker-notes/` (link) | the notes directory given at setup, copied to private `main` by `sync` |
+| Unfinished decks | a `wip/<deck>` branch of this clone | `wip/<deck>` on the private remote |
+
+```bash
+bash scripts/private.sh setup [--notes-dir DIR]  # once per machine: clone, links, filter, hooks
+bash scripts/private.sh sync                     # save notes and records, take the other machine's, push
+bash scripts/private.sh status                   # what is not saved yet
+bash scripts/present.sh <Deck>                   # restore the notes, render, open
+```
+
+- Write plans and reports to `quality_reports/` as usual, and run `sync` when a piece of work ends. `git add` on those paths fails on purpose.
+- Start an unfinished deck on `wip/<deck>` and push with plain `git push`, which goes to the private remote. To publish, rename the branch, `git push -u origin <branch>` and open the PR here.
+- Private `main` is public `main` plus the private paths, so a clone of it alone presents every deck with its notes. Never edit a deck there; `sync` merges public `main` into it.
+- The pre-commit hook refuses private paths and deck notes in a commit. The pre-push hook checks every commit the public remote does not have yet. Both are installed by `scripts/setup-git-filters.sh`; a clone without them has no protection beyond `.gitignore` and `.gitattributes`.
+- Without access to the companion everything else still works: `quality_reports/` is then an ignored local folder.
 
 ---
 
@@ -310,14 +336,15 @@ paper2pr/
 │   │   ├── video/               # the video pipeline end to end (manifest -> Release media-fixture-video -> shortcodes)
 │   │   └── series/              # the series object: shared includes + every series shortcode
 │   └── <genre>/                 # <deck>.qmd + <deck>.deck.yml + per-deck assets
-├── .speaker-notes/<genre>/      # Note backups (gitignored -- notes never enter git)
+├── .private/                    # Clone of the private companion (gitignored)
+├── .speaker-notes/<genre>/      # Note backups (gitignored link; see Private Companion)
 ├── exports/                     # PDF handouts from scripts/export_pdf.sh (gitignored)
 ├── docs/                        # Local deploy preview from scripts/sync_to_docs.sh
 │                                #   (gitignored; CI publishes from _site)
 ├── pages/index.html             # Landing page, GENERATED by scripts/build_landing.py
 ├── scripts/                     # Utility scripts. Python here is stdlib-only
 │                                #   on purpose -- see scripts/minyaml.py
-├── quality_reports/             # Plans, session logs, merge reports (history, never edited)
+├── quality_reports/             # Plans, session logs, reviews (gitignored link into .private/)
 └── templates/                   # Session log and speaker-notes report templates
 ```
 
@@ -365,6 +392,7 @@ git push  # Decks with publish: false stay out of the Pages artifact
 ./scripts/sync_to_docs.sh [Deck]
 
 # Regression tests
+bash scripts/test_private.sh        # nothing private can be committed or pushed here, sync loses nothing, and two machines cannot overwrite each other's notes
 bash scripts/test_note_filter.sh    # the note filter still covers every depth and every notes spelling; the commit gate still refuses
 python3 scripts/test_profiles.py    # the profiles still grade differently; the gate checks still trip on the fixtures
 python3 scripts/test_minyaml.py     # the config parser still agrees with PyYAML
@@ -455,8 +483,6 @@ Line breaking is the theme's job, not the author's: `.reveal p`, `li` and `figca
 ---
 
 ## Current Project State
-
-For the November 20 DGIST HSS118 W13 lecture, use the `codex/dgist-w13` checkout at `~/maangeek/paper2pr-w13`. Its `.local/w13-prep/codex-handoff.md` points to the current teaching outline and the source library.
 
 | Deck | Quarto (source) | Theme | Key Content |
 |------|-----------------|-------|-------------|
