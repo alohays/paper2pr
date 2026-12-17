@@ -360,22 +360,23 @@ except deckprofile.ConfigError as e:
     check("unknown series is a hard ConfigError", "no-such-course" in str(e), str(e))
 
 print("8. new_deck.py --dry-run with --series")
+# W11 was a guest session, so no deck will ever take the name this run needs.
 out = subprocess.run([sys.executable, str(REPO_ROOT / "scripts" / "new_deck.py"),
-                      "--series", COURSE, "--series-index", "13", "--audience", "none",
+                      "--series", COURSE, "--series-index", "11", "--audience", "none",
                       "--duration", "60", "--dry-run"], capture_output=True, text=True)
 check("dry run exits 0", out.returncode == 0, out.stderr[-300:])
-check("prints the session title", 'title: "Foundations of Robot Hardware, Control, and Modern Platforms"' in out.stdout)
-check("prints the session date", 'date: "2026-11-20"' in out.stdout)
-check("names the deck <series>-w<NN>", "Quarto/lectures/dgist-2026f-w13.qmd" in out.stdout)
+check("prints the session title", 'title: "Spatial AI to Physical AI"' in out.stdout)
+check("prints the session date", 'date: "2026-11-06"' in out.stdout)
+check("names the deck <series>-w<NN>", "Quarto/lectures/dgist-2026f-w11.qmd" in out.stdout)
 check("deck.yml gets series: and series_index:",
-      "series: dgist-2026f\nseries_index: 13" in out.stdout)
+      "series: dgist-2026f\nseries_index: 11" in out.stdout)
 check("qmd front matter gets series: <course>", "\nseries: dgist-2026f\n# Full-bleed" in out.stdout)
 inc = [l for l in out.stdout.splitlines() if l.startswith("{{< include _series/")]
 check("the four include lines, map/rules/ask near the top and qa last",
       [l.split("/")[-1] for l in inc] == ["semester-map.qmd >}}", "course-runs.qmd >}}",
                                           "ask-anytime.qmd >}}", "qa.qmd >}}"], str(inc))
 check("the recap slide names the prior session",
-      "(W12, Nov 13: Leadership talk)" in out.stdout)
+      "(W10, Oct 30: Leadership talk on entrepreneurship)" in out.stdout)
 bad = subprocess.run([sys.executable, str(REPO_ROOT / "scripts" / "new_deck.py"),
                       "--series", COURSE, "--series-index", "42", "--dry-run"],
                      capture_output=True, text=True)

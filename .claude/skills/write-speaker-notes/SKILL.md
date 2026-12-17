@@ -287,10 +287,10 @@ states it in a single sentence a listener could repeat afterwards.
 
 ## Privacy: The Three Layers
 
-Notes are local-only, presenter-screen-only, and never reach git or the
+Notes are presenter-screen-only and never reach the public repository or the
 deployed page (plan D13). Three independent layers enforce it: a git clean
 filter strips them before staging, a CI strip removes them from every
-rendered deck HTML at deploy, and `backup_notes.py` keeps a gitignored copy
+rendered deck HTML at deploy, and `backup_notes.py` keeps a private copy
 as insurance against a `git checkout` smudging the note-free blob over the
 working file. Mechanism, file names and the one-time setup command are in
 AGENTS.md, Speaker Notes Policy.

@@ -32,6 +32,8 @@ git add <file1> <file2> ...
 ```
 
 Do NOT stage `.claude/settings.local.json` or any files containing secrets.
+An unfinished deck does not go through this skill: commit it on `wip/<deck>`
+and `git push` (AGENTS.md, Private Companion).
 
 4. **Commit** with a descriptive message:
 
@@ -68,7 +70,13 @@ git checkout main
 git pull
 ```
 
-7. **Report** the PR URL and what was merged.
+7. **Save the private side** (notes, plans, reports):
+
+```bash
+bash scripts/private.sh sync
+```
+
+8. **Report** the PR URL and what was merged.
 
 ## Important
 

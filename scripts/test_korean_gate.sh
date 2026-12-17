@@ -29,7 +29,7 @@ PROBE_QMD="Quarto/lectures/zz-korean-gate-probe.qmd"
 PROBE_CFG="Quarto/lectures/zz-korean-gate-probe.deck.yml"
 PAPER_QMD="Quarto/papers/zz-korean-gate-probe-paper.qmd"
 PAPER_CFG="Quarto/papers/zz-korean-gate-probe-paper.deck.yml"
-PLAIN="quality_reports/zz-korean-gate-probe.md"
+PLAIN="templates/zz-korean-gate-probe.md"
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp" "$PROBE_QMD" "$PROBE_CFG" "$PAPER_QMD" "$PAPER_CFG" "$PLAIN"' EXIT
 

@@ -16,6 +16,10 @@
 # must claim the filter attribute, and its staged blob -- what git is about
 # to record -- must contain no notes div and no title-slide data-notes.
 #
+# It also refuses the paths that live in the private companion repository
+# (scripts/private.sh). They are gitignored, so only `git add -f` or a branch
+# that still tracks them can stage one.
+#
 # Install: scripts/setup-git-filters.sh (as part of the pre-commit hook)
 # Run by hand: bash scripts/check-notes-pre-commit.sh
 
@@ -30,6 +34,18 @@ if [ -z "$(git config --get filter.strip-speaker-notes.clean || true)" ]; then
   echo "ERROR: the speaker-note clean filter is not configured in this clone."
   echo "  Every deck you commit would carry its speaker notes into git."
   echo "  Fix: bash scripts/setup-git-filters.sh"
+  fail=1
+fi
+
+private="$(git diff --cached --name-only --diff-filter=ACMR -- \
+  quality_reports .speaker-notes Quarto/_script private)"
+case "$(git remote get-url origin 2>/dev/null)" in
+  *-private|*-private.git) private="" ;;
+esac
+if [ -n "$private" ]; then
+  echo "ERROR: these files belong in the private companion repository:"
+  printf '%s\n' "$private" | sed 's/^/  /'
+  echo "  Fix: git restore --staged <file>, then bash scripts/private.sh sync"
   fail=1
 fi
 
@@ -70,8 +86,8 @@ done
 
 if [ "$fail" -eq 1 ]; then
   echo ""
-  echo "Nothing was committed. Speaker notes are the one thing in this repo"
-  echo "that must not reach a public history."
+  echo "Nothing was committed. Speaker notes and review records must not"
+  echo "reach a public history."
   exit 1
 fi
 exit 0

@@ -16,6 +16,8 @@ concurrency:
 
 jobs:
   deploy:
+    # The private companion repository carries this same workflow file.
+    if: ${{ !github.event.repository.private }}
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
